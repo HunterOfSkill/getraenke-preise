@@ -29,7 +29,12 @@
     "exclude": [
       "zero"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B0DPKTTXQX",
+        "auto": true
+      }
+    ]
   },
   {
     "id": "coca-cola-zero",
@@ -48,7 +53,12 @@
       "lemon",
       "lime"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B086X52GJ1",
+        "auto": true
+      }
+    ]
   },
   {
     "id": "coca-cola-zero-vanille",
@@ -61,7 +71,12 @@
       "zero",
       "vanill"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B0HDSG9FGS",
+        "auto": true
+      }
+    ]
   },
   {
     "id": "fanta-forest-berries-zero",
@@ -85,7 +100,12 @@
       "fanta",
       "tutti frutti"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B0FV865B62",
+        "auto": true
+      }
+    ]
   },
   {
     "id": "fanta-zero-orange",
@@ -104,7 +124,12 @@
       "mango",
       "exotic"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B0CRSPJQ42",
+        "auto": true
+      }
+    ]
   },
   {
     "id": "lipton-ice-tea-sparkling-zitrone-zero",
@@ -117,7 +142,12 @@
       "sparkling",
       "zero"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B08YHT8V3F",
+        "auto": true
+      }
+    ]
   },
   {
     "id": "paulaner-spezi-zero",
@@ -130,7 +160,12 @@
       "spezi",
       "zero"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B09QQ8YGRL",
+        "auto": true
+      }
+    ]
   },
   {
     "id": "pfanner-eistee-pfirsich-zero",
@@ -143,7 +178,12 @@
       "pfirsich",
       "zero"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B0DJMFK1VY",
+        "auto": true
+      }
+    ]
   },
   {
     "id": "schwip-schwap-zero-orange",
@@ -156,7 +196,12 @@
       "zero",
       "orange"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B0C284X6XJ",
+        "auto": true
+      }
+    ]
   },
   {
     "id": "spezi-zero",
@@ -171,7 +216,12 @@
     "exclude": [
       "paulaner"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B0GRVLPKY5",
+        "auto": true
+      }
+    ]
   },
   {
     "id": "sprite-zero",
@@ -183,7 +233,12 @@
       "sprite",
       "zero"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B0C6MYTLMD",
+        "auto": true
+      }
+    ]
   },
   {
     "id": "veltins-remix-cola-orange",
@@ -196,6 +251,11 @@
       "remix",
       "cola orange"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B0GQCG6X59",
+        "auto": true
+      }
+    ]
   }
 ]
