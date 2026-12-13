@@ -398,7 +398,10 @@ const ids = new Set(drinks.map((d) => d.id));
 const usedKeys = new Set(drinks.flatMap((d) => (d.offers || []).map((o) => offerInfo(o.url)?.key).filter(Boolean)));
 for (const id of Object.keys(data.drinks)) if (!ids.has(id)) delete data.drinks[id];
 for (const k of Object.keys(data.offers)) if (!usedKeys.has(k)) delete data.offers[k];
-data.suggestions = data.suggestions.filter((s) => ids.has(s.drink) && !usedKeys.has(`amazon:${s.asin}`));
+data.suggestions = data.suggestions.filter((s) => {
+  const cur = data.drinks[s.drink]?.best?.total;
+  return ids.has(s.drink) && !usedKeys.has(`amazon:${s.asin}`) && s.price != null && (cur == null || s.price < cur - 0.01);
+});
 
 if ((!only && !newOnly) || okCount) data.updated = new Date().toISOString();
 data.lastRun = { at: new Date().toISOString(), blocked: blockedCount };

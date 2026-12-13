@@ -14,6 +14,10 @@ const [cfg, drinks, data] = await Promise.all([
   fetch('data/prices.json' + bust).then((r) => r.json()).catch(() => ({})),
 ]);
 data.offers ||= {}; data.drinks ||= {}; data.suggestions ||= [];
+data.suggestions = data.suggestions.filter((s) => {
+  const cur = data.drinks[s.drink]?.best?.total;
+  return s.price != null && (cur == null || s.price < cur - 0.01);
+});
 
 const repo = `https://github.com/${cfg.owner}/${cfg.repo}`;
 const issueUrl = (tpl, params = {}) => {
@@ -28,7 +32,7 @@ $('#repoLink').href = repo;
 
 if (data.updated) {
   const d = new Date(data.updated);
-  $('#stand').textContent = `Stand: ${d.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' })}, ${d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr`;
+  $('#stand').textContent = `Stand: ${d.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Berlin' })}, ${d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' })} Uhr`;
 } else {
   $('#stand').textContent = 'Noch keine Preise abgerufen – das passiert automatisch jeden Morgen.';
 }
@@ -131,7 +135,7 @@ function card(m) {
       ${sparkline(hist)}
     </div>
     <details>
-      <summary>Alle Angebote (${offers.length})</summary>
+      <summary>Alle Angebote (${offers.reduce((n, o) => n + (o.rec?.sellers?.length || (o.rec?.total != null ? 1 : 0)), 0)})</summary>
       <ul class="offers">${rows}</ul>
       <p class="sub" style="margin:8px 0 0;font-size:.82rem">
         <a href="${esc(issueUrl('link.yml', { title: '[Link] ' + d.name, getraenk: d.id }))}" target="_blank" rel="noopener">+ Link hinzufügen</a>
