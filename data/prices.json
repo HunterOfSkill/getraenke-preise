@@ -215,6 +215,96 @@
     }
    ],
    "lastOk": "2026-12-13T05:03:15.650Z"
+  },
+  "amazon:B0G5PPHWCZ": {
+   "history": [],
+   "shop": "amazon",
+   "url": "https://www.amazon.de/dp/B0G5PPHWCZ",
+   "checked": "2026-12-13T05:36:40.977Z",
+   "status": "unavailable",
+   "title": "7UP Zero, Zuckerfreie Limonade mit Zitronen- und Limettengeschmack in der Dose, Zuckerfrei, EINWEG (24 x 0,33 l)",
+   "image": "https://m.media-amazon.com/images/I/71l1oGLJTKL._SL1500_.jpg"
+  },
+  "amazon:B01CFWDOZS": {
+   "history": [
+    {
+     "d": "2026-12-13",
+     "p": 24.9
+    }
+   ],
+   "shop": "amazon",
+   "url": "https://www.amazon.de/dp/B01CFWDOZS",
+   "checked": "2026-12-13T05:37:11.316Z",
+   "status": "ok",
+   "title": "Coca-Cola Zero Sugar, Softdrink ohne Zucker, Einweg Dosen, 24 x 330 ml",
+   "image": "https://m.media-amazon.com/images/I/81ukezvmrTL._SL1500_.jpg",
+   "price": 24.9,
+   "shipping": 0,
+   "total": 24.9,
+   "seller": "Shishamour",
+   "sellers": [
+    {
+     "price": 24.9,
+     "shipping": 0,
+     "total": 24.9,
+     "seller": "Shishamour"
+    }
+   ],
+   "lastOk": "2026-12-13T05:37:11.316Z"
+  },
+  "amazon:B0HDSG9FGS": {
+   "history": [
+    {
+     "d": "2026-12-13",
+     "p": 23.76
+    }
+   ],
+   "shop": "amazon",
+   "url": "https://www.amazon.de/dp/B0HDSG9FGS",
+   "checked": "2026-12-13T05:37:42.801Z",
+   "status": "ok",
+   "title": "Coca‑Cola Zero Creamy Vanilla, Softdrink ohne Zucker, EW Dosen, 24 x 330 ml",
+   "image": "https://m.media-amazon.com/images/I/81joyAyyt3L._SL1500_.jpg",
+   "price": 23.76,
+   "shipping": 0,
+   "total": 23.76,
+   "seller": "Amazon",
+   "sellers": [
+    {
+     "price": 23.76,
+     "shipping": 0,
+     "total": 23.76,
+     "seller": "Amazon"
+    }
+   ],
+   "lastOk": "2026-12-13T05:37:42.801Z"
+  },
+  "amazon:B0CZTTFJ2V": {
+   "history": [
+    {
+     "d": "2026-12-13",
+     "p": 20.4
+    }
+   ],
+   "shop": "amazon",
+   "url": "https://www.amazon.de/dp/B0CZTTFJ2V",
+   "checked": "2026-12-13T05:38:13.021Z",
+   "status": "ok",
+   "title": "Spezi Zero Dosen – Cola Orangenlimonade ohne Zucker, 24 x 0,33 l",
+   "image": "https://m.media-amazon.com/images/I/81YxL9IA4PL._SL1500_.jpg",
+   "price": 20.4,
+   "shipping": 0,
+   "total": 20.4,
+   "seller": "Amazon",
+   "sellers": [
+    {
+     "price": 20.4,
+     "shipping": 0,
+     "total": 20.4,
+     "seller": "Amazon"
+    }
+   ],
+   "lastOk": "2026-12-13T05:38:13.021Z"
   }
  },
  "drinks": {
@@ -373,12 +463,100 @@
    },
    "liters": 7.92,
    "image": "images/veltins-remix-cola-orange.jpg"
+  },
+  "coca-cola-zero": {
+   "history": [
+    {
+     "d": "2026-12-13",
+     "p": 24.9
+    }
+   ],
+   "best": {
+    "key": "amazon:B01CFWDOZS",
+    "total": 24.9,
+    "shop": "amazon",
+    "seller": "Shishamour",
+    "fresh": true,
+    "lastOk": "2026-12-13T05:37:11.316Z"
+   },
+   "liters": 7.92,
+   "image": "images/coca-cola-zero.jpg"
+  },
+  "coca-cola-zero-vanille": {
+   "history": [
+    {
+     "d": "2026-12-13",
+     "p": 23.76
+    }
+   ],
+   "best": {
+    "key": "amazon:B0HDSG9FGS",
+    "total": 23.76,
+    "shop": "amazon",
+    "seller": "Amazon",
+    "fresh": true,
+    "lastOk": "2026-12-13T05:37:42.801Z"
+   },
+   "liters": 7.92,
+   "image": "images/coca-cola-zero-vanille.jpg"
+  },
+  "schwip-schwap-zero-orange": {
+   "history": [],
+   "best": null,
+   "liters": 7.92,
+   "image": "images/schwip-schwap-zero-orange.jpg"
+  },
+  "spezi-zero": {
+   "history": [
+    {
+     "d": "2026-12-13",
+     "p": 20.4
+    }
+   ],
+   "best": {
+    "key": "amazon:B0CZTTFJ2V",
+    "total": 20.4,
+    "shop": "amazon",
+    "seller": "Amazon",
+    "fresh": true,
+    "lastOk": "2026-12-13T05:38:13.021Z"
+   },
+   "liters": 7.92,
+   "image": "images/spezi-zero.jpg"
   }
  },
- "suggestions": [],
- "updated": "2026-12-13T04:29:04.146Z",
+ "suggestions": [
+  {
+   "drink": "7up-zero",
+   "asin": "B08YLBPWBT",
+   "url": "https://www.amazon.de/dp/B08YLBPWBT",
+   "title": "7 UP Zitronen- und Limetten-Null-Erfrischung, zuckerfrei und kalorienfrei, 24 x 330 ml Dosen, insgesamt 7,92 l, Limon Zero",
+   "image": "https://m.media-amazon.com/images/I/716jp6KE7TL._AC_UL320_.jpg",
+   "price": 24.9,
+   "found": "2026-12-13"
+  },
+  {
+   "drink": "coca-cola-zero",
+   "asin": "B086X52GJ1",
+   "url": "https://www.amazon.de/dp/B086X52GJ1",
+   "title": "Coca-Cola Zero Sugar Coca Cola Zero Sugar 24 x 330 ml Dosen",
+   "image": "https://m.media-amazon.com/images/I/61tUIDfcsGL._AC_UL320_.jpg",
+   "price": 19.99,
+   "found": "2026-12-13"
+  },
+  {
+   "drink": "coca-cola-zero",
+   "asin": "B0F4F1J16M",
+   "url": "https://www.amazon.de/dp/B0F4F1J16M",
+   "title": "Coca-Cola Zero Sugar Zero Koffein, Softdrink ohne Zucker, Dosen 24 x 330ml",
+   "image": "https://m.media-amazon.com/images/I/714nL6k5GsL._AC_UL320_.jpg",
+   "price": 23.76,
+   "found": "2026-12-13"
+  }
+ ],
+ "updated": "2026-12-13T05:38:18.453Z",
  "lastRun": {
-  "at": "2026-12-13T05:03:19.738Z",
+  "at": "2026-12-13T05:38:18.454Z",
   "blocked": 0
  },
  "searchTried": {
@@ -389,6 +567,12 @@
   "paulaner-spezi-zero": "2026-12-13",
   "pfanner-eistee-pfirsich-zero": "2026-12-13",
   "sprite-zero": "2026-12-13",
-  "veltins-remix-cola-orange": "2026-12-13"
+  "veltins-remix-cola-orange": "2026-12-13",
+  "7up-zero": "2026-12-13",
+  "coca-cola-zero": "2026-12-13",
+  "coca-cola-zero-vanille": "2026-12-13",
+  "fanta-forest-berries-zero": "2026-12-13",
+  "schwip-schwap-zero-orange": "2026-12-13",
+  "spezi-zero": "2026-12-13"
  }
 }

@@ -16,7 +16,12 @@
       "4 x 24",
       "cherry"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B0G5PPHWCZ",
+        "auto": true
+      }
+    ]
   },
   {
     "id": "coca-cola-vanilla",
@@ -59,7 +64,12 @@
       "koffeinfrei",
       "caffeine"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B01CFWDOZS",
+        "auto": true
+      }
+    ]
   },
   {
     "id": "coca-cola-zero-vanille",
@@ -73,7 +83,12 @@
       "zero",
       "vanill"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B0HDSG9FGS",
+        "auto": true
+      }
+    ]
   },
   {
     "id": "fanta-forest-berries-zero",
@@ -223,7 +238,12 @@
       "paulaner",
       "energy"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B0CZTTFJ2V",
+        "auto": true
+      }
+    ]
   },
   {
     "id": "sprite-zero",
