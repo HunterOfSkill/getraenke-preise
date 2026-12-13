@@ -1,5 +1,5 @@
 // Netz zuerst, bei fehlender Verbindung die letzte gespeicherte Version
-const CACHE = 'getraenke-v1';
+const CACHE = 'getraenke-v2';
 self.addEventListener('install', (e) => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', (e) => {

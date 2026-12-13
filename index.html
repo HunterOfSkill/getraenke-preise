@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Getränke-Preise</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#1d0f38">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Getränke">
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <canvas id="cola" aria-hidden="true"></canvas>
   <header>
     <div class="top">
       <h1>Getränke-Preise</h1>
@@ -30,7 +31,10 @@
         <option value="change">Größte Änderung</option>
       </select>
     </div>
-    <div id="summary" class="summary"></div>
+    <div class="summary-row">
+      <div id="summary" class="summary"></div>
+      <button id="motion" class="btn small" type="button" hidden>📱 Kippen einschalten</button>
+    </div>
   </header>
 
   <main>
@@ -46,6 +50,7 @@
     <a id="repoLink" target="_blank" rel="noopener">Liste auf GitHub</a>
   </footer>
 
+  <script src="cola.js" type="module"></script>
   <script src="app.js" type="module"></script>
 </body>
 </html>
