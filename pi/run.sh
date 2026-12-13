@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Holt die Preise auf dem Raspberry Pi und lädt sie zu GitHub hoch.
+#   pi/run.sh         -> alle Getränke (morgens)
+#   pi/run.sh --new   -> nur neu eingetragene Getränke (alle 30 Minuten)
+set -uo pipefail
+export PATH="/usr/local/bin:/usr/bin:/bin:$PATH"
+cd "$(dirname "$0")/.."
+exec 9>/tmp/getraenke-preise.lock
+flock -n 9 || { echo "Läuft schon."; exit 0; }
+
+echo "=== $(date '+%d.%m.%Y %H:%M') $* ==="
+git pull -q --rebase --autostash || { echo "git pull fehlgeschlagen"; exit 1; }
+[ package-lock.json -nt node_modules/.stamp ] 2>/dev/null && { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --silent && touch node_modules/.stamp; }
+
+CHROMIUM_PATH="$(command -v chromium || command -v chromium-browser)" node scripts/update.mjs "$@"
+
+git add data drinks.json
+if ! git diff --cached --quiet; then
+  git commit -q -m "Preise $(date +%d.%m.%Y) (Pi)"
+  for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 10; done
+  echo "Hochgeladen."
+fi

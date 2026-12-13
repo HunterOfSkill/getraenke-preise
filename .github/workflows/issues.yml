@@ -35,13 +35,6 @@ jobs:
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
         run: node scripts/issue.mjs
-      - name: Preise für das Getränk holen
-        if: steps.edit.outputs.ok == 'true'
-        env:
-          DRINK_ID: ${{ steps.edit.outputs.id }}
-        run: |
-          npx playwright install --with-deps chromium
-          node scripts/update.mjs --only "${DRINK_ID:-__keins__}"
       - name: Speichern
         if: steps.edit.outputs.ok == 'true'
         run: |
@@ -59,4 +52,4 @@ jobs:
         run: |
           gh issue close "$NR" --repo "$GITHUB_REPOSITORY" --comment "$MSG
 
-          Die App zeigt die Änderung in 1–2 Minuten an."
+          Der Raspberry Pi holt die Preise dafür innerhalb von 30 Minuten."

@@ -2,6 +2,7 @@
 //   node scripts/update.mjs              -> alle Getränke (montags auch Suche nach neuen Angeboten)
 //   node scripts/update.mjs --search     -> zusätzlich Suche nach neuen Angeboten erzwingen
 //   node scripts/update.mjs --only <id>  -> nur ein Getränk
+//   node scripts/update.mjs --new        -> nur neu eingetragene Getränke/Links (schnell, für häufige Läufe)
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +16,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
 const forceSearch = args.includes('--search');
+const newOnly = args.includes('--new');
 const log = (...a) => console.log(...a);
 
 const config = JSON.parse(await fs.readFile(path.join(ROOT, 'config.json'), 'utf8'));
@@ -28,6 +30,15 @@ data.drinks ||= {};
 data.suggestions ||= [];
 
 const day = today();
+data.searchTried ||= {};
+
+// Welche Getränke werden in diesem Lauf bearbeitet?
+const needsWork = (d) => {
+  if (!(d.offers || []).length) return data.searchTried[d.id] !== day; // ohne Link: höchstens 1 Suchversuch pro Tag
+  return d.offers.some((o) => { const k = offerInfo(o.url)?.key; return !k || !data.offers[k]; });
+};
+const targets = new Set(drinks.filter((d) => (!only || d.id === only) && (!newOnly || needsWork(d))).map((d) => d.id));
+if (newOnly && !targets.size) { console.log('Nichts Neues.'); process.exit(0); }
 const isMonday = new Date().toLocaleDateString('en-US', { weekday: 'short', timeZone: 'Europe/Berlin' }) === 'Mon';
 
 // ---------- Browser ----------
@@ -222,8 +233,9 @@ let blockedCount = 0;
 
 // Getränke ohne Link: passenden Amazon-Artikel suchen und automatisch übernehmen
 for (const d of drinks) {
-  if (only && d.id !== only) continue;
+  if (!targets.has(d.id)) continue;
   if ((d.offers || []).length) continue;
+  data.searchTried[d.id] = day;
   log(`\n🔎 Kein Link für ${d.name} – suche: ${searchQuery(d)}`);
   let results = null;
   try { results = await searchAmazon(searchQuery(d)); } catch (e) { log('  Suche fehlgeschlagen:', e.message.split('\n')[0]); }
@@ -239,7 +251,7 @@ for (const d of drinks) {
 }
 
 for (const d of drinks) {
-  if (only && d.id !== only) continue;
+  if (!targets.has(d.id)) continue;
   log(`\n▶ ${d.name}`);
 
   for (const o of d.offers || []) {
@@ -305,14 +317,14 @@ function computeDrink(d) {
   entry.image = d.image || cands.map((c) => c.rec.image).find(Boolean)
     || (d.offers || []).map((o) => data.offers[offerInfo(o.url)?.key]?.image).find(Boolean) || entry.image || null;
 }
-for (const d of drinks) if (!only || d.id === only) computeDrink(d);
+for (const d of drinks) if (targets.has(d.id)) computeDrink(d);
 
 // Wöchentliche Suche nach neuen/günstigeren Angeboten (montags, mit --search, oder bei Getränken ohne Links)
 const tracked = new Set(Object.keys(data.offers));
 for (const d of drinks) {
-  if (only && d.id !== only) continue;
+  if (!targets.has(d.id)) continue;
   const noOffers = !(d.offers || []).length;
-  if (!(forceSearch || (isMonday && !only) || noOffers)) continue;
+  if (noOffers || !(forceSearch || (isMonday && !only && !newOnly))) continue;
   const query = searchQuery(d);
   log(`\n🔎 Suche: ${query}`);
   let results;
@@ -339,7 +351,7 @@ for (const id of Object.keys(data.drinks)) if (!ids.has(id)) delete data.drinks[
 for (const k of Object.keys(data.offers)) if (!usedKeys.has(k)) delete data.offers[k];
 data.suggestions = data.suggestions.filter((s) => ids.has(s.drink) && !usedKeys.has(`amazon:${s.asin}`));
 
-if (!only) data.updated = new Date().toISOString();
+if (!only && !newOnly) data.updated = new Date().toISOString();
 data.lastRun = { at: new Date().toISOString(), blocked: blockedCount };
 await fs.mkdir(path.dirname(dataFile), { recursive: true });
 await fs.writeFile(dataFile, JSON.stringify(data, null, 1) + '\n');

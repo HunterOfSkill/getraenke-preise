@@ -23,7 +23,6 @@ const issueUrl = (tpl, params = {}) => {
   return u.toString();
 };
 $('#add').href = $('#add2').href = issueUrl('getraenk.yml');
-$('#run').href = `${repo}/actions/workflows/update.yml`;
 $('#removeLink').href = issueUrl('entfernen.yml');
 $('#repoLink').href = repo;
 

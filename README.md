@@ -27,12 +27,13 @@ Alles über Knöpfe in der App (öffnet ein kurzes GitHub-Formular):
 - **Übernehmen** bei einem Vorschlag: den gefundenen günstigeren Artikel mitverfolgen.
 - **Getränk entfernen**: unten auf der Seite.
 
-Nach dem Absenden kümmert sich ein Bot darum, holt sofort die Preise und schließt das Issue.
+Nach dem Absenden trägt ein Bot das Getränk ein und schließt das Issue. Der Raspberry Pi holt die Preise dafür innerhalb von 30 Minuten.
 
 ## Wie die Preise geholt werden
 
-- Täglich ca. 5–6 Uhr (`.github/workflows/update.yml`), manuell über „Jetzt aktualisieren“ →
-  *Run workflow*.
+- Läuft auf dem **Raspberry Pi** (`pi/run.sh`): täglich 6:23 Uhr alle Preise, alle 30 Minuten
+  neu eingetragene Getränke. Einrichtung: `curl -fsSL https://raw.githubusercontent.com/HunterOfSkill/getraenke-preise/main/pi/setup.sh | bash`
+- Protokoll auf dem Pi: `tail -50 ~/getraenke-preise.log`
 - **Amazon**: Produktseite + Liste „Alle Angebote“ → günstigster Neuware-Preis inkl. Versand.
   Lieferadresse wird auf die PLZ aus `config.json` gesetzt.
 - **Joybuy / andere Shops**: Preis aus den Produktdaten der Seite.

@@ -1,8 +1,8 @@
 name: Preise aktualisieren
 
+# Die Preise holt jetzt der Raspberry Pi (pi/run.sh), weil Amazon GitHub-Server blockiert.
+# Dieser Workflow bleibt nur zum Ausprobieren von Hand.
 on:
-  schedule:
-    - cron: "17 4 * * *" # täglich ca. 5:17 / 6:17 Uhr deutscher Zeit
   workflow_dispatch:
     inputs:
       search:
