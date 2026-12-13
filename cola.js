@@ -245,11 +245,12 @@ function setupMotion() {
     onOrientation(e);
   });
   if (typeof DeviceOrientationEvent.requestPermission !== 'function') return;
-  // iPhone: Erlaubnis nur nach Antippen
+  // iPhone: Die Erlaubnis gilt nur, bis die App neu startet – das lässt sich nicht dauerhaft
+  // einstellen. Deshalb nur fragen, wenn man selbst auf den Knopf tippt, nie bei anderem Antippen.
+  localStorage.removeItem('motion'); // frühere Version: hat bei jedem ersten Antippen gefragt
   const ask = async () => {
     try {
       if ((await DeviceOrientationEvent.requestPermission()) === 'granted') {
-        localStorage.setItem('motion', '1');
         listen();
         return true;
       }
@@ -261,10 +262,6 @@ function setupMotion() {
     btn.addEventListener('click', async () => {
       if (!(await ask()) && btn) btn.textContent = '📱 Kippen nicht erlaubt';
     });
-  }
-  // Schon einmal erlaubt: beim ersten Antippen still wieder einschalten
-  if (localStorage.getItem('motion') === '1') {
-    addEventListener('touchend', () => { ask(); }, { once: true, passive: true });
   }
 }
 

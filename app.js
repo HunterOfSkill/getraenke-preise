@@ -7,15 +7,21 @@ const signed = (n) => (n > 0 ? '+' : '−') + Math.abs(n).toLocaleString('de-DE'
 const dmy = (d) => d ? new Date(d.length === 10 ? d + 'T12:00:00' : d).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) : '';
 const shopName = (s) => SHOP_NAMES[s] || (s ? s[0].toUpperCase() + s.slice(1) : 'Shop');
 
-const bust = '?t=' + Date.now();
-const [cfg, allDrinks, data] = await Promise.all([
-  fetch('config.json' + bust).then((r) => r.json()),
-  fetch('drinks.json' + bust).then((r) => r.json()).catch(() => []),
-  fetch('data/prices.json' + bust).then((r) => r.json()).catch(() => ({})),
-]);
-data.offers ||= {}; data.drinks ||= {}; data.searchTried ||= {};
-// Getränke mit "hideUntilFound" erst zeigen, wenn die tägliche Suche sie gefunden hat
-const drinks = allDrinks.filter((d) => !d.hideUntilFound || (d.offers || []).length);
+// Daten laden. strict: bei einem Fehler nichts ersetzen (beim Aktualisieren im Hintergrund)
+let cfg, allDrinks, data, drinks, models = [];
+async function loadData(strict = false) {
+  const bust = '?t=' + Date.now();
+  const get = (file, fallback) => fetch(file + bust).then((r) => {
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.json();
+  }).catch((e) => { if (strict || fallback === undefined) throw e; return fallback; });
+  const [c, ad, dt] = await Promise.all([get('config.json'), get('drinks.json', []), get('data/prices.json', {})]);
+  dt.offers ||= {}; dt.drinks ||= {}; dt.searchTried ||= {};
+  cfg = c; allDrinks = ad; data = dt;
+  // Getränke mit "hideUntilFound" erst zeigen, wenn die tägliche Suche sie gefunden hat
+  drinks = allDrinks.filter((d) => !d.hideUntilFound || (d.offers || []).length);
+}
+await loadData();
 
 const repo = `https://github.com/${cfg.owner}/${cfg.repo}`;
 const issueUrl = (tpl, params = {}) => {
@@ -28,12 +34,15 @@ $('#add').href = $('#add2').href = issueUrl('getraenk.yml');
 $('#removeLink').href = issueUrl('entfernen.yml');
 $('#repoLink').href = repo;
 
-if (data.updated) {
-  const d = new Date(data.updated);
-  $('#stand').textContent = `Stand: ${d.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Berlin' })}, ${d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' })} Uhr`;
-} else {
-  $('#stand').textContent = 'Noch keine Preise abgerufen – das passiert automatisch jeden Morgen.';
+function showStand() {
+  if (data.updated) {
+    const d = new Date(data.updated);
+    $('#stand').textContent = `Stand: ${d.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Berlin' })}, ${d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' })} Uhr`;
+  } else {
+    $('#stand').textContent = 'Noch keine Preise abgerufen – das passiert automatisch jeden Morgen.';
+  }
 }
+showStand();
 
 // Wunschpreise stehen in drinks.json (gespeichert über ein GitHub-Formular, damit auch der Pi sie
 // für Benachrichtigungen kennt). Bis der Bot sie eingetragen hat, merkt sich das Handy sie hier.
@@ -309,16 +318,19 @@ function card(m) {
   </article>`;
 }
 
-const models = drinks.map(model);
+models = drinks.map(model);
 
 // Zusammenfassung
-const ups = models.filter((m) => m.c?.delta > 0).length;
-const downs = models.filter((m) => m.c?.delta < 0).length;
-$('#summary').innerHTML = models.length
-  ? `<span class="pill">${models.length} Getränke</span>` +
-    (ups ? `<span class="pill up">▲ ${ups} teurer</span>` : '') +
-    (downs ? `<span class="pill down">▼ ${downs} günstiger</span>` : '')
-  : '';
+function showSummary() {
+  const ups = models.filter((m) => m.c?.delta > 0).length;
+  const downs = models.filter((m) => m.c?.delta < 0).length;
+  $('#summary').innerHTML = models.length
+    ? `<span class="pill">${models.length} Getränke</span>` +
+      (ups ? `<span class="pill up">▲ ${ups} teurer</span>` : '') +
+      (downs ? `<span class="pill down">▼ ${downs} günstiger</span>` : '')
+    : '';
+}
+showSummary();
 
 // Bereich "Jetzt kaufen" über den Karten
 function renderBuy() {
@@ -428,16 +440,18 @@ addEventListener('hashchange', jumpToHash);
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-// Zurück in der App (z. B. vom Home-Bildschirm): gibt es neue Preise, lädt sie sich von selbst neu.
-// Läuft die App schon lange, wird sie komplett neu geladen, damit auch neue App-Versionen ankommen.
+// Zurück in der App (z. B. vom Home-Bildschirm): neue Preise und Wunschpreise übernehmen, ohne die
+// Seite neu zu laden – so bleibt auch das Kippen eingeschaltet. Läuft die App schon sehr lange,
+// wird sie einmal komplett neu geladen, damit auch neue App-Versionen ankommen.
 const loadedAt = Date.now();
 let hiddenAt = 0;
 document.addEventListener('visibilitychange', async () => {
   if (document.hidden) { hiddenAt = Date.now(); return; }
   if (!hiddenAt || Date.now() - hiddenAt < 60e3) return;
-  if (Date.now() - loadedAt > 6 * 3600e3) { location.reload(); return; }
-  try {
-    const fresh = await fetch('data/prices.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json());
-    if (fresh.lastRun?.at !== data.lastRun?.at || fresh.updated !== data.updated) location.reload();
-  } catch { /* offline: alles bleibt, wie es ist */ }
+  if (Date.now() - loadedAt > 12 * 3600e3) { location.reload(); return; }
+  const before = JSON.stringify([allDrinks, data]);
+  try { await loadData(true); } catch { return; } // offline: alles bleibt, wie es ist
+  if (JSON.stringify([allDrinks, data]) === before) return;
+  models = drinks.map(model);
+  showStand(); showSummary(); render();
 });
