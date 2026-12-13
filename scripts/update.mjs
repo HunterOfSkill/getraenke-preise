@@ -45,7 +45,7 @@ const isMonday = new Date().toLocaleDateString('en-US', { weekday: 'short', time
 const { chromium } = await import('playwright');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const browser = await chromium.launch({
-  args: ['--disable-blink-features=AutomationControlled'],
+  args: ['--disable-blink-features=AutomationControlled', '--disable-dev-shm-usage'],
   executablePath: process.env.CHROMIUM_PATH || undefined,
 });
 const context = await browser.newContext({

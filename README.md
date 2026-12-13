@@ -31,9 +31,11 @@ Nach dem Absenden trägt ein Bot das Getränk ein und schließt das Issue. Der R
 
 ## Wie die Preise geholt werden
 
-- Läuft auf dem **Raspberry Pi** (`pi/run.sh`): täglich 6:23 Uhr alle Preise, alle 30 Minuten
-  neu eingetragene Getränke. Einrichtung: `curl -fsSL https://raw.githubusercontent.com/HunterOfSkill/getraenke-preise/main/pi/setup.sh | bash`
-- Protokoll auf dem Pi: `tail -50 ~/getraenke-preise.log`
+- Läuft als **Home-Assistant-Add-on** auf dem Raspberry Pi (`getraenke-addon/`): täglich 6:23 Uhr alle
+  Preise, alle 30 Minuten neu eingetragene Getränke. Einrichtung: in Home Assistant unter
+  *Einstellungen → Add-ons → Add-on Store → ⋮ → Repositories* diese Repo-URL hinzufügen und
+  „Getränke-Preise“ installieren. Protokoll im Reiter *Protokoll* des Add-ons.
+- Ohne Home Assistant (normales Raspberry Pi OS): `curl -fsSL https://raw.githubusercontent.com/HunterOfSkill/getraenke-preise/main/pi/setup.sh | bash`
 - **Amazon**: Produktseite + Liste „Alle Angebote“ → günstigster Neuware-Preis inkl. Versand.
   Lieferadresse wird auf die PLZ aus `config.json` gesetzt.
 - **Joybuy / andere Shops**: Preis aus den Produktdaten der Seite.
