@@ -27,3 +27,34 @@ upsertHistory(h, '2026-12-12', 10); upsertHistory(h, '2026-12-13', 11); upsertHi
 assert.deepEqual(h, [{ d: '2026-12-12', p: 10 }, { d: '2026-12-13', p: 10.5 }]);
 assert.equal(slugify('Coca-Cola Zero Süß'), 'coca-cola-zero-suess');
 console.log('Alle Tests ok ✔');
+
+// Suchregeln gegen echte Amazon-Titel prüfen
+import { findMatches } from './lib.mjs';
+import fs from 'node:fs';
+const drinks = JSON.parse(fs.readFileSync(new URL('../drinks.json', import.meta.url)));
+const T = {
+  'fanta-tutti-frutti-zero': 'Fanta Tutti Frutti ohne zucker, Limonade, Einweg Dose, 24 x 330 ml',
+  'sprite-zero': 'Sprite Zero Sugar, Limonade ohne Zucker, Einweg Dosen, 24 x 330 ml',
+  'veltins-remix-cola-orange': 'VELTINS Remix Cola-Orange Alkoholfrei, EINWEG (24 x 0,33 l Dose) – Cola-Orangen-Limonade',
+  'fanta-forest-berries-zero': 'Fanta Forest Berries Zero Sugar, Limonade, Einweg Dose, 24 x 330 ml',
+  'coca-cola-zero-vanille': 'Coca-Cola - Zero - Vanille - Dose - 24 x 0,33 l',
+  'coca-cola-vanilla': 'Coca-Cola Vanilla, koffeinhaltiger Softdrink, Einweg Dose, 24 x 330 ml',
+  'fanta-zero-orange': 'Fanta Zero Orange, Softdrink ohne Zucker, Einweg Dosen, 24 x 330 ml',
+  'pfanner-eistee-pfirsich-zero': 'Pfanner Eistee Pfirsich Zero - 8 x 750 ml Vorratspack - Ice Tea Karton ohne Zucker',
+  'lipton-ice-tea-sparkling-zitrone-zero': 'LIPTON ICE TEA Sparkling Lemon Zero, Eistee ohne Zucker, EINWEG Dosen (24 x 0.33 l)',
+  '7up-zero': '7UP Zero, Zuckerfreie Limonade mit Zitronen- und Limettengeschmack in der Dose, EINWEG (24 x 0,33 l)',
+  'coca-cola-zero': 'Coca-Cola Zero Sugar, Softdrink ohne Zucker, Einweg Dosen, 24 x 330 ml',
+  'schwip-schwap-zero-orange': 'Schwip Schwap Zero Orange, 24x0,33l – Zuckerfreies Getränk mit Orangengeschmack, Dose',
+  'spezi-zero': 'Spezi Zero Dosen – Cola Orangenlimonade ohne Zucker, 24 x 0,33 l',
+  'paulaner-spezi-zero': 'Paulaner Spezi Zero, Erfrischungsgetränk, Cola & Orange, Dose, Ohne Zucker, EINWEG (24x0,33l), 24 Stück',
+};
+const all = Object.entries(T).map(([id, title], i) => ({ id, asin: 'A' + i, title, price: 10 }));
+const extra = [
+  { asin: 'X1', title: '7UP Zero 24x0,33l (Packung mit 4)', price: 79.6 },
+  { asin: 'X2', title: 'Coca-Cola Zero Sugar 12 x 330 ml', price: 9 },
+];
+for (const d of drinks) {
+  const hits = findMatches(d, [...all, ...extra]).map((r) => r.id || r.asin);
+  assert.deepEqual(hits, [d.id], `${d.id} erkennt: ${hits.join(', ')}`);
+}
+console.log('Suchregeln ok ✔ (jedes Getränk erkennt genau seinen Artikel)');

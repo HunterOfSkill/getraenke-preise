@@ -81,8 +81,9 @@ function model(d) {
 
 function card(m) {
   const { d, info, best, c, offers } = m;
-  const img = info.image
-    ? `<img class="thumb" src="${esc(info.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+  const imgSrc = d.image || info.image;
+  const img = imgSrc
+    ? `<img class="thumb" src="${esc(imgSrc)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
     : `<div class="thumb placeholder">🥤</div>`;
   const hist = info.history || [];
   const isLow = best && hist.length >= 5 && best.total <= Math.min(...hist.map((h) => h.p));

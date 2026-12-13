@@ -125,3 +125,18 @@ export function upsertHistory(hist, day, price, max = 400) {
 }
 
 export const SHOP_NAMES = { amazon: 'Amazon', joybuy: 'Joybuy' };
+
+// Passt ein Suchergebnis zum Getränk? (alle Pflichtwörter, keine Ausschlusswörter, gleiche Packungsgröße)
+export function findMatches(d, results, { exclude = new Set(), cheaperThan = null } = {}) {
+  const must = (d.match && d.match.length ? d.match : nameTokens(d.name)).map(normalize);
+  const not = (d.exclude || []).map(normalize);
+  const size = parseSize(d.size || d.name);
+  return results.filter((r) => {
+    if (exclude.has(`amazon:${r.asin}`)) return false;
+    const t = ' ' + normalize(r.title) + ' ';
+    if (!must.every((w) => t.includes(' ' + w + ' ') || t.includes(w))) return false;
+    if (not.some((w) => t.includes(' ' + w + ' '))) return false;
+    if (size && !sameSize(size, parseSize(r.title))) return false;
+    return cheaperThan == null || r.price < cheaperThan - 0.01;
+  });
+}

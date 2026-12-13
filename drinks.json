@@ -1,1 +1,201 @@
-[]
+[
+  {
+    "id": "7up-zero",
+    "name": "7UP Zero",
+    "size": "24 x 0,33 l",
+    "image": "images/7up-zero.jpg",
+    "search": "7UP Zero Dose 24 x 0,33 l",
+    "match": [
+      "7up",
+      "zero"
+    ],
+    "exclude": [
+      "packung mit 4",
+      "4er pack",
+      "4 x 24"
+    ],
+    "offers": []
+  },
+  {
+    "id": "coca-cola-vanilla",
+    "name": "Coca-Cola Vanilla",
+    "size": "24 x 0,33 l",
+    "image": "images/coca-cola-vanilla.jpg",
+    "search": "Coca-Cola Vanilla Dose 24 x 330 ml",
+    "match": [
+      "coca cola",
+      "vanill"
+    ],
+    "exclude": [
+      "zero"
+    ],
+    "offers": []
+  },
+  {
+    "id": "coca-cola-zero",
+    "name": "Coca-Cola Zero Sugar",
+    "size": "24 x 0,33 l",
+    "image": "images/coca-cola-zero.jpg",
+    "search": "Coca-Cola Zero Sugar Dose 24 x 330 ml",
+    "match": [
+      "coca cola",
+      "zero"
+    ],
+    "exclude": [
+      "vanille",
+      "vanilla",
+      "cherry",
+      "lemon",
+      "lime"
+    ],
+    "offers": []
+  },
+  {
+    "id": "coca-cola-zero-vanille",
+    "name": "Coca-Cola Zero Vanille",
+    "size": "24 x 0,33 l",
+    "image": "images/coca-cola-zero-vanille.jpg",
+    "search": "Coca-Cola Zero Vanille Dose 24 x 330 ml",
+    "match": [
+      "coca cola",
+      "zero",
+      "vanill"
+    ],
+    "offers": []
+  },
+  {
+    "id": "fanta-forest-berries-zero",
+    "name": "Fanta Forest Berries Zero",
+    "size": "24 x 0,33 l",
+    "image": "images/fanta-forest-berries-zero.jpg",
+    "search": "Fanta Forest Berries Zero Sugar 24 x 330 ml",
+    "match": [
+      "fanta",
+      "forest berries"
+    ],
+    "offers": []
+  },
+  {
+    "id": "fanta-tutti-frutti-zero",
+    "name": "Fanta Tutti Frutti Zero",
+    "size": "24 x 0,33 l",
+    "image": "images/fanta-tutti-frutti-zero.jpg",
+    "search": "Fanta Tutti Frutti ohne Zucker 24 x 330 ml",
+    "match": [
+      "fanta",
+      "tutti frutti"
+    ],
+    "offers": []
+  },
+  {
+    "id": "fanta-zero-orange",
+    "name": "Fanta Zero Orange",
+    "size": "24 x 0,33 l",
+    "image": "images/fanta-zero-orange.jpg",
+    "search": "Fanta Zero Orange Dose 24 x 330 ml",
+    "match": [
+      "fanta",
+      "zero",
+      "orange"
+    ],
+    "exclude": [
+      "tutti",
+      "berries",
+      "mango",
+      "exotic"
+    ],
+    "offers": []
+  },
+  {
+    "id": "lipton-ice-tea-sparkling-zitrone-zero",
+    "name": "Lipton Ice Tea Sparkling Zitrone Zero",
+    "size": "24 x 0,33 l",
+    "image": "images/lipton-ice-tea-sparkling-zitrone-zero.jpg",
+    "search": "Lipton Ice Tea Sparkling Lemon Zero 24 x 0,33 l",
+    "match": [
+      "lipton",
+      "sparkling",
+      "zero"
+    ],
+    "offers": []
+  },
+  {
+    "id": "paulaner-spezi-zero",
+    "name": "Paulaner Spezi Zero",
+    "size": "24 x 0,33 l",
+    "image": "images/paulaner-spezi-zero.jpg",
+    "search": "Paulaner Spezi Zero Dose 24 x 0,33 l",
+    "match": [
+      "paulaner",
+      "spezi",
+      "zero"
+    ],
+    "offers": []
+  },
+  {
+    "id": "pfanner-eistee-pfirsich-zero",
+    "name": "Pfanner Eistee Pfirsich Zero",
+    "size": "8 x 0,75 l",
+    "image": "images/pfanner-eistee-pfirsich-zero.jpg",
+    "search": "Pfanner Eistee Pfirsich Zero 8 x 750 ml",
+    "match": [
+      "pfanner",
+      "pfirsich",
+      "zero"
+    ],
+    "offers": []
+  },
+  {
+    "id": "schwip-schwap-zero-orange",
+    "name": "Schwip Schwap Zero Orange",
+    "size": "24 x 0,33 l",
+    "image": "images/schwip-schwap-zero-orange.jpg",
+    "search": "Schwip Schwap Zero Orange 24 x 0,33 l",
+    "match": [
+      "schwip schwap",
+      "zero",
+      "orange"
+    ],
+    "offers": []
+  },
+  {
+    "id": "spezi-zero",
+    "name": "Spezi Zero",
+    "size": "24 x 0,33 l",
+    "image": "images/spezi-zero.jpg",
+    "search": "Spezi Zero Dosen 24 x 0,33 l",
+    "match": [
+      "spezi",
+      "zero"
+    ],
+    "exclude": [
+      "paulaner"
+    ],
+    "offers": []
+  },
+  {
+    "id": "sprite-zero",
+    "name": "Sprite Zero Sugar",
+    "size": "24 x 0,33 l",
+    "image": "images/sprite-zero.jpg",
+    "search": "Sprite Zero Sugar Dose 24 x 330 ml",
+    "match": [
+      "sprite",
+      "zero"
+    ],
+    "offers": []
+  },
+  {
+    "id": "veltins-remix-cola-orange",
+    "name": "Veltins Remix Cola-Orange",
+    "size": "24 x 0,33 l",
+    "image": "images/veltins-remix-cola-orange.jpg",
+    "search": "Veltins Remix Cola-Orange 24 x 0,33 l Dose",
+    "match": [
+      "veltins",
+      "remix",
+      "cola orange"
+    ],
+    "offers": []
+  }
+]

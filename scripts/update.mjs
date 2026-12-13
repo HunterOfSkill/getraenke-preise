@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import * as cheerio from 'cheerio';
 import {
   parsePrice, parseEuro, priceFrom, parseSize, sameSize, nameTokens, normalize,
-  offerInfo, upsertHistory, today, sleep, round2,
+  offerInfo, upsertHistory, today, sleep, round2, findMatches,
 } from './lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -158,6 +158,8 @@ async function searchAmazon(query) {
   return out;
 }
 
+const searchQuery = (d) => d.search || `${d.name} ${d.size || ''}`.trim();
+
 // ---------- Andere Shops (Joybuy usw.) ----------
 async function scrapeGeneric(url) {
   const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -217,6 +219,24 @@ async function resolveUrl(url) {
 // ---------- Ablauf ----------
 let changedDrinks = false;
 let blockedCount = 0;
+
+// Getränke ohne Link: passenden Amazon-Artikel suchen und automatisch übernehmen
+for (const d of drinks) {
+  if (only && d.id !== only) continue;
+  if ((d.offers || []).length) continue;
+  log(`\n🔎 Kein Link für ${d.name} – suche: ${searchQuery(d)}`);
+  let results = null;
+  try { results = await searchAmazon(searchQuery(d)); } catch (e) { log('  Suche fehlgeschlagen:', e.message.split('\n')[0]); }
+  const m = results && findMatches(d, results)[0]; // erstes passendes Ergebnis = meist der Original-Artikel
+  if (m) {
+    d.offers = [{ url: `https://www.amazon.de/dp/${m.asin}`, auto: true }];
+    changedDrinks = true;
+    log(`  ➜ übernommen: ${m.title.slice(0, 80)} (${m.asin})`);
+  } else {
+    log(results ? '  nichts Passendes gefunden' : '  Suche blockiert');
+  }
+  await sleep(3000 + Math.random() * 3000);
+}
 
 for (const d of drinks) {
   if (only && d.id !== only) continue;
@@ -293,21 +313,14 @@ for (const d of drinks) {
   if (only && d.id !== only) continue;
   const noOffers = !(d.offers || []).length;
   if (!(forceSearch || (isMonday && !only) || noOffers)) continue;
-  const query = d.search || `${d.name} ${d.size || ''}`.trim();
+  const query = searchQuery(d);
   log(`\n🔎 Suche: ${query}`);
   let results;
   try { results = await searchAmazon(query); } catch (e) { log('  Suche fehlgeschlagen:', e.message.split('\n')[0]); continue; }
   if (!results) { log('  Suche blockiert'); continue; }
-  const tokens = nameTokens(d.name);
-  const size = parseSize(d.size || d.name);
   const best = data.drinks[d.id]?.best?.total ?? null;
-  const matches = results.filter((r) => {
-    if (tracked.has(`amazon:${r.asin}`)) return false;
-    const t = normalize(r.title);
-    if (!tokens.every((w) => t.split(' ').includes(w) || t.includes(w))) return false;
-    if (size && !sameSize(size, parseSize(r.title))) return false;
-    return best == null || r.price < best - 0.01;
-  }).sort((a, b) => a.price - b.price).slice(0, 3);
+  const matches = findMatches(d, results, { exclude: tracked, cheaperThan: best })
+    .sort((a, b) => a.price - b.price).slice(0, 3);
   data.suggestions = data.suggestions.filter((s) => s.drink !== d.id);
   for (const m of matches) {
     data.suggestions.push({
