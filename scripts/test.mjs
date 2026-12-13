@@ -110,3 +110,14 @@ console.log('Alle-Angebote-Liste ok ✔');
 const libSrc = fs.readFileSync(new URL('./lib.mjs', import.meta.url), 'utf8');
 assert.ok(!/^\s*import\s[^;]*from\s+['"][^./]/m.test(libSrc), 'lib.mjs darf keine Pakete wie cheerio importieren (App im Browser)');
 console.log('Browser-tauglich ✔');
+
+// Echte Antworten mit Hauptangebot (Amazon selbst bzw. Händler) und mehreren Verkäufern
+const fx = (name) => parseAod(fs.readFileSync(new URL(`./fixtures/alle-angebote-${name}.html`, import.meta.url), 'utf8'));
+assert.deepEqual(fx('cola-vanilla').map((o) => [o.seller, o.total]), [['Amazon', 17.99], ['IremVI (83 % positiv)', 33.99]]);
+assert.deepEqual(fx('cola-zero').map((o) => [o.seller, o.price, o.shipping, o.total]), [
+  ['Shishamour (62 % positiv)', 24.9, 0, 24.9], ['Good4 you (62 % positiv)', 25.2, 0, 25.2],
+  ['Getränkeland Online (77 % positiv)', 29.86, 0, 29.86], ['Italian Delivery SRL (37 % positiv)', 31.6, 0, 31.6],
+  ['Looksogood-eu (60 % positiv)', 18.6, 15.99, 34.59], ['B.L.K (69 % positiv)', 36.13, 0, 36.13],
+]);
+assert.equal(fx('7up').length, 1);
+console.log('Echte Angebotslisten ok ✔');

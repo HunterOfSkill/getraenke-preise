@@ -123,7 +123,6 @@ async function scrapeAmazon(asin) {
       const r = await context.request.get(u, { headers: { 'x-requested-with': 'XMLHttpRequest', referer: url }, timeout: 30000 });
       ajaxHtml = await r.text();
       if (!isBlocked(ajaxHtml)) offers = parseAod(ajaxHtml);
-      if (offers.length) await saveAodSample(asin, ajaxHtml);
       if (offers.length) break;
     } catch (e) {
       log('  AOD-Fehler:', e.message.split('\n')[0]);
@@ -139,17 +138,6 @@ async function scrapeAmazon(asin) {
   if (!title && !offers.length) return { status: 'error', error: 'Seite nicht erkannt' };
   if (!offers.length) return { status: 'unavailable', title, image };
   return { status: 'ok', title, image, offers, via };
-}
-
-// Vorübergehend: Beispiele der Liste "Alle Angebote" speichern, um das Hauptangebot zu prüfen
-const SAMPLE_ASINS = ['B01CFWDOZS', 'B0DPKTTXQX'];
-async function saveAodSample(asin, html) {
-  if (!SAMPLE_ASINS.includes(asin)) return;
-  const file = path.join(ROOT, 'data', 'debug', `alle-angebote-${asin}.html`);
-  if (await fs.access(file).then(() => true, () => false)) return;
-  await fs.mkdir(path.dirname(file), { recursive: true });
-  await fs.writeFile(file, html.slice(0, 400000));
-  log(`  (Beispiel gespeichert: data/debug/alle-angebote-${asin}.html)`);
 }
 
 // Einmal pro Lauf den Teil "Alle Angebote" speichern, falls er nicht gelesen werden konnte
