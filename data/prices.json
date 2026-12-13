@@ -1,1 +1,95 @@
-{"offers":{},"drinks":{},"suggestions":[]}
+{
+ "offers": {},
+ "drinks": {
+  "7up-zero": {
+   "history": [],
+   "best": null,
+   "liters": 7.92,
+   "image": "images/7up-zero.jpg"
+  },
+  "coca-cola-vanilla": {
+   "history": [],
+   "best": null,
+   "liters": 7.92,
+   "image": "images/coca-cola-vanilla.jpg"
+  },
+  "coca-cola-zero": {
+   "history": [],
+   "best": null,
+   "liters": 7.92,
+   "image": "images/coca-cola-zero.jpg"
+  },
+  "coca-cola-zero-vanille": {
+   "history": [],
+   "best": null,
+   "liters": 7.92,
+   "image": "images/coca-cola-zero-vanille.jpg"
+  },
+  "fanta-forest-berries-zero": {
+   "history": [],
+   "best": null,
+   "liters": 7.92,
+   "image": "images/fanta-forest-berries-zero.jpg"
+  },
+  "fanta-tutti-frutti-zero": {
+   "history": [],
+   "best": null,
+   "liters": 7.92,
+   "image": "images/fanta-tutti-frutti-zero.jpg"
+  },
+  "fanta-zero-orange": {
+   "history": [],
+   "best": null,
+   "liters": 7.92,
+   "image": "images/fanta-zero-orange.jpg"
+  },
+  "lipton-ice-tea-sparkling-zitrone-zero": {
+   "history": [],
+   "best": null,
+   "liters": 7.92,
+   "image": "images/lipton-ice-tea-sparkling-zitrone-zero.jpg"
+  },
+  "paulaner-spezi-zero": {
+   "history": [],
+   "best": null,
+   "liters": 7.92,
+   "image": "images/paulaner-spezi-zero.jpg"
+  },
+  "pfanner-eistee-pfirsich-zero": {
+   "history": [],
+   "best": null,
+   "liters": 6,
+   "image": "images/pfanner-eistee-pfirsich-zero.jpg"
+  },
+  "schwip-schwap-zero-orange": {
+   "history": [],
+   "best": null,
+   "liters": 7.92,
+   "image": "images/schwip-schwap-zero-orange.jpg"
+  },
+  "spezi-zero": {
+   "history": [],
+   "best": null,
+   "liters": 7.92,
+   "image": "images/spezi-zero.jpg"
+  },
+  "sprite-zero": {
+   "history": [],
+   "best": null,
+   "liters": 7.92,
+   "image": "images/sprite-zero.jpg"
+  },
+  "veltins-remix-cola-orange": {
+   "history": [],
+   "best": null,
+   "liters": 7.92,
+   "image": "images/veltins-remix-cola-orange.jpg"
+  }
+ },
+ "suggestions": [],
+ "updated": "2026-12-13T03:11:11.611Z",
+ "lastRun": {
+  "at": "2026-12-13T03:11:11.611Z",
+  "blocked": 0
+ }
+}
