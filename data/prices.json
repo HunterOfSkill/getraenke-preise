@@ -658,6 +658,124 @@
     }
    ],
    "lastOk": "2026-12-13T18:15:50.157Z"
+  },
+  "amazon:B007C7KGKI": {
+   "history": [
+    {
+     "d": "2026-12-14",
+     "p": 37.5
+    }
+   ],
+   "since": "2026-12-13T23:22:46.276Z",
+   "shop": "amazon",
+   "url": "https://www.amazon.de/dp/B007C7KGKI",
+   "checked": "2026-12-13T23:22:46.290Z",
+   "status": "ok",
+   "title": "Coca-Cola Zero Sugar – Cola Soda ohne Zucker, keine Kalorien – Packung mit 24 Dosen 330 ml",
+   "image": "https://m.media-amazon.com/images/I/71gofAdO7LL._SL1500_.jpg",
+   "price": 19,
+   "shipping": 18.5,
+   "total": 37.5,
+   "seller": "Global Dream ⭐⭐⭐⭐⭐ KOSTENLOSE RÜCKGABE (89 % positiv)",
+   "sellers": [
+    {
+     "price": 26.24,
+     "shipping": 0,
+     "total": 26.24,
+     "seller": "Good4 you (62 % positiv)"
+    },
+    {
+     "price": 34.5,
+     "shipping": 0,
+     "total": 34.5,
+     "seller": "✅ SALES GLOBAL ✅ (27 % positiv)"
+    },
+    {
+     "price": 19,
+     "shipping": 18.5,
+     "total": 37.5,
+     "seller": "Global Dream ⭐⭐⭐⭐⭐ KOSTENLOSE RÜCKGABE (89 % positiv)"
+    }
+   ],
+   "lastOk": "2026-12-13T23:22:46.290Z",
+   "cheapest": {
+    "total": 26.24,
+    "seller": "Good4 you (62 % positiv)"
+   }
+  },
+  "amazon:B0CZXYD2XS": {
+   "history": [
+    {
+     "d": "2026-12-14",
+     "p": 28.9
+    }
+   ],
+   "since": "2026-12-13T23:23:03.519Z",
+   "shop": "amazon",
+   "url": "https://www.amazon.de/dp/B0CZXYD2XS",
+   "checked": "2026-12-13T23:23:03.519Z",
+   "status": "ok",
+   "title": "Coca-Cola Zero Zuccheri Zero Cafeína, 24 Dosen à 330 ml",
+   "image": "https://m.media-amazon.com/images/I/71SLfty54jL._SL1500_.jpg",
+   "price": 28.9,
+   "shipping": 0,
+   "total": 28.9,
+   "seller": "Infinity Commerce s.r.o (83 % positiv)",
+   "sellers": [
+    {
+     "price": 28.9,
+     "shipping": 0,
+     "total": 28.9,
+     "seller": "Infinity Commerce s.r.o (83 % positiv)"
+    },
+    {
+     "price": 32,
+     "shipping": 0,
+     "total": 32,
+     "seller": "ROKI SHOP (75 % positiv)"
+    },
+    {
+     "price": 37.07,
+     "shipping": 0,
+     "total": 37.07,
+     "seller": "Italiaen Gourmet (77 % positiv)"
+    },
+    {
+     "price": 22.4,
+     "shipping": 18.5,
+     "total": 40.9,
+     "seller": "Global Dream ⭐⭐⭐⭐⭐ KOSTENLOSE RÜCKGABE (89 % positiv)"
+    }
+   ],
+   "lastOk": "2026-12-13T23:23:03.519Z"
+  },
+  "amazon:B0G25XRGCC": {
+   "history": [
+    {
+     "d": "2026-12-14",
+     "p": 16.39
+    }
+   ],
+   "since": "2026-12-13T23:23:21.150Z",
+   "shop": "amazon",
+   "url": "https://www.amazon.de/dp/B0G25XRGCC",
+   "checked": "2026-12-13T23:23:21.150Z",
+   "status": "ok",
+   "title": "Lipton Ice Tea Mix 24 Dosen (24 x 330 ml) – 12x Sparkling Lemon Zero, 6x Sparkling Lemon, 6x Sparkling Peach – Erfrischender Getränkemix mit Kohlensäure",
+   "image": "https://m.media-amazon.com/images/I/61BF3vIgD2L._SY300_SX300_QL70_ML2_.jpg",
+   "price": 16.39,
+   "shipping": 0,
+   "total": 16.39,
+   "seller": "Pennguin-DE (89 % positiv)",
+   "sellers": [
+    {
+     "price": 16.39,
+     "shipping": 0,
+     "total": 16.39,
+     "seller": "Pennguin-DE (89 % positiv)"
+    }
+   ],
+   "lastOk": "2026-12-13T23:23:21.150Z"
   }
  },
  "drinks": {
@@ -665,6 +783,11 @@
    "history": [
     {
      "d": "2026-12-13",
+     "p": 18.9,
+     "u": 1
+    },
+    {
+     "d": "2026-12-14",
      "p": 18.9,
      "u": 1
     }
@@ -686,6 +809,10 @@
     {
      "d": "2026-12-13",
      "p": 17.99
+    },
+    {
+     "d": "2026-12-14",
+     "p": 17.99
     }
    ],
    "best": {
@@ -703,6 +830,10 @@
    "history": [
     {
      "d": "2026-12-13",
+     "p": 22.34
+    },
+    {
+     "d": "2026-12-14",
      "p": 22.34
     }
    ],
@@ -722,6 +853,10 @@
     {
      "d": "2026-12-13",
      "p": 14.48
+    },
+    {
+     "d": "2026-12-14",
+     "p": 14.48
     }
    ],
    "best": {
@@ -739,6 +874,10 @@
    "history": [
     {
      "d": "2026-12-13",
+     "p": 23.76
+    },
+    {
+     "d": "2026-12-14",
      "p": 23.76
     }
    ],
@@ -763,15 +902,19 @@
     {
      "d": "2026-12-13",
      "p": 21.32
+    },
+    {
+     "d": "2026-12-14",
+     "p": 16.39
     }
    ],
    "best": {
-    "key": "amazon:B08YHT8V3F",
-    "total": 21.32,
+    "key": "amazon:B0G25XRGCC",
+    "total": 16.39,
     "shop": "amazon",
-    "seller": "Amazon",
+    "seller": "Pennguin-DE (89 % positiv)",
     "fresh": true,
-    "lastOk": "2026-12-13T06:45:37.756Z"
+    "lastOk": "2026-12-13T23:23:21.150Z"
    },
    "liters": 7.92,
    "image": "images/lipton-ice-tea-sparkling-zitrone-zero.jpg"
@@ -780,6 +923,10 @@
    "history": [
     {
      "d": "2026-12-13",
+     "p": 22.8
+    },
+    {
+     "d": "2026-12-14",
      "p": 22.8
     }
    ],
@@ -799,6 +946,10 @@
     {
      "d": "2026-12-13",
      "p": 9.52
+    },
+    {
+     "d": "2026-12-14",
+     "p": 9.52
     }
    ],
    "best": {
@@ -816,6 +967,10 @@
    "history": [
     {
      "d": "2026-12-13",
+     "p": 23.76
+    },
+    {
+     "d": "2026-12-14",
      "p": 23.76
     }
    ],
@@ -835,15 +990,19 @@
     {
      "d": "2026-12-13",
      "p": 34.49
+    },
+    {
+     "d": "2026-12-14",
+     "p": 28.9
     }
    ],
    "best": {
-    "key": "amazon:B086X52GJ1",
-    "total": 34.49,
+    "key": "amazon:B0CZXYD2XS",
+    "total": 28.9,
     "shop": "amazon",
-    "seller": "Fooody4u GmbH",
+    "seller": "Infinity Commerce s.r.o (83 % positiv)",
     "fresh": true,
-    "lastOk": "2026-12-13T11:28:26.240Z"
+    "lastOk": "2026-12-13T23:23:03.519Z"
    },
    "liters": 7.92,
    "image": "images/coca-cola-zero.jpg",
@@ -863,6 +1022,10 @@
    "history": [
     {
      "d": "2026-12-13",
+     "p": 20.4
+    },
+    {
+     "d": "2026-12-14",
      "p": 20.4
     }
    ],
@@ -888,6 +1051,10 @@
     {
      "d": "2026-12-13",
      "p": 30
+    },
+    {
+     "d": "2026-12-14",
+     "p": 30
     }
    ],
    "best": {
@@ -908,9 +1075,9 @@
    "image": null
   }
  },
- "updated": "2026-12-13T18:15:56.131Z",
+ "updated": "2026-12-13T23:23:26.083Z",
  "lastRun": {
-  "at": "2026-12-13T18:15:56.131Z",
+  "at": "2026-12-13T23:23:26.083Z",
   "blocked": 0
  },
  "searchTried": {
@@ -924,27 +1091,27 @@
   "veltins-remix-cola-orange": "2026-12-13",
   "7up-zero": "2026-12-13",
   "coca-cola-zero": "2026-12-13",
-  "schwip-schwap-zero-orange": "2026-12-13",
+  "schwip-schwap-zero-orange": "2026-12-14",
   "spezi-zero": "2026-12-13",
-  "coca-cola-zero-vanille": "2026-12-13",
+  "coca-cola-zero-vanille": "2026-12-14",
   "fanta-forest-berries-zero": "2026-12-13",
   "paulaner-spezi-zero-0-5-l": "2026-12-13",
-  "veltins-remix-cola-orange-zero": "2026-12-13"
+  "veltins-remix-cola-orange-zero": "2026-12-14"
  },
  "altSearched": {
-  "7up-zero": "2026-12-13",
-  "coca-cola-vanilla": "2026-12-13",
-  "coca-cola-zero": "2026-12-13",
-  "fanta-forest-berries-zero": "2026-12-13",
-  "fanta-tutti-frutti-zero": "2026-12-13",
-  "fanta-zero-orange": "2026-12-13",
-  "lipton-ice-tea-sparkling-zitrone-zero": "2026-12-13",
-  "paulaner-spezi-zero": "2026-12-13",
-  "pfanner-eistee-pfirsich-zero": "2026-12-13",
-  "spezi-zero": "2026-12-13",
-  "sprite-zero": "2026-12-13",
+  "7up-zero": "2026-12-14",
+  "coca-cola-vanilla": "2026-12-14",
+  "coca-cola-zero": "2026-12-14",
+  "fanta-forest-berries-zero": "2026-12-14",
+  "fanta-tutti-frutti-zero": "2026-12-14",
+  "fanta-zero-orange": "2026-12-14",
+  "lipton-ice-tea-sparkling-zitrone-zero": "2026-12-14",
+  "paulaner-spezi-zero": "2026-12-14",
+  "pfanner-eistee-pfirsich-zero": "2026-12-14",
+  "spezi-zero": "2026-12-14",
+  "sprite-zero": "2026-12-14",
   "veltins-remix-cola-orange": "2026-12-13",
-  "paulaner-spezi-zero-0-5-l": "2026-12-13"
+  "paulaner-spezi-zero-0-5-l": "2026-12-14"
  },
  "dropped": {},
  "rules": 3

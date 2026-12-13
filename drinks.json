@@ -77,6 +77,16 @@
         "url": "https://www.amazon.de/dp/B0GG5JLZ86",
         "auto": true,
         "alt": true
+      },
+      {
+        "url": "https://www.amazon.de/dp/B007C7KGKI",
+        "auto": true,
+        "alt": true
+      },
+      {
+        "url": "https://www.amazon.de/dp/B0CZXYD2XS",
+        "auto": true,
+        "alt": true
       }
     ]
   },
@@ -182,6 +192,11 @@
       {
         "url": "https://www.amazon.de/dp/B08YHT8V3F",
         "auto": true
+      },
+      {
+        "url": "https://www.amazon.de/dp/B0G25XRGCC",
+        "auto": true,
+        "alt": true
       }
     ]
   },
