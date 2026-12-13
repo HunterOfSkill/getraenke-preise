@@ -1,0 +1,62 @@
+name: Liste bearbeiten
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: daten
+  cancel-in-progress: false
+
+jobs:
+  edit:
+    # Nur du und eingeladene Mitbearbeiter dürfen die Liste ändern
+    if: >-
+      contains(fromJSON('["OWNER","COLLABORATOR","MEMBER"]'), github.event.issue.author_association) &&
+      (startsWith(github.event.issue.title, '[Getränk]') ||
+       startsWith(github.event.issue.title, '[Link]') ||
+       startsWith(github.event.issue.title, '[Entfernen]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: edit
+        name: drinks.json ändern
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: node scripts/issue.mjs
+      - name: Preise für das Getränk holen
+        if: steps.edit.outputs.ok == 'true'
+        env:
+          DRINK_ID: ${{ steps.edit.outputs.id }}
+        run: |
+          npx playwright install --with-deps chromium
+          node scripts/update.mjs --only "${DRINK_ID:-__keins__}"
+      - name: Speichern
+        if: steps.edit.outputs.ok == 'true'
+        run: |
+          git config user.name "preis-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data drinks.json
+          git diff --cached --quiet || git commit -m "Liste: ${{ github.event.issue.number }}"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+      - name: Issue schließen
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MSG: ${{ steps.edit.outputs.msg || 'Da ist etwas schiefgelaufen – siehe Actions-Log.' }}
+          NR: ${{ github.event.issue.number }}
+        run: |
+          gh issue close "$NR" --repo "$GITHUB_REPOSITORY" --comment "$MSG
+
+          Die App zeigt die Änderung in 1–2 Minuten an."

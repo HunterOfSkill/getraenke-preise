@@ -1,0 +1,335 @@
+// Holt die aktuellen Preise aller Getränke und schreibt data/prices.json.
+//   node scripts/update.mjs              -> alle Getränke (montags auch Suche nach neuen Angeboten)
+//   node scripts/update.mjs --search     -> zusätzlich Suche nach neuen Angeboten erzwingen
+//   node scripts/update.mjs --only <id>  -> nur ein Getränk
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as cheerio from 'cheerio';
+import {
+  parsePrice, parseEuro, priceFrom, parseSize, sameSize, nameTokens, normalize,
+  offerInfo, upsertHistory, today, sleep, round2,
+} from './lib.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2);
+const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
+const forceSearch = args.includes('--search');
+const log = (...a) => console.log(...a);
+
+const config = JSON.parse(await fs.readFile(path.join(ROOT, 'config.json'), 'utf8'));
+const drinksFile = path.join(ROOT, 'drinks.json');
+const drinks = JSON.parse(await fs.readFile(drinksFile, 'utf8'));
+const dataFile = path.join(ROOT, 'data', 'prices.json');
+let data;
+try { data = JSON.parse(await fs.readFile(dataFile, 'utf8')); } catch { data = {}; }
+data.offers ||= {};
+data.drinks ||= {};
+data.suggestions ||= [];
+
+const day = today();
+const isMonday = new Date().toLocaleDateString('en-US', { weekday: 'short', timeZone: 'Europe/Berlin' }) === 'Mon';
+
+// ---------- Browser ----------
+const { chromium } = await import('playwright');
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+const browser = await chromium.launch({
+  args: ['--disable-blink-features=AutomationControlled'],
+  executablePath: process.env.CHROMIUM_PATH || undefined,
+});
+const context = await browser.newContext({
+  locale: 'de-DE',
+  timezoneId: 'Europe/Berlin',
+  userAgent: UA,
+  viewport: { width: 1366, height: 900 },
+  extraHTTPHeaders: { 'Accept-Language': 'de-DE,de;q=0.9,en;q=0.5' },
+});
+await context.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => undefined }));
+const page = await context.newPage();
+await page.route('**/*', (r) =>
+  ['image', 'font', 'media'].includes(r.request().resourceType()) ? r.abort() : r.continue());
+
+const isBlocked = (html) =>
+  /validateCaptcha|Geben Sie die Zeichen unten ein|Enter the characters you see|api-services-support@amazon/i.test(html);
+
+// ---------- Amazon ----------
+let amazonReady = false;
+async function amazonSetup() {
+  if (amazonReady) return;
+  amazonReady = true;
+  try {
+    await page.goto('https://www.amazon.de/', { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page.locator('#sp-cc-accept').click({ timeout: 4000 }).catch(() => {});
+    // Lieferadresse auf deutsche PLZ setzen, sonst zeigt Amazon evtl. keine Preise (Server stehen in den USA)
+    await page.locator('#nav-global-location-popover-link').click({ timeout: 8000 });
+    await page.locator('#GLUXZipUpdateInput').fill(String(config.plz || '10115'), { timeout: 8000 });
+    await page.locator('#GLUXZipUpdate').click({ timeout: 5000 });
+    await sleep(2500);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    const loc = (await page.locator('#glow-ingress-line2').textContent({ timeout: 5000 }).catch(() => '')) || '';
+    log('Amazon Lieferort:', loc.trim() || '(unbekannt)');
+  } catch (e) {
+    log('Amazon: Lieferort setzen fehlgeschlagen:', e.message.split('\n')[0]);
+  }
+}
+
+function parseAod(html) {
+  const $ = cheerio.load(html);
+  const out = [];
+  $('#aod-pinned-offer, #aod-offer').each((_, el) => {
+    const e = $(el);
+    const heading = e.find('#aod-offer-heading').text().trim();
+    if (heading && !/neu|new/i.test(heading)) return; // nur Neuware
+    const price = priceFrom($, e.find('.a-price:not(.a-text-price)').first());
+    if (price == null) return;
+    const seller = (
+      e.find('#aod-offer-soldBy a').first().text() ||
+      e.find('#aod-offer-soldBy .a-col-right span').first().text() || ''
+    ).trim();
+    const dp = e.find('[data-csa-c-delivery-price]').first().attr('data-csa-c-delivery-price') || '';
+    const shipping = !dp || /gratis|kostenlos|free/i.test(dp) ? 0 : (parseEuro(dp) ?? parsePrice(dp) ?? 0);
+    out.push({ price, shipping, total: round2(price + shipping), seller: seller || 'Amazon' });
+  });
+  const seen = new Set();
+  return out
+    .filter((o) => { const k = o.seller + o.total; if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b) => a.total - b.total);
+}
+
+async function scrapeAmazon(asin) {
+  await amazonSetup();
+  const url = `https://www.amazon.de/dp/${asin}`;
+  const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  await sleep(1200);
+  const html = await page.content();
+  if (isBlocked(html)) return { status: 'blocked' };
+  if (resp && resp.status() === 404) return { status: 'notfound' };
+  const $ = cheerio.load(html);
+  const title = $('#productTitle').text().trim();
+  const img = $('#landingImage');
+  const image = img.attr('data-old-hires') || img.attr('src') || $('#imgTagWrapperId img').attr('src') || null;
+
+  const buybox =
+    priceFrom($, $('#corePrice_feature_div .a-price').first()) ??
+    priceFrom($, $('#corePriceDisplay_desktop_feature_div .a-price:not(.a-text-price)').first()) ??
+    priceFrom($, $('#apex_desktop .a-price:not(.a-text-price)').first()) ??
+    parsePrice($('#price_inside_buybox').text());
+  const buyboxSeller = (
+    $('#sellerProfileTriggerId').text() ||
+    $('#merchantInfoFeature_feature_div .offer-display-feature-text-message').first().text() ||
+    ''
+  ).trim();
+
+  // Alle Verkäufer ("Alle Angebote")
+  let offers = [];
+  try {
+    const r = await context.request.get(
+      `https://www.amazon.de/gp/product/ajax/aodAjaxMain/?asin=${asin}&pc=dp&experienceId=aodAjaxMain`,
+      { headers: { 'x-requested-with': 'XMLHttpRequest', referer: url }, timeout: 30000 },
+    );
+    const h = await r.text();
+    if (!isBlocked(h)) offers = parseAod(h);
+  } catch (e) {
+    log('  AOD-Fehler:', e.message.split('\n')[0]);
+  }
+  if (!offers.length && buybox != null) {
+    offers = [{ price: buybox, shipping: 0, total: buybox, seller: buyboxSeller || 'Amazon' }];
+  }
+  if (!title && !offers.length) return { status: 'error', error: 'Seite nicht erkannt' };
+  if (!offers.length) return { status: 'unavailable', title, image };
+  return { status: 'ok', title, image, offers };
+}
+
+async function searchAmazon(query) {
+  await amazonSetup();
+  await page.goto(`https://www.amazon.de/s?k=${encodeURIComponent(query)}`, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  await sleep(1500);
+  const html = await page.content();
+  if (isBlocked(html)) return null;
+  const $ = cheerio.load(html);
+  const out = [];
+  $('div[data-component-type="s-search-result"]').each((_, el) => {
+    const e = $(el);
+    const asin = e.attr('data-asin');
+    const title = e.find('h2').text().trim();
+    const price = priceFrom($, e.find('.a-price:not(.a-text-price)').first());
+    if (asin && title && price != null) out.push({ asin, title, price, image: e.find('img.s-image').attr('src') || null });
+  });
+  return out;
+}
+
+// ---------- Andere Shops (Joybuy usw.) ----------
+async function scrapeGeneric(url) {
+  const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  await page.waitForLoadState('networkidle', { timeout: 12000 }).catch(() => {});
+  if (resp && resp.status() === 404) return { status: 'notfound' };
+  const html = await page.content();
+  if (/captcha/i.test(html) && html.length < 20000) return { status: 'blocked' };
+  const $ = cheerio.load(html);
+  let title = null, image = null, price = null, outOfStock = false;
+
+  const walk = (n) => {
+    if (!n || typeof n !== 'object') return;
+    if (Array.isArray(n)) return n.forEach(walk);
+    const type = [].concat(n['@type'] || []);
+    if (type.includes('Product')) {
+      title ||= n.name;
+      image ||= Array.isArray(n.image) ? (typeof n.image[0] === 'string' ? n.image[0] : n.image[0]?.url) : (typeof n.image === 'string' ? n.image : n.image?.url);
+      for (const o of [].concat(n.offers || [])) {
+        const p = parsePrice(o.price ?? o.lowPrice);
+        if (p != null && (price == null || p < price)) price = p;
+        if (/OutOfStock|SoldOut/i.test(o.availability || '')) outOfStock = true;
+      }
+    }
+    if (n['@graph']) walk(n['@graph']);
+  };
+  $('script[type="application/ld+json"]').each((_, s) => { try { walk(JSON.parse($(s).text())); } catch {} });
+
+  price ??= parsePrice($('meta[property="product:price:amount"]').attr('content'))
+    ?? parsePrice($('meta[property="og:price:amount"]').attr('content'))
+    ?? parsePrice($('[itemprop="price"]').attr('content'));
+  title ||= $('meta[property="og:title"]').attr('content') || $('h1').first().text().trim() || $('title').text().trim();
+  image ||= $('meta[property="og:image"]').attr('content') || null;
+
+  if (price == null) {
+    // Letzter Versuch: sichtbares Element mit "price" in der Klasse
+    const texts = await page.evaluate(() =>
+      [...document.querySelectorAll('[class*="price" i]')]
+        .filter((e) => e.offsetParent && /\d[.,]\d{2}/.test(e.textContent) && e.textContent.length < 40)
+        .slice(0, 5).map((e) => e.textContent));
+    for (const t of texts) { price = parseEuro(t) ?? parsePrice(t); if (price != null) break; }
+  }
+  if (price == null) return { status: outOfStock ? 'unavailable' : 'error', title, image, error: 'Kein Preis gefunden' };
+  if (outOfStock) return { status: 'unavailable', title, image };
+  return { status: 'ok', title, image, offers: [{ price, shipping: null, total: price, seller: null }] };
+}
+
+// Kurzlinks wie amzn.eu/d/xyz auflösen
+async function resolveUrl(url) {
+  try {
+    const r = await fetch(url, { redirect: 'follow', headers: { 'user-agent': UA } });
+    return r.url;
+  } catch {
+    try { await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 }); return page.url(); } catch { return url; }
+  }
+}
+
+// ---------- Ablauf ----------
+let changedDrinks = false;
+let blockedCount = 0;
+
+for (const d of drinks) {
+  if (only && d.id !== only) continue;
+  log(`\n▶ ${d.name}`);
+
+  for (const o of d.offers || []) {
+    let info = offerInfo(o.url);
+    if (info?.needsResolve) {
+      const real = await resolveUrl(o.url);
+      info = offerInfo(real);
+      if (info?.key) { o.url = info.url; changedDrinks = true; }
+    }
+    if (!info?.key) { log('  ✗ Link nicht erkannt:', o.url); continue; }
+
+    let res;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        res = info.shop === 'amazon' ? await scrapeAmazon(info.asin) : await scrapeGeneric(info.url);
+      } catch (e) {
+        res = { status: 'error', error: e.message.split('\n')[0] };
+      }
+      if (res.status !== 'blocked' && res.status !== 'error') break;
+      await sleep(8000 + Math.random() * 5000);
+    }
+    if (res.status === 'blocked') blockedCount++;
+
+    const rec = (data.offers[info.key] ||= { history: [] });
+    Object.assign(rec, { shop: info.shop, url: info.url, checked: new Date().toISOString(), status: res.status });
+    if (res.title) rec.title = res.title;
+    if (res.image) rec.image = res.image;
+    if (res.status === 'ok') {
+      const best = res.offers[0];
+      Object.assign(rec, {
+        price: best.price, shipping: best.shipping, total: best.total, seller: best.seller,
+        sellers: res.offers.slice(0, 8), lastOk: rec.checked,
+      });
+      upsertHistory(rec.history, day, best.total);
+      log(`  ✓ ${info.shop}: ${best.total.toFixed(2)} € ${best.seller ? '(' + best.seller + ')' : ''} – ${res.offers.length} Angebot(e)`);
+    } else {
+      log(`  ✗ ${info.shop}: ${res.status}${res.error ? ' – ' + res.error : ''}`);
+    }
+    await sleep(2500 + Math.random() * 3500);
+  }
+}
+
+// Bestpreis pro Getränk
+function computeDrink(d) {
+  const size = parseSize(d.size || d.name);
+  const cands = [];
+  for (const o of d.offers || []) {
+    const info = offerInfo(o.url);
+    const rec = info?.key && data.offers[info.key];
+    if (!rec || rec.total == null) continue;
+    if (rec.status === 'unavailable' || rec.status === 'notfound') continue;
+    cands.push({ key: info.key, rec });
+  }
+  cands.sort((a, b) => a.rec.total - b.rec.total);
+  const entry = (data.drinks[d.id] ||= { history: [] });
+  const best = cands[0];
+  entry.best = best ? {
+    key: best.key, total: best.rec.total, shop: best.rec.shop, seller: best.rec.seller,
+    fresh: best.rec.status === 'ok', lastOk: best.rec.lastOk,
+  } : null;
+  entry.liters = size?.liters ?? null;
+  if (best && best.rec.status === 'ok') upsertHistory(entry.history, day, best.rec.total);
+  entry.image = d.image || cands.map((c) => c.rec.image).find(Boolean)
+    || (d.offers || []).map((o) => data.offers[offerInfo(o.url)?.key]?.image).find(Boolean) || entry.image || null;
+}
+for (const d of drinks) if (!only || d.id === only) computeDrink(d);
+
+// Wöchentliche Suche nach neuen/günstigeren Angeboten (montags, mit --search, oder bei Getränken ohne Links)
+const tracked = new Set(Object.keys(data.offers));
+for (const d of drinks) {
+  if (only && d.id !== only) continue;
+  const noOffers = !(d.offers || []).length;
+  if (!(forceSearch || (isMonday && !only) || noOffers)) continue;
+  const query = d.search || `${d.name} ${d.size || ''}`.trim();
+  log(`\n🔎 Suche: ${query}`);
+  let results;
+  try { results = await searchAmazon(query); } catch (e) { log('  Suche fehlgeschlagen:', e.message.split('\n')[0]); continue; }
+  if (!results) { log('  Suche blockiert'); continue; }
+  const tokens = nameTokens(d.name);
+  const size = parseSize(d.size || d.name);
+  const best = data.drinks[d.id]?.best?.total ?? null;
+  const matches = results.filter((r) => {
+    if (tracked.has(`amazon:${r.asin}`)) return false;
+    const t = normalize(r.title);
+    if (!tokens.every((w) => t.split(' ').includes(w) || t.includes(w))) return false;
+    if (size && !sameSize(size, parseSize(r.title))) return false;
+    return best == null || r.price < best - 0.01;
+  }).sort((a, b) => a.price - b.price).slice(0, 3);
+  data.suggestions = data.suggestions.filter((s) => s.drink !== d.id);
+  for (const m of matches) {
+    data.suggestions.push({
+      drink: d.id, asin: m.asin, url: `https://www.amazon.de/dp/${m.asin}`,
+      title: m.title, image: m.image, price: m.price, found: day,
+    });
+  }
+  log(`  ${matches.length} Vorschlag/Vorschläge`);
+  await sleep(3000 + Math.random() * 3000);
+}
+
+// Aufräumen: entfernte Getränke/Links und schon übernommene Vorschläge
+const ids = new Set(drinks.map((d) => d.id));
+const usedKeys = new Set(drinks.flatMap((d) => (d.offers || []).map((o) => offerInfo(o.url)?.key).filter(Boolean)));
+for (const id of Object.keys(data.drinks)) if (!ids.has(id)) delete data.drinks[id];
+for (const k of Object.keys(data.offers)) if (!usedKeys.has(k)) delete data.offers[k];
+data.suggestions = data.suggestions.filter((s) => ids.has(s.drink) && !usedKeys.has(`amazon:${s.asin}`));
+
+if (!only) data.updated = new Date().toISOString();
+data.lastRun = { at: new Date().toISOString(), blocked: blockedCount };
+await fs.mkdir(path.dirname(dataFile), { recursive: true });
+await fs.writeFile(dataFile, JSON.stringify(data, null, 1) + '\n');
+if (changedDrinks) await fs.writeFile(drinksFile, JSON.stringify(drinks, null, 2) + '\n');
+await browser.close();
+log(`\nFertig. ${blockedCount ? blockedCount + ' Abfrage(n) blockiert.' : ''}`);

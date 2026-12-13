@@ -1,0 +1,16 @@
+name: "🗑️ Getränk oder Link entfernen"
+description: Getränk aus der Liste nehmen oder einzelnen Link entfernen
+title: "[Entfernen] "
+body:
+  - type: input
+    id: getraenk
+    attributes:
+      label: Getränk
+      description: Name oder ID des Getränks
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Nur diesen Link entfernen
+      description: Leer lassen, um das ganze Getränk zu entfernen

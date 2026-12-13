@@ -1,0 +1,35 @@
+name: "🥤 Getränk hinzufügen"
+description: Neues Getränk in die Preisliste aufnehmen
+title: "[Getränk] "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: "Coca-Cola Zero"
+    validations:
+      required: true
+  - type: input
+    id: groesse
+    attributes:
+      label: Packungsgröße
+      description: Wichtig für Preis pro Liter und die automatische Suche
+      placeholder: "24 x 0,33 l"
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: Ein Link pro Zeile (Amazon, Joybuy oder anderer Shop). Leer lassen = automatisch suchen.
+      placeholder: |
+        https://www.amazon.de/dp/B0...
+        https://www.joybuy.de/...
+  - type: input
+    id: bild
+    attributes:
+      label: Bild
+      description: Optional – Link zu einem eigenen Bild. Sonst wird das Shop-Bild genommen.
+  - type: input
+    id: suche
+    attributes:
+      label: Suchbegriff
+      description: Optional – womit nach neuen Angeboten gesucht wird (Standard Name + Größe)
