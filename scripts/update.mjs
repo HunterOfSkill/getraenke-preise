@@ -38,7 +38,7 @@ const needsWork = (d) => {
   return d.offers.some((o) => { const k = offerInfo(o.url)?.key; return !k || !data.offers[k]; });
 };
 const targets = new Set(drinks.filter((d) => (!only || d.id === only) && (!newOnly || needsWork(d))).map((d) => d.id));
-if (newOnly && !targets.size) { console.log('Nichts Neues.'); process.exit(0); }
+if (newOnly && !targets.size) process.exit(3); // nichts zu tun
 const isMonday = new Date().toLocaleDateString('en-US', { weekday: 'short', timeZone: 'Europe/Berlin' }) === 'Mon';
 
 // ---------- Browser ----------
@@ -151,22 +151,37 @@ async function scrapeAmazon(asin) {
   return { status: 'ok', title, image, offers };
 }
 
+let debugSaved = 0;
+async function saveDebug(name, html) {
+  if (debugSaved >= 2) return;
+  debugSaved++;
+  const dir = path.join(ROOT, 'data', 'debug');
+  await fs.mkdir(dir, { recursive: true });
+  await fs.writeFile(path.join(dir, name + '.html'), html);
+  log(`  (Seite zur Fehlersuche gespeichert: data/debug/${name}.html)`);
+}
+
 async function searchAmazon(query) {
   await amazonSetup();
   await page.goto(`https://www.amazon.de/s?k=${encodeURIComponent(query)}`, { waitUntil: 'domcontentloaded', timeout: 45000 });
   await sleep(1500);
   const html = await page.content();
-  if (isBlocked(html)) return null;
+  if (isBlocked(html)) { await saveDebug('blockiert', html); return null; }
   const $ = cheerio.load(html);
   const out = [];
-  $('div[data-component-type="s-search-result"]').each((_, el) => {
+  const raw = $('div[data-component-type="s-search-result"]');
+  raw.each((_, el) => {
     const e = $(el);
     const asin = e.attr('data-asin');
-    const title = e.find('h2').text().trim();
+    const h2 = e.find('h2').first();
+    const title = (h2.attr('aria-label') || e.find('[data-cy="title-recipe"]').text() || h2.text() || '')
+      .replace(/^Gesponsert[^A-Za-z0-9]*/i, '').replace(/\s+/g, ' ').trim();
     const price = priceFrom($, e.find('.a-price:not(.a-text-price)').first());
-    if (asin && title && price != null) out.push({ asin, title, price, image: e.find('img.s-image').attr('src') || null });
+    if (asin && title) out.push({ asin, title, price, image: e.find('img.s-image').attr('src') || null });
   });
-  return out;
+  log(`  Amazon-Seite: „${$('title').text().trim().slice(0, 60)}“ – ${raw.length} Ergebnisse, ${out.filter((r) => r.price != null).length} mit Preis`);
+  if (!out.length) await saveDebug('suche-leer', html);
+  return out.filter((r) => r.price != null);
 }
 
 const searchQuery = (d) => d.search || `${d.name} ${d.size || ''}`.trim();
@@ -240,6 +255,7 @@ for (const d of drinks) {
   let results = null;
   try { results = await searchAmazon(searchQuery(d)); } catch (e) { log('  Suche fehlgeschlagen:', e.message.split('\n')[0]); }
   const m = results && findMatches(d, results)[0]; // erstes passendes Ergebnis = meist der Original-Artikel
+  if (results && !m) results.slice(0, 4).forEach((r) => log(`    · ${r.title.slice(0, 90)} – ${r.price} €`));
   if (m) {
     d.offers = [{ url: `https://www.amazon.de/dp/${m.asin}`, auto: true }];
     changedDrinks = true;
