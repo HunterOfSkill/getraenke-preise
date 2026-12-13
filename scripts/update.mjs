@@ -9,8 +9,9 @@ import { fileURLToPath } from 'node:url';
 import * as cheerio from 'cheerio';
 import {
   parsePrice, parseEuro, priceFrom, parseSize, sameSize, nameTokens, normalize,
-  offerInfo, upsertHistory, today, sleep, round2, findMatches, rankMatches, cleanTitle, dedupeName, parseAod,
+  offerInfo, upsertHistory, today, sleep, round2, findMatches, rankMatches, cleanTitle, dedupeName,
 } from './lib.mjs';
+import { parseAod } from './aod.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);

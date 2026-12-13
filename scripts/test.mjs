@@ -87,7 +87,7 @@ for (const d of drinks) assert.equal(d.ref, T[d.id], `ref von ${d.id}`);
 console.log('Neue Regeln ok ✔');
 
 // Liste "Alle Angebote": echte Antwort von Amazon (7UP Zero, nur ein Händler, Überschrift "Einmaliger Kauf")
-import { parseAod } from './lib.mjs';
+import { parseAod } from './aod.mjs';
 const aodReal = fs.readFileSync(new URL('./fixtures/alle-angebote-7up.html', import.meta.url), 'utf8');
 assert.deepEqual(parseAod(aodReal), [{ price: 18.9, shipping: 0, total: 18.9, seller: 'Looksogood-eu (60 % positiv)' }]);
 const aodOffer = (heading, price, seller, ship) => `<div id="aod-offer"><div id="aod-offer-heading"><span>${heading}</span></div>
@@ -105,3 +105,8 @@ const aodAmazon = parseAod(`<div id="aod-pinned-offer"><span class="a-price apex
   <a href="/gp/help/customer/display.html?nodeId=GKM69DUUYKQWKWX7">Rücknahmerichtlinien</a></div></div></div>`);
 assert.deepEqual(aodAmazon.map((o) => o.seller), ['Amazon']);
 console.log('Alle-Angebote-Liste ok ✔');
+
+// lib.mjs wird auch von der App im Browser geladen: dort gehen keine Node-Pakete
+const libSrc = fs.readFileSync(new URL('./lib.mjs', import.meta.url), 'utf8');
+assert.ok(!/^\s*import\s[^;]*from\s+['"][^./]/m.test(libSrc), 'lib.mjs darf keine Pakete wie cheerio importieren (App im Browser)');
+console.log('Browser-tauglich ✔');
