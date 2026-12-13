@@ -300,16 +300,20 @@ for (const d of drinks) {
   try { results = await searchAmazon(query); } catch (e) { log('  Suche fehlgeschlagen:', e.message.split('\n')[0]); }
   await sleep(3000 + Math.random() * 3000);
   if (!results) { log('  Suche blockiert'); blockedCount++; continue; }
-  const best = data.drinks[d.id]?.best?.total ?? null;
+  // Vergleichspreis: der bisher beste Preis – oder ein schon mitverfolgter Artikel, der in der Suche
+  // gerade günstiger angezeigt wird (z. B. ein neuer Link, dessen Preis noch nicht abgerufen ist)
+  const own = new Set((d.offers || []).map((o) => offerInfo(o.url)?.key).filter(Boolean));
+  const best = Math.min(data.drinks[d.id]?.best?.total ?? Infinity,
+    ...results.filter((r) => r.price != null && own.has(`amazon:${r.asin}`)).map((r) => r.price));
   const trackedNow = new Set(drinks.flatMap((x) => (x.offers || []).map((o) => offerInfo(o.url)?.key).filter(Boolean)));
-  const found = findMatches(d, results.filter((r) => r.price != null), { exclude: trackedNow, cheaperThan: best })
+  const found = findMatches(d, results.filter((r) => r.price != null), { exclude: trackedNow, cheaperThan: Number.isFinite(best) ? best : null })
     .sort((a, b) => a.price - b.price).slice(0, 2);
   for (const m of found) {
     d.offers.push({ url: `https://www.amazon.de/dp/${m.asin}`, auto: true, alt: true });
     changedDrinks = true;
     log(`  + mitverfolgt: ${m.title.slice(0, 70)} – ${m.price} €`);
   }
-  if (!found.length) log(`  nichts Günstigeres als ${best != null ? best.toFixed(2) + ' €' : 'bisher'}`);
+  if (!found.length) log(`  nichts Günstigeres als ${Number.isFinite(best) ? best.toFixed(2) + ' €' : 'bisher'}`);
 }
 
 for (const d of drinks) {
