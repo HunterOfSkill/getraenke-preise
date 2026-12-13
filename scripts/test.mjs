@@ -124,3 +124,14 @@ assert.deepEqual(fx('cola-zero').map((o) => [o.seller, o.price, o.shipping, o.to
 ]);
 assert.equal(fx('7up').length, 1);
 console.log('Echte Angebotslisten ok ✔');
+
+// Ersatzsuche nur für automatisch gefundene Links, die seit Tagen keinen Preis liefern
+import { staleAuto } from './lib.mjs';
+const now = Date.parse('2026-12-20T06:00:00Z');
+const auto = { offers: [{ url: 'https://www.amazon.de/dp/B0FKMSGBJT', auto: true }] };
+const recs = (since, lastOk) => ({ 'amazon:B0FKMSGBJT': { since, lastOk } });
+assert.equal(staleAuto(auto, recs('2026-12-13T10:00:00Z', '2026-12-14T06:00:00Z'), now), true);   // 6 Tage ohne Preis
+assert.equal(staleAuto(auto, recs('2026-12-13T10:00:00Z', '2026-12-19T06:00:00Z'), now), false);  // gestern noch Preis
+assert.equal(staleAuto(auto, recs('2026-12-19T10:00:00Z', null), now), false);                    // erst seit gestern beobachtet
+assert.equal(staleAuto({ offers: [{ url: 'https://www.amazon.de/dp/B0FKMSGBJT' }] }, recs('2026-12-01T00:00:00Z', null), now), false); // selbst eingetragen
+console.log('Ersatzsuche ok ✔');

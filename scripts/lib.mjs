@@ -181,3 +181,17 @@ export function rankMatches(d, results, opts) {
     .sort((a, b) => b.score - a.score || a.i - b.i)
     .map(({ r, score }) => ({ ...r, score }));
 }
+
+// Alle Links eines Getränks wurden automatisch gefunden und liefern seit Tagen keinen Preis
+// mehr (z. B. Sonderedition ausverkauft)? Dann darf die App einen Ersatz suchen.
+export function staleAuto(d, offers, now = Date.now(), days = 3) {
+  const list = d.offers || [];
+  if (!list.length || !list.every((o) => o.auto)) return false;
+  const limit = now - days * 864e5;
+  return list.every((o) => {
+    const rec = offers[offerInfo(o.url)?.key];
+    if (!rec || !rec.since) return false;
+    const lastOk = rec.lastOk ? Date.parse(rec.lastOk) : 0;
+    return lastOk < limit && Date.parse(rec.since) < limit;
+  });
+}

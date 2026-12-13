@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import * as cheerio from 'cheerio';
 import {
   parsePrice, parseEuro, priceFrom, parseSize, sameSize, nameTokens, normalize,
-  offerInfo, upsertHistory, today, sleep, round2, findMatches, rankMatches, cleanTitle, dedupeName,
+  offerInfo, upsertHistory, today, sleep, round2, findMatches, rankMatches, cleanTitle, dedupeName, staleAuto,
 } from './lib.mjs';
 import { parseAod } from './aod.mjs';
 
@@ -251,13 +251,18 @@ let okCount = 0;
 // Gesucht wird zuerst mit dem genauen Artikelnamen (ref), dann mit dem kurzen Suchbegriff.
 // Übernommen wird das Ergebnis, das dem Artikelnamen am ähnlichsten ist; günstigere
 // Alternativen aus derselben Suche werden als Vorschläge angezeigt.
+// Liefern automatisch gefundene Links seit Tagen keinen Preis mehr, wird ein Ersatz gesucht.
 for (const d of drinks) {
-  if (!targets.has(d.id) || (d.offers || []).length) continue;
+  if (!targets.has(d.id)) continue;
+  const stale = staleAuto(d, data.offers);
+  if ((d.offers || []).length && !stale) continue;
+  if (stale && data.searchTried[d.id] === day) continue;
   data.searchTried[d.id] = day;
+  if (stale) log(`\n♻ ${d.name}: gespeicherter Artikel seit Tagen ohne Preis – suche Ersatz`);
   const queries = [...new Set([d.ref, searchQuery(d)].filter(Boolean))];
   let ranked = [];
   for (const q of queries) {
-    log(`\n🔎 Kein Link für ${d.name} – suche: ${q}`);
+    log(`\n🔎 ${stale ? 'Ersatz' : 'Kein Link'} für ${d.name} – suche: ${q}`);
     let results = null;
     try { results = await searchAmazon(q); } catch (e) { log('  Suche fehlgeschlagen:', e.message.split('\n')[0]); }
     await sleep(3000 + Math.random() * 3000);
@@ -269,6 +274,7 @@ for (const d of drinks) {
   }
   if (!ranked.length) continue;
   const m = ranked[0];
+  if (stale && d.offers.some((o) => offerInfo(o.url)?.asin === m.asin)) { log('  derselbe Artikel – bleibt'); continue; }
   d.offers = [{ url: `https://www.amazon.de/dp/${m.asin}`, auto: true }];
   changedDrinks = true;
   log(`  ➜ übernommen: ${m.title.slice(0, 80)} (${m.asin}, ${m.price ?? 'kein Preis'} €, Ähnlichkeit ${Math.round(m.score * 100)} %)`);
@@ -311,6 +317,7 @@ for (const d of drinks) {
     if (res.status === 'blocked') blockedCount++;
 
     const rec = (data.offers[info.key] ||= { history: [] });
+    rec.since ||= new Date().toISOString(); // seit wann der Link beobachtet wird
     Object.assign(rec, { shop: info.shop, url: info.url, checked: new Date().toISOString(), status: res.status });
     delete rec.refresh;
     if (res.title) rec.title = res.title;
