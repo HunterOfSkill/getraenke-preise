@@ -1,4 +1,4 @@
-import { offerInfo, SHOP_NAMES } from './scripts/lib.mjs';
+import { offerInfo, SHOP_NAMES, sellerRating, sellerName } from './scripts/lib.mjs';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -174,7 +174,7 @@ function model(d) {
   const offers = (d.offers || []).map((o) => {
     const oi = offerInfo(o.url);
     return { ...o, info: oi, rec: (oi?.key && data.offers[oi.key]) || null };
-  }).sort((a, b) => (a.rec?.total ?? 1e9) - (b.rec?.total ?? 1e9));
+  }).sort((a, b) => (a.rec?.untrusted ? 1 : 0) - (b.rec?.untrusted ? 1 : 0) || (a.rec?.total ?? 1e9) - (b.rec?.total ?? 1e9)); // gut bewertet zuerst
   const best = info.best || null;
   const c = change(info.history);
   return {
@@ -201,11 +201,17 @@ function card(m) {
   }
   let warn = '';
   if (best && !best.fresh) warn = `⚠ Heute nicht abrufbar – Preis vom ${dmy(best.lastOk)}`;
+  else if (best?.untrusted) warn = '⚠ Gibt es gerade nur bei Händlern mit schlechten Bewertungen.';
   else if (!best && offers.length) warn = '⚠ Noch kein Preis – wird beim nächsten Update geholt';
   else if (offers.some((o) => !o.rec)) warn = '⏳ Neuer Link – der Preis wird in spätestens 30 Minuten abgerufen.';
   else if (!offers.length) warn = data.searchTried[d.id]
     ? 'Bei Amazon gerade nicht zu finden – die App sucht jeden Tag weiter. Oder füg unten selbst einen Link hinzu.'
     : 'Noch kein Link – ich suche automatisch nach Angeboten';
+
+  // Günstiger, aber nur bei einem schlecht bewerteten Händler
+  const ch = info.cheaper;
+  const rating = ch && sellerRating(ch.seller);
+  const cheaper = ch ? `<div class="cheaper">⚠ ${eur(ch.total)} bei ${esc(sellerName(ch.seller))} – ${rating != null ? `nur ${rating} % positive Bewertungen` : 'schlechte Bewertungen'}</div>` : '';
 
   const rows = offers.map((o) => {
     const r = o.rec;
@@ -215,13 +221,15 @@ function card(m) {
     else if (r.status === 'unavailable') status = 'derzeit nicht verfügbar';
     else if (r.status === 'notfound') status = 'Seite nicht gefunden';
     else if (r.status !== 'ok') status = `heute nicht abrufbar${r.lastOk ? ' · Stand ' + dmy(r.lastOk) : ''}`;
+    else if (r.untrusted) status = '⚠ nur Händler mit schlechten Bewertungen';
     const ship = r?.shipping > 0 ? `inkl. ${eur(r.shipping)} Versand` : r?.shipping === 0 ? 'Versand gratis' : '';
-    const others = (r?.sellers || []).slice(1, 4).map((s) => `${esc(s.seller)} ${eur(s.total)}`).join(' · ');
+    const rest = (r?.sellers || []).filter((s) => !(s.seller === r.seller && s.total === r.total));
+    const others = rest.slice(0, 3).map((s) => `${esc(s.seller)} ${eur(s.total)}`).join(' · ');
     return `<li class="${isBest ? 'best' : ''}">
       <a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(shopName(o.info?.shop))}${r?.seller && o.info?.shop === 'amazon' && !/^amazon/i.test(r.seller) ? ' – ' + esc(r.seller) : ''}</a>
       <span class="p">${eur(r?.total)} ${chgHtml(change(r?.history), true)}</span>
       <span class="sub">${esc(status || ship)}</span><span></span>
-      ${others ? `<span class="sellers">Weitere Verkäufer: ${others}${(r.sellers.length > 4) ? ' …' : ''}</span>` : ''}
+      ${others ? `<span class="sellers">Weitere Verkäufer: ${others}${rest.length > 3 ? ' …' : ''}</span>` : ''}
     </li>`;
   }).join('');
 
@@ -237,6 +245,7 @@ function card(m) {
       </div>
       ${where ? `<div class="where">${where}</div>` : ''}
       ${warn ? `<div class="warn">${warn}</div>` : ''}
+      ${cheaper}
     </div>
     ${chart(m)}
     <details>

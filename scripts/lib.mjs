@@ -208,8 +208,36 @@ export function pruneAlts(d, offers, now = Date.now(), { maxAlts = 3, days = 3 }
     const r = rec(o);
     return !!r && !!r.since && r.status !== 'ok' && (r.lastOk ? Date.parse(r.lastOk) : 0) < limit && Date.parse(r.since) < limit;
   };
-  const alts = (d.offers || []).filter((o) => o.alt && !gone(o))
-    .sort((a, b) => (rec(a)?.total ?? Infinity) - (rec(b)?.total ?? Infinity));
+  // Reihenfolge: gut bewertete Händler zuerst, dann nach Preis
+  const rank = (o) => { const r = rec(o); return r?.total == null ? Infinity : r.total + (r.untrusted ? 1e6 : 0); };
+  const alts = (d.offers || []).filter((o) => o.alt && !gone(o)).sort((a, b) => rank(a) - rank(b));
   const keep = new Set(alts.slice(0, maxAlts));
   return (d.offers || []).filter((o) => !o.alt || keep.has(o));
 }
+
+// ---------- Händler-Bewertungen ----------
+// "Lieferfrucht (61 % positiv)" → 61. Ohne Angabe (Amazon selbst, ab 90 % oder neu): null
+export function sellerRating(name) {
+  const m = /\((\d+)\s*%\s*positiv\)/i.exec(name || '');
+  return m ? Number(m[1]) : null;
+}
+export const sellerName = (name) => String(name || '').replace(/\s*\(\d+\s*%\s*positiv\)/i, '').trim();
+export function trustedSeller(name, min = 80) {
+  const r = sellerRating(name);
+  return r == null || r >= min;
+}
+// Preis eines Artikels: das günstigste Angebot eines gut bewerteten Händlers. Gibt es keins,
+// das günstigste überhaupt (untrusted). Ist ein schlecht bewerteter Händler günstiger, steht
+// er zusätzlich in "cheapest".
+export function applyTrust(rec, min = 80) {
+  const list = (rec.sellers || []).filter((s) => s && s.total != null).sort((a, b) => a.total - b.total);
+  if (!list.length) return rec; // andere Shops: keine Händlerliste
+  const good = list.find((s) => trustedSeller(s.seller, min));
+  const pick = good || list[0];
+  Object.assign(rec, { price: pick.price, shipping: pick.shipping, total: pick.total, seller: pick.seller });
+  if (good) delete rec.untrusted; else rec.untrusted = true;
+  if (good && list[0].total < good.total - 0.01) rec.cheapest = { total: list[0].total, seller: list[0].seller };
+  else delete rec.cheapest;
+  return rec;
+}
+

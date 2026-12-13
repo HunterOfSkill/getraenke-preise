@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import * as cheerio from 'cheerio';
 import {
   parsePrice, parseEuro, priceFrom, parseSize, sameSize, nameTokens, normalize,
-  offerInfo, upsertHistory, today, sleep, round2, findMatches, rankMatches, cleanTitle, dedupeName, staleAuto, pruneAlts,
+  offerInfo, upsertHistory, today, sleep, round2, findMatches, rankMatches, cleanTitle, dedupeName, staleAuto, pruneAlts, applyTrust, trustedSeller,
 } from './lib.mjs';
 import { parseAod } from './aod.mjs';
 
@@ -21,6 +21,7 @@ const newOnly = args.includes('--new');
 const log = (...a) => console.log(...a);
 
 const config = JSON.parse(await fs.readFile(path.join(ROOT, 'config.json'), 'utf8'));
+const minRating = Number(config.minBewertung ?? 80); // Händler darunter zählen nicht als bester Preis
 const drinksFile = path.join(ROOT, 'drinks.json');
 const drinks = JSON.parse(await fs.readFile(drinksFile, 'utf8'));
 const dataFile = path.join(ROOT, 'data', 'prices.json');
@@ -32,6 +33,10 @@ data.drinks ||= {};
 const day = today();
 data.searchTried ||= {};
 data.altSearched ||= {};
+data.dropped ||= {}; // aussortierte Angebote: 14 Tage nicht wieder aufnehmen
+// Ändern sich die Regeln für den besten Preis, rechnet der nächste Lauf alles neu (ohne neu abzurufen)
+const RULES = 2;
+const rulesChanged = data.rules !== RULES;
 delete data.suggestions; // früher Vorschläge zum Übernehmen – jetzt wird automatisch mitverfolgt
 
 // Welche Getränke werden in diesem Lauf bearbeitet?
@@ -40,7 +45,7 @@ const needsWork = (d) => {
   return d.offers.some((o) => { const k = offerInfo(o.url)?.key; return !k || !data.offers[k] || data.offers[k].refresh; });
 };
 const altDue = (d) => (d.offers || []).length > 0 && (forceSearch || data.altSearched[d.id] !== day);
-const targets = new Set(drinks.filter((d) => (!only || d.id === only) && (!newOnly || needsWork(d) || altDue(d))).map((d) => d.id));
+const targets = new Set(drinks.filter((d) => (!only || d.id === only) && (!newOnly || rulesChanged || needsWork(d) || altDue(d))).map((d) => d.id));
 if (newOnly && !targets.size) process.exit(3); // nichts zu tun
 
 // ---------- Browser ----------
@@ -257,7 +262,7 @@ for (const d of drinks) {
   if (!targets.has(d.id)) continue;
   const stale = staleAuto(d, data.offers);
   if ((d.offers || []).length && !stale) continue;
-  if (stale && data.searchTried[d.id] === day) continue;
+  if (data.searchTried[d.id] === day && (stale || newOnly)) continue;
   data.searchTried[d.id] = day;
   if (stale) log(`\n♻ ${d.name}: gespeicherter Artikel seit Tagen ohne Preis – suche Ersatz`);
   const queries = [...new Set([d.ref, searchQuery(d)].filter(Boolean))];
@@ -300,12 +305,15 @@ for (const d of drinks) {
   try { results = await searchAmazon(query); } catch (e) { log('  Suche fehlgeschlagen:', e.message.split('\n')[0]); }
   await sleep(3000 + Math.random() * 3000);
   if (!results) { log('  Suche blockiert'); blockedCount++; continue; }
-  // Vergleichspreis: der bisher beste Preis – oder ein schon mitverfolgter Artikel, der in der Suche
-  // gerade günstiger angezeigt wird (z. B. ein neuer Link, dessen Preis noch nicht abgerufen ist)
+  // Vergleichspreis: der beste Preis eines gut bewerteten Händlers – oder ein neuer Link, dessen
+  // Preis noch nicht abgerufen ist, mit seinem Suchpreis. Gibt es nur schlecht bewertete Händler,
+  // zählt jedes passende Angebot (vielleicht verkauft es ein besserer Händler).
   const own = new Set((d.offers || []).map((o) => offerInfo(o.url)?.key).filter(Boolean));
-  const best = Math.min(data.drinks[d.id]?.best?.total ?? Infinity,
-    ...results.filter((r) => r.price != null && own.has(`amazon:${r.asin}`)).map((r) => r.price));
+  const cur = data.drinks[d.id]?.best;
+  const best = Math.min(cur && !cur.untrusted ? cur.total : Infinity,
+    ...results.filter((r) => r.price != null && own.has(`amazon:${r.asin}`) && !data.offers[`amazon:${r.asin}`]).map((r) => r.price));
   const trackedNow = new Set(drinks.flatMap((x) => (x.offers || []).map((o) => offerInfo(o.url)?.key).filter(Boolean)));
+  for (const [asin, when] of Object.entries(data.dropped)) if (Date.parse(day) - Date.parse(when) < 14 * 864e5) trackedNow.add(`amazon:${asin}`);
   const found = findMatches(d, results.filter((r) => r.price != null), { exclude: trackedNow, cheaperThan: Number.isFinite(best) ? best : null })
     .sort((a, b) => a.price - b.price).slice(0, 2);
   for (const m of found) {
@@ -349,14 +357,20 @@ for (const d of drinks) {
     if (res.title) rec.title = res.title;
     if (res.image) rec.image = res.image;
     if (res.status === 'ok') {
-      const best = res.offers[0];
+      const top = res.offers[0];
+      // die 10 günstigsten Angebote merken – und das günstigste gut bewertete, falls es weiter hinten steht
+      const keep = res.offers.slice(0, 10);
+      const firstGood = res.offers.find((o) => trustedSeller(o.seller, minRating));
+      if (firstGood && !keep.includes(firstGood)) keep.push(firstGood);
       Object.assign(rec, {
-        price: best.price, shipping: best.shipping, total: best.total, seller: best.seller,
-        sellers: res.offers.slice(0, 8), lastOk: rec.checked,
+        price: top.price, shipping: top.shipping, total: top.total, seller: top.seller,
+        sellers: keep, lastOk: rec.checked,
       });
-      upsertHistory(rec.history, day, best.total);
+      applyTrust(rec, minRating);
+      upsertHistory(rec.history, day, rec.total);
       okCount++;
-      log(`  ✓ ${info.shop}: ${best.total.toFixed(2)} € ${best.seller ? '(' + best.seller + ')' : ''} – ${res.offers.length} Angebot(e)${res.via ? ' [' + res.via + ']' : ''}`);
+      log(`  ✓ ${info.shop}: ${rec.total.toFixed(2)} € ${rec.seller ? '(' + rec.seller + ')' : ''}${rec.untrusted ? ' ⚠ nur schlecht bewertete Händler' : ''}` +
+        `${rec.cheapest ? ` · günstiger: ${rec.cheapest.total.toFixed(2)} € (${rec.cheapest.seller})` : ''} – ${res.offers.length} Angebot(e)${res.via ? ' [' + res.via + ']' : ''}`);
     } else {
       log(`  ✗ ${info.shop}: ${res.status}${res.error ? ' – ' + res.error : ''}`);
     }
@@ -369,6 +383,7 @@ for (const d of drinks) {
   if (!targets.has(d.id)) continue;
   const keep = pruneAlts(d, data.offers);
   if (keep.length !== (d.offers || []).length) {
+    for (const o of d.offers) if (!keep.includes(o)) { const a = offerInfo(o.url)?.asin; if (a) data.dropped[a] = day; }
     log(`  ${d.name}: ${d.offers.length - keep.length} Angebot(e) nicht mehr mitverfolgt`);
     d.offers = keep;
     changedDrinks = true;
@@ -382,17 +397,30 @@ function computeDrink(d) {
   for (const o of d.offers || []) {
     const info = offerInfo(o.url);
     const rec = info?.key && data.offers[info.key];
-    if (!rec || rec.total == null) continue;
+    if (!rec) continue;
+    applyTrust(rec, minRating);
+    const last = rec.history?.at(-1);
+    if (rec.status === 'ok' && last?.d === day) last.p = rec.total; // heutiger Punkt = aktueller Preis
+    if (rec.total == null) continue;
     if (rec.status === 'unavailable' || rec.status === 'notfound') continue;
     cands.push({ key: info.key, rec });
   }
-  cands.sort((a, b) => a.rec.total - b.rec.total);
+  // gut bewertete Händler zuerst, dann nach Preis
+  cands.sort((a, b) => (a.rec.untrusted ? 1 : 0) - (b.rec.untrusted ? 1 : 0) || a.rec.total - b.rec.total);
   const entry = (data.drinks[d.id] ||= { history: [] });
   const best = cands[0];
   entry.best = best ? {
     key: best.key, total: best.rec.total, shop: best.rec.shop, seller: best.rec.seller,
-    fresh: best.rec.status === 'ok', lastOk: best.rec.lastOk,
+    fresh: best.rec.status === 'ok', lastOk: best.rec.lastOk, ...(best.rec.untrusted ? { untrusted: true } : {}),
   } : null;
+  // Günstiger, aber nur bei schlecht bewerteten Händlern? Dann als Hinweis merken
+  let low = null;
+  for (const c of cands) {
+    const t = c.rec.cheapest?.total ?? c.rec.total, s = c.rec.cheapest?.seller ?? c.rec.seller;
+    if (!low || t < low.total) low = { key: c.key, total: t, seller: s };
+  }
+  if (best && !best.rec.untrusted && low && low.total < best.rec.total - 0.01) entry.cheaper = low;
+  else delete entry.cheaper;
   entry.liters = size?.liters ?? null;
   if (best && best.rec.status === 'ok') upsertHistory(entry.history, day, best.rec.total);
   entry.image = d.image || cands.map((c) => c.rec.image).find(Boolean)
@@ -406,6 +434,8 @@ const usedKeys = new Set(drinks.flatMap((d) => (d.offers || []).map((o) => offer
 for (const id of Object.keys(data.drinks)) if (!ids.has(id)) delete data.drinks[id];
 for (const k of Object.keys(data.offers)) if (!usedKeys.has(k)) delete data.offers[k];
 
+for (const [asin, when] of Object.entries(data.dropped)) if (Date.parse(day) - Date.parse(when) >= 14 * 864e5) delete data.dropped[asin];
+if (!only) data.rules = RULES;
 if ((!only && !newOnly) || okCount) data.updated = new Date().toISOString();
 data.lastRun = { at: new Date().toISOString(), blocked: blockedCount };
 await fs.mkdir(path.dirname(dataFile), { recursive: true });

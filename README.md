@@ -36,6 +36,9 @@ Nach dem Absenden trägt ein Bot das Getränk ein und schließt das Issue. Der R
   „Getränke-Preise“ installieren. Protokoll im Reiter *Protokoll* des Add-ons.
 - Ohne Home Assistant (normales Raspberry Pi OS): `curl -fsSL https://raw.githubusercontent.com/HunterOfSkill/getraenke-preise/main/pi/setup.sh | bash`
 - **Amazon**: Produktseite + Liste „Alle Angebote“ → günstigster Neuware-Preis inkl. Versand.
+  Als bester Preis zählen nur Amazon selbst und Händler mit mindestens 80 % positiven Bewertungen
+  (`minBewertung` in `config.json`). Ist ein schlechter bewerteter Händler günstiger, steht das als
+  Hinweis in der Karte. Gibt es ein Getränk nur bei solchen Händlern, zeigt die Karte den Preis mit ⚠.
   Lieferadresse wird auf die PLZ aus `config.json` gesetzt.
 - **Joybuy / andere Shops**: Preis aus den Produktdaten der Seite.
 - **Einmal am Tag** sucht der Pi nach günstigeren Angeboten derselben Sorte und Packungsgröße

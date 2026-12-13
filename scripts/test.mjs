@@ -182,3 +182,35 @@ import { pruneAlts } from './lib.mjs';
   assert.ok(pruneAlts(d, offers, now, { maxAlts: 9 }).some((o) => o.url.endsWith('7')));
   console.log('Günstigere Angebote mitverfolgen ok ✔');
 }
+
+// Händler-Bewertungen: schlecht bewertete Händler zählen nicht als bester Preis
+import { sellerRating, sellerName, trustedSeller, applyTrust } from './lib.mjs';
+{
+  assert.equal(sellerRating('Lieferfrucht (61 % positiv)'), 61);
+  assert.equal(sellerRating('Amazon'), null);
+  assert.equal(sellerName('Lieferfrucht (61 % positiv)'), 'Lieferfrucht');
+  assert.equal(trustedSeller('Amazon'), true);
+  assert.equal(trustedSeller('IremVI (83 % positiv)'), true);
+  assert.equal(trustedSeller('Getränkeland Online (77 % positiv)'), false);
+  // Coca-Cola Zero von heute: günstigster Händler 61 %, erster gut bewerteter 34,49 €
+  const rec = { sellers: [
+    { seller: 'Lieferfrucht (61 % positiv)', price: 19.99, shipping: 0, total: 19.99 },
+    { seller: 'Five-Star-Trading-Holland (78 % positiv)', price: 27.99, shipping: 0, total: 27.99 },
+    { seller: 'Fooody4u GmbH', price: 34.49, shipping: 0, total: 34.49 },
+  ] };
+  applyTrust(rec);
+  assert.deepEqual([rec.total, rec.seller, rec.untrusted, rec.cheapest], [34.49, 'Fooody4u GmbH', undefined, { total: 19.99, seller: 'Lieferfrucht (61 % positiv)' }]);
+  // nur schlecht bewertete Händler: günstigster Preis, aber markiert
+  const only = applyTrust({ sellers: [{ seller: 'Looksogood-eu (60 % positiv)', price: 18.9, shipping: 0, total: 18.9 }] });
+  assert.deepEqual([only.total, only.untrusted, only.cheapest], [18.9, true, undefined]);
+  // Amazon selbst am günstigsten: kein Hinweis
+  const amz = applyTrust({ sellers: [{ seller: 'Amazon', price: 17.99, shipping: 0, total: 17.99 }, { seller: 'IremVI (83 % positiv)', price: 33.99, shipping: 0, total: 33.99 }] });
+  assert.deepEqual([amz.total, amz.untrusted, amz.cheapest], [17.99, undefined, undefined]);
+  // Beim Aussortieren zählen gut bewertete Angebote vor billigen schlecht bewerteten
+  const u = (a) => `https://www.amazon.de/dp/B00000001${a}`;
+  const d = { offers: [{ url: u(0), auto: true }, ...[1, 2, 3, 4].map((a) => ({ url: u(a), auto: true, alt: true }))] };
+  const ok = (total, untrusted) => ({ status: 'ok', total, untrusted, since: '2026-12-19T06:00:00Z', lastOk: '2026-12-20T05:00:00Z' });
+  const offers = { 'amazon:B000000011': ok(15, true), 'amazon:B000000012': ok(30), 'amazon:B000000013': ok(28), 'amazon:B000000014': ok(33) };
+  assert.deepEqual(pruneAlts(d, offers, Date.parse('2026-12-20T06:00:00Z')).map((o) => o.url.slice(-1)), ['0', '2', '3', '4']);
+  console.log('Händler-Bewertungen ok ✔');
+}
