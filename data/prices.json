@@ -388,7 +388,8 @@
     }
    ],
    "lastOk": "2026-12-13T06:43:33.364Z",
-   "since": "2026-12-13T06:43:33.364Z"
+   "since": "2026-12-13T06:43:33.364Z",
+   "untrusted": true
   },
   "amazon:B01CFWDOZS": {
    "history": [
@@ -446,7 +447,8 @@
     }
    ],
    "lastOk": "2026-12-13T06:44:16.136Z",
-   "since": "2026-12-13T06:44:16.136Z"
+   "since": "2026-12-13T06:44:16.136Z",
+   "untrusted": true
   },
   "amazon:B0CZTTFJ2V": {
    "history": [
@@ -508,7 +510,7 @@
    "history": [
     {
      "d": "2026-12-13",
-     "p": 19.99
+     "p": 34.49
     }
    ],
    "since": "2026-12-13T11:28:26.240Z",
@@ -518,10 +520,10 @@
    "status": "ok",
    "title": "Coca-Cola Zero Sugar Coca Cola Zero Sugar 24 x 330 ml Dosen",
    "image": "https://m.media-amazon.com/images/I/61tUIDfcsGL._SL1200_.jpg",
-   "price": 19.99,
+   "price": 34.49,
    "shipping": 0,
-   "total": 19.99,
-   "seller": "Lieferfrucht (61 % positiv)",
+   "total": 34.49,
+   "seller": "Fooody4u GmbH",
    "sellers": [
     {
      "price": 19.99,
@@ -572,7 +574,11 @@
      "seller": "LOGAN MALL (47 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T11:28:26.240Z"
+   "lastOk": "2026-12-13T11:28:26.240Z",
+   "cheapest": {
+    "total": 19.99,
+    "seller": "Lieferfrucht (61 % positiv)"
+   }
   },
   "amazon:B0GG5JLZ86": {
    "history": [
@@ -600,13 +606,14 @@
      "seller": "Looksogood-eu (60 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T11:28:40.193Z"
+   "lastOk": "2026-12-13T11:28:40.193Z",
+   "untrusted": true
   },
   "amazon:B0767W56M9": {
    "history": [
     {
      "d": "2026-12-13",
-     "p": 17
+     "p": 24.9
     }
    ],
    "since": "2026-12-13T11:29:00.834Z",
@@ -616,10 +623,10 @@
    "status": "ok",
    "title": "Fanta Orange Zero sugar (24x0,33l Dosen) DK",
    "image": "https://m.media-amazon.com/images/I/71nVqi54kPL._SL1500_.jpg",
-   "price": 17,
+   "price": 24.9,
    "shipping": 0,
-   "total": 17,
-   "seller": "Lieferfrucht (61 % positiv)",
+   "total": 24.9,
+   "seller": "PB-ViGoods (86 % positiv)",
    "sellers": [
     {
      "price": 17,
@@ -646,7 +653,11 @@
      "seller": "Italiaen Gourmet (77 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T11:29:00.834Z"
+   "lastOk": "2026-12-13T11:29:00.834Z",
+   "cheapest": {
+    "total": 17,
+    "seller": "Lieferfrucht (61 % positiv)"
+   }
   }
  },
  "drinks": {
@@ -663,7 +674,8 @@
     "shop": "amazon",
     "seller": "Looksogood-eu (60 % positiv)",
     "fresh": true,
-    "lastOk": "2026-12-13T06:43:33.364Z"
+    "lastOk": "2026-12-13T06:43:33.364Z",
+    "untrusted": true
    },
    "liters": 7.92,
    "image": "images/7up-zero.jpg"
@@ -726,19 +738,24 @@
    "history": [
     {
      "d": "2026-12-13",
-     "p": 17
+     "p": 23.76
     }
    ],
    "best": {
-    "key": "amazon:B0767W56M9",
-    "total": 17,
+    "key": "amazon:B0CRSPJQ42",
+    "total": 23.76,
     "shop": "amazon",
-    "seller": "Lieferfrucht (61 % positiv)",
+    "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-13T11:29:00.834Z"
+    "lastOk": "2026-12-13T06:45:13.421Z"
    },
    "liters": 7.92,
-   "image": "images/fanta-zero-orange.jpg"
+   "image": "images/fanta-zero-orange.jpg",
+   "cheaper": {
+    "key": "amazon:B0767W56M9",
+    "total": 17,
+    "seller": "Lieferfrucht (61 % positiv)"
+   }
   },
   "lipton-ice-tea-sparkling-zitrone-zero": {
    "history": [
@@ -834,19 +851,24 @@
    "history": [
     {
      "d": "2026-12-13",
-     "p": 19.99
+     "p": 34.49
     }
    ],
    "best": {
     "key": "amazon:B086X52GJ1",
-    "total": 19.99,
+    "total": 34.49,
     "shop": "amazon",
-    "seller": "Lieferfrucht (61 % positiv)",
+    "seller": "Fooody4u GmbH",
     "fresh": true,
     "lastOk": "2026-12-13T11:28:26.240Z"
    },
    "liters": 7.92,
-   "image": "images/coca-cola-zero.jpg"
+   "image": "images/coca-cola-zero.jpg",
+   "cheaper": {
+    "key": "amazon:B086X52GJ1",
+    "total": 19.99,
+    "seller": "Lieferfrucht (61 % positiv)"
+   }
   },
   "schwip-schwap-zero-orange": {
    "history": [],
@@ -881,7 +903,7 @@
  },
  "updated": "2026-12-13T11:29:05.027Z",
  "lastRun": {
-  "at": "2026-12-13T11:29:05.027Z",
+  "at": "2026-12-13T11:43:12.919Z",
   "blocked": 0
  },
  "searchTried": {
@@ -913,5 +935,7 @@
   "spezi-zero": "2026-12-13",
   "sprite-zero": "2026-12-13",
   "veltins-remix-cola-orange": "2026-12-13"
- }
+ },
+ "dropped": {},
+ "rules": 2
 }
