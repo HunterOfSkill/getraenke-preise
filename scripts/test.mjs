@@ -85,3 +85,18 @@ assert.deepEqual(findMatches(byId['sprite-zero'], [{ asin: 'N1', price: null, ti
 // Gespeicherter Artikelname (ref) stimmt mit den Screenshot-Titeln überein
 for (const d of drinks) assert.equal(d.ref, T[d.id], `ref von ${d.id}`);
 console.log('Neue Regeln ok ✔');
+
+// Liste "Alle Angebote": echte Antwort von Amazon (7UP Zero, nur ein Händler, Überschrift "Einmaliger Kauf")
+import { parseAod } from './lib.mjs';
+const aodReal = fs.readFileSync(new URL('./fixtures/alle-angebote-7up.html', import.meta.url), 'utf8');
+assert.deepEqual(parseAod(aodReal), [{ price: 18.9, shipping: 0, total: 18.9, seller: 'Looksogood-eu (60 % positiv)' }]);
+const aodOffer = (heading, price, seller, ship) => `<div id="aod-offer"><div id="aod-offer-heading"><span>${heading}</span></div>
+  <span class="a-price apex-pricetopay-value"><span class="a-offscreen"> </span><span aria-hidden="true"><span class="a-price-whole">${price.split(',')[0]}<span class="a-price-decimal">,</span></span><span class="a-price-fraction">${price.split(',')[1]}</span></span></span>
+  <div id="aod-offer-soldBy"><div class="a-col-right"><a>${seller}</a><span>(1.234 Bewertungen) 98 % positiv</span></div></div>
+  <span data-csa-c-delivery-price="${ship}"></span></div>`;
+const aodMix = parseAod(`<div id="aod-offer-list">${aodOffer('Einmaliger Kauf', '22,50', 'Getränke Müller', '4,99 €')}${aodOffer('Spar-Abo', '19,00', 'Amazon', 'GRATIS')}${aodOffer('Gebraucht – Wie neu', '15,00', 'Resteposten', 'GRATIS')}${aodOffer('Neu', '23,90', 'Lieferfrucht', 'GRATIS')}</div>`);
+assert.deepEqual(aodMix.map((o) => `${o.seller} ${o.total}`), ['Lieferfrucht 23.9', 'Getränke Müller 27.49']);
+// "a|b" in den Suchwörtern
+assert.equal(findMatches({ name: 'X', size: '24 x 0,33 l', match: ['fanta', 'forest berries|waldbeere'] },
+  [{ asin: 'W1', price: 22.34, title: 'Fanta Waldbeere ohne Zucker, Dose, 24 x 330 ml' }]).length, 1);
+console.log('Alle-Angebote-Liste ok ✔');

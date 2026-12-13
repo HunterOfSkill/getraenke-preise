@@ -25,7 +25,8 @@
      "seller": "Amazon"
     }
    ],
-   "lastOk": "2026-12-13T04:59:32.254Z"
+   "lastOk": "2026-12-13T04:59:32.254Z",
+   "refresh": true
   },
   "amazon:B0FV865B62": {
    "history": [
@@ -52,7 +53,8 @@
      "seller": "Amazon"
     }
    ],
-   "lastOk": "2026-12-13T05:00:28.627Z"
+   "lastOk": "2026-12-13T05:00:28.627Z",
+   "refresh": true
   },
   "amazon:B0CRSPJQ42": {
    "history": [
@@ -79,7 +81,8 @@
      "seller": "Amazon"
     }
    ],
-   "lastOk": "2026-12-13T05:00:49.856Z"
+   "lastOk": "2026-12-13T05:00:49.856Z",
+   "refresh": true
   },
   "amazon:B08YHT8V3F": {
    "history": [
@@ -106,7 +109,8 @@
      "seller": "Amazon"
     }
    ],
-   "lastOk": "2026-12-13T05:01:12.561Z"
+   "lastOk": "2026-12-13T05:01:12.561Z",
+   "refresh": true
   },
   "amazon:B09QQ8YGRL": {
    "history": [
@@ -133,7 +137,8 @@
      "seller": "Amazon"
     }
    ],
-   "lastOk": "2026-12-13T05:01:32.574Z"
+   "lastOk": "2026-12-13T05:01:32.574Z",
+   "refresh": true
   },
   "amazon:B0DJMFK1VY": {
    "history": [
@@ -160,7 +165,8 @@
      "seller": "Amazon"
     }
    ],
-   "lastOk": "2026-12-13T05:02:04.271Z"
+   "lastOk": "2026-12-13T05:02:04.271Z",
+   "refresh": true
   },
   "amazon:B0C6MYTLMD": {
    "history": [
@@ -187,7 +193,8 @@
      "seller": "Amazon"
     }
    ],
-   "lastOk": "2026-12-13T05:02:58.542Z"
+   "lastOk": "2026-12-13T05:02:58.542Z",
+   "refresh": true
   },
   "amazon:B0GQCG6X59": {
    "history": [
@@ -214,7 +221,8 @@
      "seller": "Amazon"
     }
    ],
-   "lastOk": "2026-12-13T05:03:15.650Z"
+   "lastOk": "2026-12-13T05:03:15.650Z",
+   "refresh": true
   },
   "amazon:B0G5PPHWCZ": {
    "history": [],
@@ -223,7 +231,8 @@
    "checked": "2026-12-13T05:36:40.977Z",
    "status": "unavailable",
    "title": "7UP Zero, Zuckerfreie Limonade mit Zitronen- und Limettengeschmack in der Dose, Zuckerfrei, EINWEG (24 x 0,33 l)",
-   "image": "https://m.media-amazon.com/images/I/71l1oGLJTKL._SL1500_.jpg"
+   "image": "https://m.media-amazon.com/images/I/71l1oGLJTKL._SL1500_.jpg",
+   "refresh": true
   },
   "amazon:B01CFWDOZS": {
    "history": [
@@ -250,7 +259,8 @@
      "seller": "Shishamour"
     }
    ],
-   "lastOk": "2026-12-13T05:37:11.316Z"
+   "lastOk": "2026-12-13T05:37:11.316Z",
+   "refresh": true
   },
   "amazon:B0HDSG9FGS": {
    "history": [
@@ -277,7 +287,8 @@
      "seller": "Amazon"
     }
    ],
-   "lastOk": "2026-12-13T05:37:42.801Z"
+   "lastOk": "2026-12-13T05:37:42.801Z",
+   "refresh": true
   },
   "amazon:B0CZTTFJ2V": {
    "history": [
@@ -304,7 +315,8 @@
      "seller": "Amazon"
     }
    ],
-   "lastOk": "2026-12-13T05:38:13.021Z"
+   "lastOk": "2026-12-13T05:38:13.021Z",
+   "refresh": true
   }
  },
  "drinks": {
@@ -542,15 +554,6 @@
    "title": "Coca-Cola Zero Sugar Coca Cola Zero Sugar 24 x 330 ml Dosen",
    "image": "https://m.media-amazon.com/images/I/61tUIDfcsGL._AC_UL320_.jpg",
    "price": 19.99,
-   "found": "2026-12-13"
-  },
-  {
-   "drink": "coca-cola-zero",
-   "asin": "B0F4F1J16M",
-   "url": "https://www.amazon.de/dp/B0F4F1J16M",
-   "title": "Coca-Cola Zero Sugar Zero Koffein, Softdrink ohne Zucker, Dosen 24 x 330ml",
-   "image": "https://m.media-amazon.com/images/I/714nL6k5GsL._AC_UL320_.jpg",
-   "price": 23.76,
    "found": "2026-12-13"
   }
  ],

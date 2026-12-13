@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import * as cheerio from 'cheerio';
 import {
   parsePrice, parseEuro, priceFrom, parseSize, sameSize, nameTokens, normalize,
-  offerInfo, upsertHistory, today, sleep, round2, findMatches, rankMatches, cleanTitle, dedupeName,
+  offerInfo, upsertHistory, today, sleep, round2, findMatches, rankMatches, cleanTitle, dedupeName, parseAod,
 } from './lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,7 +35,7 @@ data.searchTried ||= {};
 // Welche Getränke werden in diesem Lauf bearbeitet?
 const needsWork = (d) => {
   if (!(d.offers || []).length) return data.searchTried[d.id] !== day; // ohne Link: höchstens 1 Suchversuch pro Tag
-  return d.offers.some((o) => { const k = offerInfo(o.url)?.key; return !k || !data.offers[k]; });
+  return d.offers.some((o) => { const k = offerInfo(o.url)?.key; return !k || !data.offers[k] || data.offers[k].refresh; });
 };
 const targets = new Set(drinks.filter((d) => (!only || d.id === only) && (!newOnly || needsWork(d))).map((d) => d.id));
 if (newOnly && !targets.size) process.exit(3); // nichts zu tun
@@ -84,40 +84,15 @@ async function amazonSetup() {
   }
 }
 
-function parseAod(html) {
-  const $ = cheerio.load(html);
-  const out = [];
-  $('#aod-pinned-offer, #aod-offer').each((_, el) => {
-    const e = $(el);
-    const heading = e.find('#aod-offer-heading').text().trim();
-    if (heading && !/neu|new/i.test(heading)) return; // nur Neuware
-    const price = priceFrom($, e.find('.a-price:not(.a-text-price)').first());
-    if (price == null) return;
-    const seller = (
-      e.find('#aod-offer-soldBy a').first().text() ||
-      e.find('#aod-offer-soldBy .a-col-right span').first().text() || ''
-    ).trim();
-    const dp = e.find('[data-csa-c-delivery-price]').first().attr('data-csa-c-delivery-price') || '';
-    const shipping = !dp || /gratis|kostenlos|free/i.test(dp) ? 0 : (parseEuro(dp) ?? parsePrice(dp) ?? 0);
-    out.push({ price, shipping, total: round2(price + shipping), seller: dedupeName(seller) || 'Amazon' });
-  });
-  const seen = new Set();
-  return out
-    .filter((o) => { const k = o.seller + o.total; if (seen.has(k)) return false; seen.add(k); return true; })
-    .sort((a, b) => a.total - b.total);
-}
-
 const AOD_URLS = (asin) => [
-  `https://www.amazon.de/gp/aod/ajax/?asin=${asin}&pc=dp&experienceId=aodAjaxMain`,
   `https://www.amazon.de/gp/product/ajax/aodAjaxMain/?asin=${asin}&pc=dp&experienceId=aodAjaxMain`,
+  `https://www.amazon.de/gp/aod/ajax/?asin=${asin}&pc=dp&experienceId=aodAjaxMain`,
 ];
 
 async function scrapeAmazon(asin) {
   await amazonSetup();
   const url = `https://www.amazon.de/dp/${asin}`;
-  // ?aod=1 öffnet die Liste "Alle Angebote" gleich mit (wie der Link "Alle Angebote ansehen")
-  const resp = await page.goto(`${url}?aod=1`, { waitUntil: 'domcontentloaded', timeout: 45000 });
-  await page.waitForSelector('#aod-offer, #aod-pinned-offer', { timeout: 10000 }).catch(() => {});
+  const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
   await sleep(1200);
   const html = await page.content();
   if (isBlocked(html)) return { status: 'blocked' };
@@ -138,16 +113,16 @@ async function scrapeAmazon(asin) {
     '',
   );
 
-  // Alle Verkäufer: zuerst aus der geöffneten Liste, sonst direkt abfragen
-  let offers = parseAod(html);
-  let via = 'Liste';
+  // Alle Verkäufer aus der Liste "Alle Angebote"
+  let offers = [];
+  let via = 'alle Angebote';
   let ajaxHtml = '';
-  for (const u of offers.length ? [] : AOD_URLS(asin)) {
+  for (const u of AOD_URLS(asin)) {
     try {
       const r = await context.request.get(u, { headers: { 'x-requested-with': 'XMLHttpRequest', referer: url }, timeout: 30000 });
       ajaxHtml = await r.text();
       if (!isBlocked(ajaxHtml)) offers = parseAod(ajaxHtml);
-      if (offers.length) { via = 'Abfrage'; break; }
+      if (offers.length) break;
     } catch (e) {
       log('  AOD-Fehler:', e.message.split('\n')[0]);
     }
@@ -167,9 +142,9 @@ async function scrapeAmazon(asin) {
 // Einmal pro Lauf den Teil "Alle Angebote" speichern, falls er nicht gelesen werden konnte
 let aodDebugSaved = false;
 async function saveAodDebug(asin, $, ajaxHtml) {
-  if (aodDebugSaved) return;
-  aodDebugSaved = true;
   const file = path.join(ROOT, 'data', 'debug', 'alle-angebote.html');
+  if (aodDebugSaved || await fs.access(file).then(() => true, () => false)) return; // nur ein Beispiel behalten
+  aodDebugSaved = true;
   const panel = $.html($('#aod-container, #all-offers-display').first()) || '(kein Angebots-Fenster auf der Seite)';
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, `<!-- ${asin} | Seite: -->\n${panel.slice(0, 300000)}\n<!-- Abfrage: -->\n${ajaxHtml.slice(0, 300000)}\n`);
@@ -336,6 +311,7 @@ for (const d of drinks) {
 
     const rec = (data.offers[info.key] ||= { history: [] });
     Object.assign(rec, { shop: info.shop, url: info.url, checked: new Date().toISOString(), status: res.status });
+    delete rec.refresh;
     if (res.title) rec.title = res.title;
     if (res.image) rec.image = res.image;
     if (res.status === 'ok') {

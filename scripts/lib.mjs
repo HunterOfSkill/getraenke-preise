@@ -1,3 +1,4 @@
+import * as cheerio from 'cheerio';
 // Hilfsfunktionen: Preise lesen, Packungsgrößen verstehen, Links einordnen.
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -144,14 +145,15 @@ export function dedupeName(s) {
 
 // Passt ein Suchergebnis zum Getränk? (Pflichtwörter, Ausschlusswörter, Packungsgröße, Marke vorne)
 export function findMatches(d, results, { exclude = new Set(), cheaperThan = null } = {}) {
-  const must = (d.match && d.match.length ? d.match : nameTokens(d.name)).map(normalize);
+  // Suchwörter; "a|b" heißt: a oder b muss vorkommen
+  const must = (d.match && d.match.length ? d.match : nameTokens(d.name)).map((w) => String(w).split('|').map(normalize));
   const not = (d.exclude || []).map(normalize);
   const size = parseSize(d.size || d.name);
   const squash = (s) => s.replace(/ /g, '');
   return results.filter((r) => {
     if (exclude.has(`amazon:${r.asin}`)) return false;
     const t = ' ' + normalize(r.title) + ' ';
-    const has = (w, txt = t) => txt.includes(w) || squash(txt).includes(squash(w)); // "7 UP" = "7up"
+    const has = (alts, txt = t) => alts.some((w) => txt.includes(w) || squash(txt).includes(squash(w))); // "7 UP" = "7up"
     if (!must.every((w) => has(w))) return false;
     // Die Marke muss vorne stehen – sonst rutschen Pakete wie "Pepsi Zero … & Schwip Schwap" durch
     if (must[0] && !has(must[0], t.slice(0, 32))) return false;
@@ -179,4 +181,30 @@ export function rankMatches(d, results, opts) {
     .map((r, i) => ({ r, i, score: similarity(ref, r.title) }))
     .sort((a, b) => b.score - a.score || a.i - b.i)
     .map(({ r, score }) => ({ ...r, score }));
+}
+
+// Liste "Alle Angebote" von Amazon lesen: Neuware als Einmalkauf, Preis + Versand, Verkäufer
+export function parseAod(html) {
+  const $ = cheerio.load(html);
+  const out = [];
+  $('#aod-pinned-offer, #aod-offer').each((_, el) => {
+    const e = $(el);
+    // Überschrift ist z. B. "Einmaliger Kauf", "Neu", "Spar-Abo" oder "Gebraucht – Sehr gut"
+    const heading = e.find('#aod-offer-heading').first().text().replace(/\s+/g, ' ').trim();
+    if (/gebraucht|used|überholt|refurb|b-ware|spar-abo|\babo\b|subscribe/i.test(heading)) return;
+    const price = priceFrom($, e.find('.a-price.apex-pricetopay-value').first())
+      ?? priceFrom($, e.find('.a-price:not(.a-text-price)').first());
+    if (price == null) return;
+    const sold = e.find('#aod-offer-soldBy').first();
+    let seller = dedupeName(sold.find('a').first().text() || sold.find('.a-col-right span').first().text() || '');
+    const positive = (sold.text().match(/(\d+)\s*%\s*positiv/i) || [])[1];
+    if (seller && positive && +positive < 90) seller += ` (${positive} % positiv)`;
+    const dp = e.find('[data-csa-c-delivery-price]').first().attr('data-csa-c-delivery-price') || '';
+    const shipping = !dp || /gratis|kostenlos|free/i.test(dp) ? 0 : (parseEuro(dp) ?? parsePrice(dp) ?? 0);
+    out.push({ price, shipping, total: round2(price + shipping), seller: seller || 'Amazon' });
+  });
+  const seen = new Set();
+  return out
+    .filter((o) => { const k = o.seller + o.total; if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b) => a.total - b.total);
 }
