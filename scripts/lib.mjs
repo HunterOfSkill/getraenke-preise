@@ -278,3 +278,14 @@ export function buyAdvice(entry, { wish = null, now = Date.now(), rules = BUY_RU
   }
   return { buy: reasons.length > 0, reasons, usual, needDays, since: last?.d ?? null, price };
 }
+
+export const euro = (n) => n == null ? '–' : Number(n).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+
+// Grund der Kaufempfehlung in Worten (App und Benachrichtigung)
+export function buyWhy(adv) {
+  const t = (adv?.reasons || []).map((r) =>
+    r.type === 'wish' ? `unter deinem Wunschpreis von ${euro(r.wish)}`
+    : r.type === 'deal' ? `${r.pct} % unter dem üblichen Preis (${euro(r.usual)})`
+    : `günstigster Preis seit ${r.days} Tagen`).join(' · ');
+  return t ? t[0].toUpperCase() + t.slice(1) : t;
+}

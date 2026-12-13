@@ -19,6 +19,7 @@ jobs:
       contains(fromJSON('["OWNER","COLLABORATOR","MEMBER"]'), github.event.issue.author_association) &&
       (startsWith(github.event.issue.title, '[Getränk]') ||
        startsWith(github.event.issue.title, '[Link]') ||
+       startsWith(github.event.issue.title, '[Wunschpreis]') ||
        startsWith(github.event.issue.title, '[Entfernen]'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -50,6 +51,4 @@ jobs:
           MSG: ${{ steps.edit.outputs.msg || 'Da ist etwas schiefgelaufen – siehe Actions-Log.' }}
           NR: ${{ github.event.issue.number }}
         run: |
-          gh issue close "$NR" --repo "$GITHUB_REPOSITORY" --comment "$MSG
-
-          Der Raspberry Pi holt die Preise dafür innerhalb von 30 Minuten."
+          gh issue close "$NR" --repo "$GITHUB_REPOSITORY" --comment "$MSG"

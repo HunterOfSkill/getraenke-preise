@@ -1,0 +1,12 @@
+configuration:
+  repo:
+    name: GitHub-Repository
+    description: Wohin die Preise hochgeladen werden.
+  uhrzeit:
+    name: Uhrzeit
+    description: Wann täglich alle Preise geholt werden (HH:MM).
+  benachrichtigung:
+    name: Benachrichtigung
+    description: >-
+      „alle“ = an alle Handys mit der Home-Assistant-App, „aus“ = keine.
+      Oder bestimmte Geräte wie mobile_app_mein_iphone (mehrere mit Komma).

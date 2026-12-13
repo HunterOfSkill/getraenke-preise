@@ -1,4 +1,4 @@
-import { offerInfo, SHOP_NAMES, sellerRating, sellerName, buyAdvice, parsePrice } from './scripts/lib.mjs';
+import { offerInfo, SHOP_NAMES, sellerRating, sellerName, buyAdvice, buyWhy, parsePrice } from './scripts/lib.mjs';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -35,18 +35,23 @@ if (data.updated) {
   $('#stand').textContent = 'Noch keine Preise abgerufen – das passiert automatisch jeden Morgen.';
 }
 
-// Wunschpreise: nur auf diesem Gerät gespeichert
-let wishes = {};
-try { wishes = JSON.parse(localStorage.getItem('wunsch') || '{}') || {}; } catch { /* kaputt: neu anfangen */ }
-const saveWishes = () => localStorage.setItem('wunsch', JSON.stringify(wishes));
+// Wunschpreise stehen in drinks.json (gespeichert über ein GitHub-Formular, damit auch der Pi sie
+// für Benachrichtigungen kennt). Bis der Bot sie eingetragen hat, merkt sich das Handy sie hier.
+let pending = {};
+try { pending = JSON.parse(localStorage.getItem('wunsch') || '{}') || {}; } catch { /* kaputt: neu anfangen */ }
+for (const [id, p] of Object.entries(pending)) if (typeof p === 'number') pending[id] = { v: p, t: 0 }; // alte Version
+const savePending = () => localStorage.setItem('wunsch', JSON.stringify(pending));
+function wishOf(d) {
+  const p = pending[d.id];
+  if (p && p.v === (d.wunschpreis ?? null)) { delete pending[d.id]; savePending(); } // ist gespeichert
+  return pending[d.id] ? pending[d.id].v : d.wunschpreis ?? null;
+}
+const wishIssue = (d, v) => issueUrl('wunschpreis.yml', {
+  title: '[Wunschpreis] ' + d.name, getraenk: d.id, preis: v == null ? '' : v.toFixed(2).replace('.', ','),
+});
 let editing = null; // Getränk, dessen Wunschpreis gerade bearbeitet wird
 
-// Kaufempfehlung in Worten
-const cap = (t) => t ? t[0].toUpperCase() + t.slice(1) : t;
-const whyText = (a) => cap(a.reasons.map((r) =>
-  r.type === 'wish' ? `unter deinem Wunschpreis von ${eur(r.wish)}`
-  : r.type === 'deal' ? `${r.pct} % unter dem üblichen Preis (${eur(r.usual)})`
-  : `günstigster Preis seit ${r.days} Tagen`).join(' · '));
+// Kaufempfehlung in Worten (kurz, für den Bereich oben)
 function shortWhy(a) {
   const r = (t) => a.reasons.find((x) => x.type === t);
   const deal = r('deal'), low = r('low'), wish = r('wish');
@@ -254,7 +259,8 @@ function card(m) {
   }).join('');
 
   // Wunschpreis: Knopf oder Eingabe
-  const wish = wishes[d.id];
+  const wish = wishOf(d);
+  const pend = pending[d.id];
   let wishHtml;
   if (editing === d.id) {
     const ex = best?.total ? Math.max(1, Math.floor(best.total * 0.9)) - 0.01 : 15.99;
@@ -267,7 +273,13 @@ function card(m) {
       </form>`;
   } else {
     const gap = wish && best?.total != null && best.total > wish ? ` · noch ${eur(best.total - wish)} darüber` : '';
-    wishHtml = `<button class="wish-btn" type="button" data-id="${esc(d.id)}">🎯 ${wish ? `Wunschpreis ${eur(wish)}${gap}` : 'Wunschpreis festlegen'}</button>`;
+    const label = pend && pend.v == null ? 'Wunschpreis wird gelöscht' : wish ? `Wunschpreis ${eur(wish)}${pend ? '' : gap}` : 'Wunschpreis festlegen';
+    // Nach einer Viertelstunde immer noch nicht gespeichert? Dann wurde das Formular wohl nicht abgeschickt
+    const stuck = pend && Date.now() - pend.t > 15 * 60e3;
+    wishHtml = `<button class="wish-btn" type="button" data-id="${esc(d.id)}">🎯 ${label}${pend && !stuck ? ' · ⏳ wird gespeichert' : ''}</button>`;
+    if (stuck) {
+      wishHtml += `<a class="wish-retry" href="${esc(wishIssue(d, pend.v))}" target="_blank" rel="noopener">⚠ Noch nicht gespeichert – bei GitHub speichern ↗</a>`;
+    }
   }
 
   return `<article class="card${adv?.buy ? ' buy' : ''}" id="d-${esc(d.id)}">
@@ -281,7 +293,7 @@ function card(m) {
         ${adv?.buy ? '<span class="badge buy">🛒 Jetzt kaufen</span>' : ''}
       </div>
       ${where ? `<div class="where">${where}</div>` : ''}
-      ${adv?.buy ? `<div class="why">✓ ${esc(whyText(adv))}</div>` : ''}
+      ${adv?.buy ? `<div class="why">✓ ${esc(buyWhy(adv))}</div>` : ''}
       ${warn ? `<div class="warn">${warn}</div>` : ''}
       ${cheaper}
       ${wishHtml}
@@ -337,7 +349,7 @@ function renderBuy() {
 }
 
 function render() {
-  for (const m of models) m.advice = buyAdvice(m.info, { wish: wishes[m.d.id] });
+  for (const m of models) m.advice = buyAdvice(m.info, { wish: wishOf(m.d) });
   renderBuy();
   const q = $('#q').value.trim().toLowerCase();
   const sort = $('#sort').value;
@@ -376,10 +388,14 @@ grid.addEventListener('submit', (e) => {
     form.w.reportValidity();
     return;
   }
-  if (v == null) delete wishes[form.dataset.id]; else wishes[form.dataset.id] = v;
-  saveWishes();
+  const d = drinks.find((x) => x.id === form.dataset.id);
   editing = null;
+  if (!d || v === wishOf(d)) { render(); return; } // nichts geändert
+  if (v === (d.wunschpreis ?? null)) delete pending[d.id]; else pending[d.id] = { v, t: Date.now() };
+  savePending();
   render();
+  // Für den Pi (Benachrichtigung) und alle Handys speichern: GitHub-Formular ist schon ausgefüllt
+  if (v !== (d.wunschpreis ?? null)) window.open(wishIssue(d, v), '_blank', 'noopener');
 });
 grid.addEventListener('input', (e) => { if (e.target.name === 'w') e.target.setCustomValidity(''); });
 grid.addEventListener('keydown', (e) => {
@@ -399,6 +415,16 @@ $('#sort').value = localStorage.getItem('sort') || 'name';
 $('#q').addEventListener('input', render);
 $('#sort').addEventListener('change', render);
 render();
+
+// Aus einer Benachrichtigung geöffnet (…/#d-getraenk): zur Karte springen
+function jumpToHash() {
+  const el = location.hash.startsWith('#d-') && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!el) return;
+  el.scrollIntoView({ block: 'center' });
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+jumpToHash();
+addEventListener('hashchange', jumpToHash);
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 

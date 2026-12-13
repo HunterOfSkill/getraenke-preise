@@ -24,9 +24,11 @@ Alles über Knöpfe in der App (öffnet ein kurzes GitHub-Formular):
 - **+ Getränk**: Name, Packungsgröße und Links (einer pro Zeile). Ohne Link sucht die App
   selbst auf Amazon und übernimmt den passenden Artikel automatisch.
 - **+ Link hinzufügen** (in „Alle Angebote“): weiteren Shop-Link zu einem Getränk.
+- **🎯 Wunschpreis** (auf der Karte): Preis eintippen → das Formular ist schon ausgefüllt, nur noch absenden.
+  Bis der Bot ihn eingetragen hat, steht „⏳ wird gespeichert“ daneben.
 - **Getränk entfernen**: unten auf der Seite.
 
-Nach dem Absenden trägt ein Bot das Getränk ein und schließt das Issue. Der Raspberry Pi holt die Preise dafür innerhalb von 30 Minuten.
+Nach dem Absenden trägt ein Bot die Änderung ein und schließt das Issue. Der Raspberry Pi holt die Preise für neue Getränke und Links innerhalb von 30 Minuten.
 
 ## Wie die Preise geholt werden
 
@@ -50,18 +52,22 @@ Nach dem Absenden trägt ein Bot das Getränk ein und schließt das Issue. Der R
   empfohlen, wenn sein Preis bei einem gut bewerteten Händler
   - mindestens 10 % (und 1 €) unter dem üblichen Preis liegt (Median der letzten 90 Tage), oder
   - so niedrig ist wie seit Beginn des Verlaufs nicht (mindestens 5 % unter dem üblichen Preis), oder
-  - unter dem eigenen **🎯 Wunschpreis** liegt. Den legt man auf der Karte fest; er wird nur auf
-    dem jeweiligen Handy gespeichert.
+  - unter dem **🎯 Wunschpreis** liegt (gilt für alle Handys).
 
   Den üblichen Preis kennt die App nach einer Woche Preisverlauf, mit Wunschpreis geht es sofort.
+- **Benachrichtigung**: Das Home-Assistant-Add-on schickt über die Home-Assistant-App eine Mitteilung,
+  sobald ein Getränk empfohlen wird – einmal pro Angebot, noch einmal nur, wenn es um mindestens
+  50 Cent günstiger wird, und nicht zwischen 22 und 8 Uhr. Antippen öffnet die Karte in der App.
+  Einstellbar in der Add-on-Konfiguration (`benachrichtigung`: `alle`, `aus` oder bestimmte Geräte).
 - Wird ein Shop an einem Tag blockiert, bleibt der letzte Preis stehen (mit ⚠-Hinweis).
 
 ## Dateien
 
 | Datei | Inhalt |
 |---|---|
-| `drinks.json` | Deine Getränkeliste mit Links |
+| `drinks.json` | Deine Getränkeliste mit Links und Wunschpreisen |
 | `data/prices.json` | Preise und Verlauf (schreibt der Bot) |
 | `config.json` | GitHub-Name, Repo-Name, PLZ |
 | `scripts/update.mjs` | Holt die Preise |
 | `scripts/issue.mjs` | Verarbeitet die Formulare |
+| `scripts/notify.mjs` | Benachrichtigung über Home Assistant, wenn etwas günstig ist |

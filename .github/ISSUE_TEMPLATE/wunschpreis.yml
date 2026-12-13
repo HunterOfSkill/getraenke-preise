@@ -1,0 +1,16 @@
+name: "🎯 Wunschpreis"
+description: Ab welchem Preis du ein Getränk kaufen willst – dann gibt es eine Benachrichtigung
+title: "[Wunschpreis] "
+body:
+  - type: input
+    id: getraenk
+    attributes:
+      label: Getränk
+      description: Name oder ID des Getränks
+    validations:
+      required: true
+  - type: input
+    id: preis
+    attributes:
+      label: Wunschpreis
+      description: Preis für die ganze Packung, z. B. 15,99. Leer lassen, um den Wunschpreis zu löschen.

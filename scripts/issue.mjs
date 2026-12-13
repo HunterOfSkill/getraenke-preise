@@ -1,9 +1,9 @@
 // Verarbeitet ein GitHub-Issue aus den Formularen "Getränk hinzufügen",
-// "Link hinzufügen" und "Getränk entfernen" und ändert drinks.json.
+// "Link hinzufügen", "Wunschpreis" und "Getränk entfernen" und ändert drinks.json.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { slugify, normalize, offerInfo } from './lib.mjs';
+import { slugify, normalize, offerInfo, parsePrice, euro } from './lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const file = path.join(ROOT, 'drinks.json');
@@ -28,6 +28,7 @@ async function out(values) {
   console.log(values);
 }
 const save = () => fs.writeFile(file, JSON.stringify(drinks, null, 2) + '\n');
+const PI = '\n\nDer Raspberry Pi holt die Preise dafür innerhalb von 30 Minuten.';
 
 function addLinks(d, urls) {
   const have = new Set((d.offers ||= []).map((o) => offerInfo(o.url)?.key || o.url));
@@ -55,13 +56,24 @@ if (title.startsWith('[Getränk]')) {
   drinks.push(d);
   drinks.sort((a, b) => a.name.localeCompare(b.name, 'de'));
   await save();
-  await out({ ok: 'true', id, msg: `✅ „${name}“ wurde hinzugefügt (${n} Link${n === 1 ? '' : 's'}).${n ? '' : ' Ohne Link sucht die App selbst den passenden Artikel und übernimmt ihn automatisch.'}` });
+  await out({ ok: 'true', id, msg: `✅ „${name}“ wurde hinzugefügt (${n} Link${n === 1 ? '' : 's'}).${n ? '' : ' Ohne Link sucht die App selbst den passenden Artikel und übernimmt ihn automatisch.'}${PI}` });
 } else if (title.startsWith('[Link]')) {
   const d = findDrink(field('Getränk'));
   if (!d) { await out({ ok: 'false', msg: `Getränk „${field('Getränk')}“ nicht gefunden.` }); process.exit(0); }
   const n = addLinks(d, links(field('Link')));
   await save();
-  await out({ ok: n ? 'true' : 'false', id: d.id, msg: n ? `✅ ${n} Link(s) zu „${d.name}“ hinzugefügt.` : 'Kein neuer gültiger Link gefunden (schon vorhanden?).' });
+  await out({ ok: n ? 'true' : 'false', id: d.id, msg: n ? `✅ ${n} Link(s) zu „${d.name}“ hinzugefügt.${PI}` : 'Kein neuer gültiger Link gefunden (schon vorhanden?).' });
+} else if (title.startsWith('[Wunschpreis]')) {
+  const d = findDrink(field('Getränk'));
+  if (!d) { await out({ ok: 'false', msg: `Getränk „${field('Getränk')}“ nicht gefunden.` }); process.exit(0); }
+  const raw = field('Wunschpreis');
+  const p = raw ? parsePrice(raw) : null;
+  if (raw && p == null) { await out({ ok: 'false', msg: `„${raw}“ ist kein Preis. Bitte z. B. 15,99 eingeben.` }); process.exit(0); }
+  if (p == null) delete d.wunschpreis; else d.wunschpreis = p;
+  await save();
+  await out({ ok: 'true', id: d.id, msg: p == null
+    ? `🎯 Wunschpreis für „${d.name}“ gelöscht.`
+    : `🎯 Wunschpreis für „${d.name}“: ${euro(p)}. Sobald es so günstig ist, zeigt die App „🛒 Jetzt kaufen“ und Home Assistant schickt eine Benachrichtigung.` });
 } else if (title.startsWith('[Entfernen]')) {
   const d = findDrink(field('Getränk'));
   if (!d) { await out({ ok: 'false', msg: `Getränk „${field('Getränk')}“ nicht gefunden.` }); process.exit(0); }

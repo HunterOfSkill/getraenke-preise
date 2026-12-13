@@ -16,8 +16,9 @@ exec > >(tee -a "$LOGFILE") 2>&1
 echo "=== $(date '+%d.%m.%Y %H:%M') $* ==="
 [ package-lock.json -nt node_modules/.stamp ] 2>/dev/null && { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --silent && touch node_modules/.stamp; }
 
-CHROMIUM_PATH="$(command -v chromium || command -v chromium-browser)" node scripts/update.mjs "$@"
-if [ $? -eq 3 ]; then cp /tmp/getraenke-log.bak "$LOGFILE"; exit 0; fi   # nichts Neues: kein Eintrag, kein Upload
+CHROMIUM_PATH="$(command -v chromium || command -v chromium-browser)" node scripts/update.mjs "$@"; rc=$?
+node scripts/notify.mjs; nrc=$?   # Benachrichtigung übers Handy (nur in Home Assistant)
+if [ $rc -eq 3 ] && [ $nrc -eq 3 ]; then cp /tmp/getraenke-log.bak "$LOGFILE"; exit 0; fi   # nichts Neues: kein Eintrag, kein Upload
 
 tail -n 400 "$LOGFILE" > "$LOGFILE.tmp" && mv "$LOGFILE.tmp" "$LOGFILE"
 git add data drinks.json
