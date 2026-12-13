@@ -328,40 +328,6 @@
    "lastOk": "2026-12-13T06:46:57.808Z",
    "since": "2026-12-13T06:46:57.808Z"
   },
-  "amazon:B0GQCG6X59": {
-   "history": [
-    {
-     "d": "2026-12-13",
-     "p": 12.99
-    }
-   ],
-   "shop": "amazon",
-   "url": "https://www.amazon.de/dp/B0GQCG6X59",
-   "checked": "2026-12-13T06:47:16.277Z",
-   "status": "ok",
-   "title": "VELTINS Remix Cola-Orange Alkoholfrei, EINWEG (24 x 0,33 l Dose) – Cola-Orangen-Limonade mit deutlich mehr Fruchtsaft, 0,0% Alkohol – fruchtig-spritzig im nostalgischen Retro-Design",
-   "image": "https://m.media-amazon.com/images/I/71-MWQlCKGL._AC_SL1500_.jpg",
-   "price": 12.99,
-   "shipping": 0,
-   "total": 12.99,
-   "seller": "Amazon",
-   "sellers": [
-    {
-     "price": 12.99,
-     "shipping": 0,
-     "total": 12.99,
-     "seller": "Amazon"
-    },
-    {
-     "price": 47.29,
-     "shipping": 0,
-     "total": 47.29,
-     "seller": "TR-Vip (52 % positiv)"
-    }
-   ],
-   "lastOk": "2026-12-13T06:47:16.277Z",
-   "since": "2026-12-13T06:47:16.277Z"
-  },
   "amazon:B0G5PPHWCZ": {
    "history": [
     {
@@ -658,6 +624,40 @@
     "total": 17,
     "seller": "Lieferfrucht (61 % positiv)"
    }
+  },
+  "amazon:B0DQV8QPX9": {
+   "history": [
+    {
+     "d": "2026-12-13",
+     "p": 30
+    }
+   ],
+   "since": "2026-12-13T18:15:50.157Z",
+   "shop": "amazon",
+   "url": "https://www.amazon.de/dp/B0DQV8QPX9",
+   "checked": "2026-12-13T18:15:50.157Z",
+   "status": "ok",
+   "title": "Paulaner Spezi Zero • EINWEG (24x0,5l)",
+   "image": "https://m.media-amazon.com/images/I/71N6YMMH1DL._AC_SL1500_.jpg",
+   "price": 30,
+   "shipping": 0,
+   "total": 30,
+   "seller": "Amazon",
+   "sellers": [
+    {
+     "price": 30,
+     "shipping": 0,
+     "total": 30,
+     "seller": "Amazon"
+    },
+    {
+     "price": 40.63,
+     "shipping": 0,
+     "total": 40.63,
+     "seller": "Getränkeland Online (77 % positiv)"
+    }
+   ],
+   "lastOk": "2026-12-13T18:15:50.157Z"
   }
  },
  "drinks": {
@@ -830,24 +830,6 @@
    "liters": 7.92,
    "image": "images/sprite-zero.jpg"
   },
-  "veltins-remix-cola-orange": {
-   "history": [
-    {
-     "d": "2026-12-13",
-     "p": 12.99
-    }
-   ],
-   "best": {
-    "key": "amazon:B0GQCG6X59",
-    "total": 12.99,
-    "shop": "amazon",
-    "seller": "Amazon",
-    "fresh": true,
-    "lastOk": "2026-12-13T06:47:16.277Z"
-   },
-   "liters": 7.92,
-   "image": "images/veltins-remix-cola-orange.jpg"
-  },
   "coca-cola-zero": {
    "history": [
     {
@@ -900,11 +882,35 @@
    "best": null,
    "liters": 7.92,
    "image": "images/coca-cola-zero-vanille.jpg"
+  },
+  "paulaner-spezi-zero-0-5-l": {
+   "history": [
+    {
+     "d": "2026-12-13",
+     "p": 30
+    }
+   ],
+   "best": {
+    "key": "amazon:B0DQV8QPX9",
+    "total": 30,
+    "shop": "amazon",
+    "seller": "Amazon",
+    "fresh": true,
+    "lastOk": "2026-12-13T18:15:50.157Z"
+   },
+   "liters": 12,
+   "image": "https://m.media-amazon.com/images/I/71N6YMMH1DL._AC_SL1500_.jpg"
+  },
+  "veltins-remix-cola-orange-zero": {
+   "history": [],
+   "best": null,
+   "liters": 7.92,
+   "image": null
   }
  },
- "updated": "2026-12-13T11:29:05.027Z",
+ "updated": "2026-12-13T18:15:56.131Z",
  "lastRun": {
-  "at": "2026-12-13T13:43:34.334Z",
+  "at": "2026-12-13T18:15:56.131Z",
   "blocked": 0
  },
  "searchTried": {
@@ -921,7 +927,9 @@
   "schwip-schwap-zero-orange": "2026-12-13",
   "spezi-zero": "2026-12-13",
   "coca-cola-zero-vanille": "2026-12-13",
-  "fanta-forest-berries-zero": "2026-12-13"
+  "fanta-forest-berries-zero": "2026-12-13",
+  "paulaner-spezi-zero-0-5-l": "2026-12-13",
+  "veltins-remix-cola-orange-zero": "2026-12-13"
  },
  "altSearched": {
   "7up-zero": "2026-12-13",
@@ -935,7 +943,8 @@
   "pfanner-eistee-pfirsich-zero": "2026-12-13",
   "spezi-zero": "2026-12-13",
   "sprite-zero": "2026-12-13",
-  "veltins-remix-cola-orange": "2026-12-13"
+  "veltins-remix-cola-orange": "2026-12-13",
+  "paulaner-spezi-zero-0-5-l": "2026-12-13"
  },
  "dropped": {},
  "rules": 3

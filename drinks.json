@@ -221,7 +221,12 @@
     "exclude": [
       "energy"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B0DQV8QPX9",
+        "auto": true
+      }
+    ]
   },
   {
     "id": "pfanner-eistee-pfirsich-zero",
