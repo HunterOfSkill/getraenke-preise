@@ -196,7 +196,12 @@ export function parseAod(html) {
       ?? priceFrom($, e.find('.a-price:not(.a-text-price)').first());
     if (price == null) return;
     const sold = e.find('#aod-offer-soldBy').first();
-    let seller = dedupeName(sold.find('a').first().text() || sold.find('.a-col-right span').first().text() || '');
+    // Händlername: Link zur Händlerseite; bei Amazon selbst steht der Name ohne Link
+    // (der Link daneben ist dann "Rücknahmerichtlinien")
+    const noName = /rücknahme|rückgabe|return|bewertung|positiv|sterne|verkäufer/i;
+    const link = sold.find('a').toArray().find((a) => /seller=|\/gp\/aag\/|merch_name/i.test($(a).attr('href') || ''));
+    let seller = dedupeName(link ? $(link).text() : sold.find('.a-col-right span, .a-col-right a').toArray()
+      .map((x) => $(x).text().replace(/\s+/g, ' ').trim()).find((t) => t && !noName.test(t)) || '');
     const positive = (sold.text().match(/(\d+)\s*%\s*positiv/i) || [])[1];
     if (seller && positive && +positive < 90) seller += ` (${positive} % positiv)`;
     const dp = e.find('[data-csa-c-delivery-price]').first().attr('data-csa-c-delivery-price') || '';

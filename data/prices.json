@@ -16,13 +16,13 @@
    "price": 17.99,
    "shipping": 0,
    "total": 17.99,
-   "seller": "Rücknahmerichtlinien",
+   "seller": "Amazon",
    "sellers": [
     {
      "price": 17.99,
      "shipping": 0,
      "total": 17.99,
-     "seller": "Rücknahmerichtlinien"
+     "seller": "Amazon"
     },
     {
      "price": 33.99,
@@ -31,7 +31,8 @@
      "seller": "IremVI (83 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T06:09:25.635Z"
+   "lastOk": "2026-12-13T06:09:25.635Z",
+   "refresh": true
   },
   "amazon:B0FV865B62": {
    "history": [
@@ -49,13 +50,13 @@
    "price": 14.48,
    "shipping": 0,
    "total": 14.48,
-   "seller": "Rücknahmerichtlinien",
+   "seller": "Amazon",
    "sellers": [
     {
      "price": 14.48,
      "shipping": 0,
      "total": 14.48,
-     "seller": "Rücknahmerichtlinien"
+     "seller": "Amazon"
     },
     {
      "price": 29.86,
@@ -64,7 +65,8 @@
      "seller": "Getränkeland Online (77 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T06:10:22.224Z"
+   "lastOk": "2026-12-13T06:10:22.224Z",
+   "refresh": true
   },
   "amazon:B0CRSPJQ42": {
    "history": [
@@ -82,13 +84,13 @@
    "price": 23.76,
    "shipping": 0,
    "total": 23.76,
-   "seller": "Rücknahmerichtlinien",
+   "seller": "Amazon",
    "sellers": [
     {
      "price": 23.76,
      "shipping": 0,
      "total": 23.76,
-     "seller": "Rücknahmerichtlinien"
+     "seller": "Amazon"
     },
     {
      "price": 26.74,
@@ -121,7 +123,8 @@
      "seller": "TR-Vip (52 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T06:10:41.792Z"
+   "lastOk": "2026-12-13T06:10:41.792Z",
+   "refresh": true
   },
   "amazon:B08YHT8V3F": {
    "history": [
@@ -139,13 +142,13 @@
    "price": 21.32,
    "shipping": 0,
    "total": 21.32,
-   "seller": "Rücknahmerichtlinien",
+   "seller": "Amazon",
    "sellers": [
     {
      "price": 21.32,
      "shipping": 0,
      "total": 21.32,
-     "seller": "Rücknahmerichtlinien"
+     "seller": "Amazon"
     },
     {
      "price": 23.76,
@@ -178,7 +181,8 @@
      "seller": "TR-Vip (52 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T06:11:02.538Z"
+   "lastOk": "2026-12-13T06:11:02.538Z",
+   "refresh": true
   },
   "amazon:B09QQ8YGRL": {
    "history": [
@@ -196,13 +200,13 @@
    "price": 22.8,
    "shipping": 0,
    "total": 22.8,
-   "seller": "Rücknahmerichtlinien",
+   "seller": "Amazon",
    "sellers": [
     {
      "price": 22.8,
      "shipping": 0,
      "total": 22.8,
-     "seller": "Rücknahmerichtlinien"
+     "seller": "Amazon"
     },
     {
      "price": 28.9,
@@ -229,7 +233,8 @@
      "seller": "Fooody4u GmbH"
     }
    ],
-   "lastOk": "2026-12-13T06:11:25.372Z"
+   "lastOk": "2026-12-13T06:11:25.372Z",
+   "refresh": true
   },
   "amazon:B0DJMFK1VY": {
    "history": [
@@ -247,13 +252,13 @@
    "price": 9.52,
    "shipping": 0,
    "total": 9.52,
-   "seller": "Rücknahmerichtlinien",
+   "seller": "Amazon",
    "sellers": [
     {
      "price": 9.52,
      "shipping": 0,
      "total": 9.52,
-     "seller": "Rücknahmerichtlinien"
+     "seller": "Amazon"
     },
     {
      "price": 12.09,
@@ -268,7 +273,8 @@
      "seller": "F.V. Welt der Spirituosen (45 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T06:11:44.377Z"
+   "lastOk": "2026-12-13T06:11:44.377Z",
+   "refresh": true
   },
   "amazon:B0C6MYTLMD": {
    "history": [
@@ -286,13 +292,13 @@
    "price": 23.76,
    "shipping": 0,
    "total": 23.76,
-   "seller": "Rücknahmerichtlinien",
+   "seller": "Amazon",
    "sellers": [
     {
      "price": 23.76,
      "shipping": 0,
      "total": 23.76,
-     "seller": "Rücknahmerichtlinien"
+     "seller": "Amazon"
     },
     {
      "price": 31.55,
@@ -319,7 +325,8 @@
      "seller": "TR-Vip (52 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T06:12:27.582Z"
+   "lastOk": "2026-12-13T06:12:27.582Z",
+   "refresh": true
   },
   "amazon:B0GQCG6X59": {
    "history": [
@@ -337,13 +344,13 @@
    "price": 12.99,
    "shipping": 0,
    "total": 12.99,
-   "seller": "Rücknahmerichtlinien",
+   "seller": "Amazon",
    "sellers": [
     {
      "price": 12.99,
      "shipping": 0,
      "total": 12.99,
-     "seller": "Rücknahmerichtlinien"
+     "seller": "Amazon"
     },
     {
      "price": 47.29,
@@ -352,7 +359,8 @@
      "seller": "TR-Vip (52 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T06:12:46.372Z"
+   "lastOk": "2026-12-13T06:12:46.372Z",
+   "refresh": true
   },
   "amazon:B0G5PPHWCZ": {
    "history": [
@@ -379,7 +387,8 @@
      "seller": "Looksogood-eu (60 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T06:09:05.504Z"
+   "lastOk": "2026-12-13T06:09:05.504Z",
+   "refresh": true
   },
   "amazon:B01CFWDOZS": {
    "history": [
@@ -397,13 +406,13 @@
    "price": 13.59,
    "shipping": 0,
    "total": 13.59,
-   "seller": "Rücknahmerichtlinien",
+   "seller": "Amazon",
    "sellers": [
     {
      "price": 13.59,
      "shipping": 0,
      "total": 13.59,
-     "seller": "Rücknahmerichtlinien"
+     "seller": "Amazon"
     },
     {
      "price": 24.9,
@@ -442,7 +451,8 @@
      "seller": "B.L.K (69 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T06:09:43.847Z"
+   "lastOk": "2026-12-13T06:09:43.847Z",
+   "refresh": true
   },
   "amazon:B0HDSG9FGS": {
    "history": [
@@ -460,16 +470,17 @@
    "price": 23.76,
    "shipping": 0,
    "total": 23.76,
-   "seller": "Rücknahmerichtlinien",
+   "seller": "Amazon",
    "sellers": [
     {
      "price": 23.76,
      "shipping": 0,
      "total": 23.76,
-     "seller": "Rücknahmerichtlinien"
+     "seller": "Amazon"
     }
    ],
-   "lastOk": "2026-12-13T06:10:00.320Z"
+   "lastOk": "2026-12-13T06:10:00.320Z",
+   "refresh": true
   },
   "amazon:B0CZTTFJ2V": {
    "history": [
@@ -487,16 +498,17 @@
    "price": 20.4,
    "shipping": 0,
    "total": 20.4,
-   "seller": "Rücknahmerichtlinien",
+   "seller": "Amazon",
    "sellers": [
     {
      "price": 20.4,
      "shipping": 0,
      "total": 20.4,
-     "seller": "Rücknahmerichtlinien"
+     "seller": "Amazon"
     }
    ],
-   "lastOk": "2026-12-13T06:12:05.442Z"
+   "lastOk": "2026-12-13T06:12:05.442Z",
+   "refresh": true
   }
  },
  "drinks": {
@@ -529,7 +541,7 @@
     "key": "amazon:B0DPKTTXQX",
     "total": 17.99,
     "shop": "amazon",
-    "seller": "Rücknahmerichtlinien",
+    "seller": "Amazon",
     "fresh": true,
     "lastOk": "2026-12-13T06:09:25.635Z"
    },
@@ -553,7 +565,7 @@
     "key": "amazon:B0FV865B62",
     "total": 14.48,
     "shop": "amazon",
-    "seller": "Rücknahmerichtlinien",
+    "seller": "Amazon",
     "fresh": true,
     "lastOk": "2026-12-13T06:10:22.224Z"
    },
@@ -571,7 +583,7 @@
     "key": "amazon:B0CRSPJQ42",
     "total": 23.76,
     "shop": "amazon",
-    "seller": "Rücknahmerichtlinien",
+    "seller": "Amazon",
     "fresh": true,
     "lastOk": "2026-12-13T06:10:41.792Z"
    },
@@ -589,7 +601,7 @@
     "key": "amazon:B08YHT8V3F",
     "total": 21.32,
     "shop": "amazon",
-    "seller": "Rücknahmerichtlinien",
+    "seller": "Amazon",
     "fresh": true,
     "lastOk": "2026-12-13T06:11:02.538Z"
    },
@@ -607,7 +619,7 @@
     "key": "amazon:B09QQ8YGRL",
     "total": 22.8,
     "shop": "amazon",
-    "seller": "Rücknahmerichtlinien",
+    "seller": "Amazon",
     "fresh": true,
     "lastOk": "2026-12-13T06:11:25.372Z"
    },
@@ -625,7 +637,7 @@
     "key": "amazon:B0DJMFK1VY",
     "total": 9.52,
     "shop": "amazon",
-    "seller": "Rücknahmerichtlinien",
+    "seller": "Amazon",
     "fresh": true,
     "lastOk": "2026-12-13T06:11:44.377Z"
    },
@@ -643,7 +655,7 @@
     "key": "amazon:B0C6MYTLMD",
     "total": 23.76,
     "shop": "amazon",
-    "seller": "Rücknahmerichtlinien",
+    "seller": "Amazon",
     "fresh": true,
     "lastOk": "2026-12-13T06:12:27.582Z"
    },
@@ -661,7 +673,7 @@
     "key": "amazon:B0GQCG6X59",
     "total": 12.99,
     "shop": "amazon",
-    "seller": "Rücknahmerichtlinien",
+    "seller": "Amazon",
     "fresh": true,
     "lastOk": "2026-12-13T06:12:46.372Z"
    },
@@ -679,7 +691,7 @@
     "key": "amazon:B01CFWDOZS",
     "total": 13.59,
     "shop": "amazon",
-    "seller": "Rücknahmerichtlinien",
+    "seller": "Amazon",
     "fresh": true,
     "lastOk": "2026-12-13T06:09:43.847Z"
    },
@@ -697,7 +709,7 @@
     "key": "amazon:B0HDSG9FGS",
     "total": 23.76,
     "shop": "amazon",
-    "seller": "Rücknahmerichtlinien",
+    "seller": "Amazon",
     "fresh": true,
     "lastOk": "2026-12-13T06:10:00.320Z"
    },
@@ -721,7 +733,7 @@
     "key": "amazon:B0CZTTFJ2V",
     "total": 20.4,
     "shop": "amazon",
-    "seller": "Rücknahmerichtlinien",
+    "seller": "Amazon",
     "fresh": true,
     "lastOk": "2026-12-13T06:12:05.442Z"
    },

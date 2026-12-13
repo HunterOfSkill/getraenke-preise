@@ -99,4 +99,9 @@ assert.deepEqual(aodMix.map((o) => `${o.seller} ${o.total}`), ['Lieferfrucht 23.
 // "a|b" in den Suchwörtern
 assert.equal(findMatches({ name: 'X', size: '24 x 0,33 l', match: ['fanta', 'forest berries|waldbeere'] },
   [{ asin: 'W1', price: 22.34, title: 'Fanta Waldbeere ohne Zucker, Dose, 24 x 330 ml' }]).length, 1);
+// Hauptangebot von Amazon: Name ohne Link, daneben der Link "Rücknahmerichtlinien"
+const aodAmazon = parseAod(`<div id="aod-pinned-offer"><span class="a-price apex-pricetopay-value"><span class="a-offscreen">23,76 €</span></span>
+  <div id="aod-offer-soldBy"><div class="a-col-left"><span>Verkäufer</span></div><div class="a-col-right"><span class="a-size-small a-color-base">Amazon</span>
+  <a href="/gp/help/customer/display.html?nodeId=GKM69DUUYKQWKWX7">Rücknahmerichtlinien</a></div></div></div>`);
+assert.deepEqual(aodAmazon.map((o) => o.seller), ['Amazon']);
 console.log('Alle-Angebote-Liste ok ✔');
