@@ -186,6 +186,7 @@ function step(now) {
   const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
   last = now;
   S.t += dt;
+  scrollSlosh(now, dt);
   // ohne Sensor ganz leicht hin und her
   const target = S.motion ? S.target : 0.035 * Math.sin(S.t * 0.45);
   const acc = 26 * (target - S.angle) - 3.2 * S.vel; // Feder mit Dämpfung = Schwappen
@@ -265,14 +266,33 @@ function setupMotion() {
   }
 }
 
-// Scrollen bringt die Cola leicht zum Schwappen
-let lastScroll = scrollY;
+// Scrollen bringt die Cola zum Schwappen: Beim Ziehen lehnt sie sich etwas zurück, beim
+// Anfahren und Abbremsen bekommt sie einen Schubs und schwappt ein paarmal hin und her.
+// Schnelles Wischen ist sanft begrenzt, damit es nicht übertrieben wird.
+const SCROLL = { cap: 1000, lean: 0.025, kick: 0.0012, maxVel: 1.4, tau: 0.06 };
+let lastScroll = scrollY, lastScrollT = 0, scrollRaw = 0, scrollV = 0;
 addEventListener('scroll', () => {
-  const dy = scrollY - lastScroll;
+  const now = performance.now();
+  const dt = Math.min(0.1, Math.max(1 / 240, (now - lastScrollT) / 1000));
+  scrollRaw = (scrollY - lastScroll) / dt; // Pixel pro Sekunde
   lastScroll = scrollY;
-  S.energy = Math.min(1.4, S.energy + Math.min(Math.abs(dy), 80) * 0.003);
-  S.vel += Math.max(-40, Math.min(40, dy)) * 0.0012;
+  lastScrollT = now;
 }, { passive: true });
+const softSpeed = (v) => SCROLL.cap * Math.tanh(v / SCROLL.cap);
+function scrollSlosh(now, dt) {
+  if (now - lastScrollT > 100) scrollRaw = 0; // keine Scroll-Ereignisse mehr = Seite steht
+  const before = softSpeed(scrollV);
+  scrollV += (scrollRaw - scrollV) * (1 - Math.exp(-dt / SCROLL.tau));
+  const sv = softSpeed(scrollV);
+  const push = SCROLL.lean * Math.sign(sv) * Math.sqrt(Math.abs(sv)) * dt + SCROLL.kick * (sv - before);
+  if (push) {
+    const v = S.vel + push;
+    // Scrollen allein schubst nie über maxVel hinaus (Kippen des Handys bleibt davon unberührt)
+    S.vel = Math.abs(v) > SCROLL.maxVel && Math.abs(v) > Math.abs(S.vel)
+      ? Math.sign(v) * Math.max(Math.abs(S.vel), SCROLL.maxVel) : v;
+  }
+  S.energy = Math.min(1.4, S.energy + Math.abs(sv) * 0.003 * dt);
+}
 
 if (canvas && ctx) {
   resize();
