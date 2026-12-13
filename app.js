@@ -427,15 +427,16 @@ function render() {
   const list = models.filter((m) => !q || m.d.name.toLowerCase().includes(q));
   const num = (v) => v ?? Infinity;
   list.sort((a, b) => {
-    if (sort === 'price') return num(a.price) - num(b.price);
-    if (sort === 'liter') return num(a.perLiter) - num(b.perLiter);
-    if (sort === 'change') return Math.abs(b.c?.delta || 0) - Math.abs(a.c?.delta || 0);
-    return a.d.name.localeCompare(b.d.name, 'de');
+    const byName = a.d.name.localeCompare(b.d.name, 'de');
+    if (sort === 'price') return num(a.price) - num(b.price) || byName; // ohne Preis ans Ende
+    if (sort === 'liter') return num(a.perLiter) - num(b.perLiter) || byName;
+    if (sort === 'change') return Math.abs(b.c?.delta || 0) - Math.abs(a.c?.delta || 0) || byName;
+    return byName;
   });
   charts.clear();
   grid.innerHTML = list.map(card).join('');
   $('#empty').hidden = drinks.length > 0;
-  localStorage.setItem('sort', sort);
+  localStorage.setItem('sortierung', sort);
 }
 grid.addEventListener('click', (e) => {
   const head = e.target.closest?.('.head');
@@ -485,7 +486,9 @@ $('#buy').addEventListener('click', (e) => {
   el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
   el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
 });
-$('#sort').value = localStorage.getItem('sort') || 'name';
+// Standard: das günstigste Getränk oben. (Die alte Einstellung "sort" stand automatisch auf "Name".)
+localStorage.removeItem('sort');
+$('#sort').value = localStorage.getItem('sortierung') || 'price';
 $('#q').addEventListener('input', render);
 $('#sort').addEventListener('change', render);
 render();
