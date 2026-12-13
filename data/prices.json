@@ -438,33 +438,6 @@
    ],
    "lastOk": "2026-12-13T06:44:16.136Z"
   },
-  "amazon:B0HDSG9FGS": {
-   "history": [
-    {
-     "d": "2026-12-13",
-     "p": 23.76
-    }
-   ],
-   "shop": "amazon",
-   "url": "https://www.amazon.de/dp/B0HDSG9FGS",
-   "checked": "2026-12-13T06:44:37.284Z",
-   "status": "ok",
-   "title": "Coca‑Cola Zero Creamy Vanilla, Softdrink ohne Zucker, EW Dosen, 24 x 330 ml",
-   "image": "https://m.media-amazon.com/images/I/81joyAyyt3L._SL1500_.jpg",
-   "price": 23.76,
-   "shipping": 0,
-   "total": 23.76,
-   "seller": "Amazon",
-   "sellers": [
-    {
-     "price": 23.76,
-     "shipping": 0,
-     "total": 23.76,
-     "seller": "Amazon"
-    }
-   ],
-   "lastOk": "2026-12-13T06:44:37.284Z"
-  },
   "amazon:B0CZTTFJ2V": {
    "history": [
     {
@@ -680,24 +653,6 @@
    "liters": 7.92,
    "image": "images/coca-cola-zero.jpg"
   },
-  "coca-cola-zero-vanille": {
-   "history": [
-    {
-     "d": "2026-12-13",
-     "p": 23.76
-    }
-   ],
-   "best": {
-    "key": "amazon:B0HDSG9FGS",
-    "total": 23.76,
-    "shop": "amazon",
-    "seller": "Amazon",
-    "fresh": true,
-    "lastOk": "2026-12-13T06:44:37.284Z"
-   },
-   "liters": 7.92,
-   "image": "images/coca-cola-zero-vanille.jpg"
-  },
   "schwip-schwap-zero-orange": {
    "history": [],
    "best": null,
@@ -750,7 +705,6 @@
   "veltins-remix-cola-orange": "2026-12-13",
   "7up-zero": "2026-12-13",
   "coca-cola-zero": "2026-12-13",
-  "coca-cola-zero-vanille": "2026-12-13",
   "fanta-forest-berries-zero": "2026-12-13",
   "schwip-schwap-zero-orange": "2026-12-13",
   "spezi-zero": "2026-12-13"

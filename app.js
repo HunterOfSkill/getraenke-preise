@@ -8,12 +8,14 @@ const dmy = (d) => d ? new Date(d.length === 10 ? d + 'T12:00:00' : d).toLocaleD
 const shopName = (s) => SHOP_NAMES[s] || (s ? s[0].toUpperCase() + s.slice(1) : 'Shop');
 
 const bust = '?t=' + Date.now();
-const [cfg, drinks, data] = await Promise.all([
+const [cfg, allDrinks, data] = await Promise.all([
   fetch('config.json' + bust).then((r) => r.json()),
   fetch('drinks.json' + bust).then((r) => r.json()).catch(() => []),
   fetch('data/prices.json' + bust).then((r) => r.json()).catch(() => ({})),
 ]);
-data.offers ||= {}; data.drinks ||= {}; data.suggestions ||= [];
+data.offers ||= {}; data.drinks ||= {}; data.suggestions ||= []; data.searchTried ||= {};
+// Getränke mit "hideUntilFound" erst zeigen, wenn die tägliche Suche sie gefunden hat
+const drinks = allDrinks.filter((d) => !d.hideUntilFound || (d.offers || []).length);
 data.suggestions = data.suggestions.filter((s) => {
   const cur = data.drinks[s.drink]?.best?.total;
   return s.price != null && (cur == null || s.price < cur - 0.01);
@@ -100,7 +102,9 @@ function card(m) {
   let warn = '';
   if (best && !best.fresh) warn = `⚠ Heute nicht abrufbar – Preis vom ${dmy(best.lastOk)}`;
   else if (!best && offers.length) warn = '⚠ Noch kein Preis – wird beim nächsten Update geholt';
-  else if (!offers.length) warn = 'Noch kein Link – ich suche automatisch nach Angeboten';
+  else if (!offers.length) warn = data.searchTried[d.id]
+    ? 'Bei Amazon gerade nicht zu finden – die App sucht jeden Tag weiter. Oder füg unten selbst einen Link hinzu.'
+    : 'Noch kein Link – ich suche automatisch nach Angeboten';
 
   const rows = offers.map((o) => {
     const r = o.rec;

@@ -84,12 +84,12 @@
       "zero",
       "vanill"
     ],
-    "offers": [
-      {
-        "url": "https://www.amazon.de/dp/B0HDSG9FGS",
-        "auto": true
-      }
-    ]
+    "offers": [],
+    "exclude": [
+      "creamy",
+      "holiday"
+    ],
+    "hideUntilFound": true
   },
   {
     "id": "fanta-forest-berries-zero",
