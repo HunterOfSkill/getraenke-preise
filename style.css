@@ -43,7 +43,7 @@ a { color: var(--link); }
 [hidden] { display: none !important; }
 
 /* ---------- Glas-Bausteine ---------- */
-.card, .btn, .pill, .controls input, .controls select, .plot .tip, .buy-item, .buy-hint, .wish-form input {
+.card, .btn, .pill, .controls input, .controls select, .plot .tip, .buy-item, .buy-hint, .wish-form input, .sync {
   background: var(--glass-sheen), var(--glass-tint);
   -webkit-backdrop-filter: var(--glass-filter);
   backdrop-filter: var(--glass-filter);
@@ -247,6 +247,14 @@ footer a { color: var(--muted); }
 .wish-form input:focus { border-color: rgba(124, 240, 168, .8); }
 .wish-form .btn.small { padding: 7px 12px; }
 
+/* Kurze Meldung unten beim Öffnen: "Aktualisiere …" / "Alles aktuell" */
+.sync {
+  position: fixed; z-index: 20; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); transform: translateX(-50%);
+  padding: 6px 14px; border-radius: 999px; font-size: .8rem; font-weight: 650; white-space: nowrap;
+  pointer-events: none; transition: opacity .3s ease, transform .3s ease;
+}
+.sync.out { opacity: 0; transform: translate(-50%, 6px); }
+
 .buy-box { margin: 0 0 16px; }
 .buy-box h2 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 800; text-shadow: 0 1px 10px rgba(29, 15, 56, .8); }
 .buy-list { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 8px; scrollbar-width: none; }
@@ -274,4 +282,5 @@ footer a { color: var(--muted); }
   .btn { transition: none; }
   .card.flash { animation: none; }
   .chev { transition: none; }
+  .sync { transition: none; }
 }

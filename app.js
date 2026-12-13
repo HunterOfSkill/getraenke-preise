@@ -87,7 +87,8 @@ function chgHtml(c, small = false) {
 // Stufenlinie: ein Preis gilt, bis eine neue Messung kommt (ein Punkt pro Tag).
 const DAY = 864e5;
 const tOf = (d) => Date.parse(d + 'T12:00:00Z');
-const todayBerlin = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }); // JJJJ-MM-TT
+const berlinDay = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }); // JJJJ-MM-TT
+let todayBerlin = berlinDay();
 const dayLabel = (d) => d === todayBerlin ? 'heute'
   : new Date(tOf(d)).toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', timeZone: 'UTC' });
 const charts = new Map(); // Getränk-ID -> Punkte mit Lage im Diagramm (für Fadenkreuz und Tooltip)
@@ -502,18 +503,55 @@ addEventListener('hashchange', jumpToHash);
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-// Zurück in der App (z. B. vom Home-Bildschirm): neue Preise und Wunschpreise übernehmen, ohne die
-// Seite neu zu laden – so bleibt auch das Kippen eingeschaltet. Läuft die App schon sehr lange,
-// wird sie einmal komplett neu geladen, damit auch neue App-Versionen ankommen.
-const loadedAt = Date.now();
-let hiddenAt = 0;
-document.addEventListener('visibilitychange', async () => {
-  if (document.hidden) { hiddenAt = Date.now(); return; }
-  if (!hiddenAt || Date.now() - hiddenAt < 60e3) return;
-  if (Date.now() - loadedAt > 12 * 3600e3) { location.reload(); return; }
-  const before = JSON.stringify([allDrinks, data]);
-  try { await loadData(true); } catch { return; } // offline: alles bleibt, wie es ist
-  if (JSON.stringify([allDrinks, data]) === before) return;
-  models = drinks.map(model);
-  showStand(); showSummary(); render();
-});
+// ---------- Bei jedem Öffnen kurz aktualisieren ----------
+// Vom Home-Bildschirm aus setzt das iPhone die App oft nur fort, statt sie neu zu laden. Deshalb prüft
+// sie bei jedem Öffnen: Gibt es eine neue App-Version, lädt sie sich einmal neu. Neue Preise und
+// Wunschpreise übernimmt sie ohne Neuladen – so bleibt auch das Kippen eingeschaltet.
+const CODE_FILES = ['./', 'app.js', 'style.css', 'cola.js', 'scripts/lib.mjs'];
+const codeOf = (cache) => Promise.all(CODE_FILES.map((f) => fetch(f, { cache }).then((r) => {
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.text();
+}))).then((parts) => parts.join('\u0000'));
+const codeAtLoad = codeOf('force-cache').catch(() => null); // der Stand, mit dem die App gerade läuft
+
+const syncEl = $('#sync');
+let syncTimer;
+function syncMsg(text, ms = 0) {
+  clearTimeout(syncTimer);
+  syncEl.textContent = text;
+  syncEl.hidden = false;
+  syncEl.classList.remove('out');
+  if (ms) syncTimer = setTimeout(() => { syncEl.classList.add('out'); syncTimer = setTimeout(() => { syncEl.hidden = true; }, 350); }, ms);
+}
+
+let syncing = false, lastSync = Date.now();
+async function syncOnOpen() {
+  if (document.hidden || syncing || Date.now() - lastSync < 3000) return;
+  syncing = true;
+  syncMsg('↻ Aktualisiere …');
+  try {
+    if (navigator.onLine === false) throw new Error('offline'); // sonst käme der gespeicherte Stand
+    // 1) Neue App-Version? Dann einmal neu laden (nur, wenn sich wirklich etwas geändert hat)
+    const [was, now] = await Promise.all([codeAtLoad, codeOf('no-cache')]);
+    if (was && now !== was) { syncMsg('↻ Neue Version …'); location.reload(); return; }
+    // 2) Neue Preise oder Wunschpreise? Ohne Neuladen übernehmen
+    const before = JSON.stringify([allDrinks, data]);
+    await loadData(true);
+    const day = berlinDay();
+    const fresh = JSON.stringify([allDrinks, data]) !== before;
+    if (fresh || day !== todayBerlin) {
+      todayBerlin = day;
+      models = drinks.map(model);
+      showStand(); showSummary(); render();
+    }
+    syncMsg(fresh ? '✓ Neue Preise geladen' : '✓ Alles aktuell', fresh ? 1800 : 1100);
+  } catch {
+    syncMsg('⚠ Offline – du siehst den letzten Stand', 2200); // alles bleibt, wie es ist
+  } finally {
+    syncing = false;
+    lastSync = Date.now();
+  }
+}
+document.addEventListener('visibilitychange', syncOnOpen);
+addEventListener('pageshow', (e) => { if (e.persisted) syncOnOpen(); });
+addEventListener('focus', syncOnOpen);

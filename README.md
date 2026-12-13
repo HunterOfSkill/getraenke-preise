@@ -16,6 +16,8 @@ letzten Update. Aktualisiert sich jeden Morgen automatisch.
    Getränke hinzufügen. Zum reinen Anschauen reicht der Link.
 4. **Als App aufs Handy**: Seite öffnen →
    iPhone: Teilen → „Zum Home-Bildschirm“ · Android: Menü ⋮ → „App installieren“.
+   Bei jedem Öffnen prüft die App kurz, ob es neue Preise oder eine neue App-Version gibt
+   (Meldung unten: „Alles aktuell“ / „Neue Preise geladen“). Neue Versionen laden sich von selbst.
 
 ## Getränke verwalten
 
