@@ -503,6 +503,150 @@
    ],
    "lastOk": "2026-12-13T10:53:54.265Z",
    "since": "2026-12-13T10:53:54.265Z"
+  },
+  "amazon:B086X52GJ1": {
+   "history": [
+    {
+     "d": "2026-12-13",
+     "p": 19.99
+    }
+   ],
+   "since": "2026-12-13T11:28:26.240Z",
+   "shop": "amazon",
+   "url": "https://www.amazon.de/dp/B086X52GJ1",
+   "checked": "2026-12-13T11:28:26.240Z",
+   "status": "ok",
+   "title": "Coca-Cola Zero Sugar Coca Cola Zero Sugar 24 x 330 ml Dosen",
+   "image": "https://m.media-amazon.com/images/I/61tUIDfcsGL._SL1200_.jpg",
+   "price": 19.99,
+   "shipping": 0,
+   "total": 19.99,
+   "seller": "Lieferfrucht (61 % positiv)",
+   "sellers": [
+    {
+     "price": 19.99,
+     "shipping": 0,
+     "total": 19.99,
+     "seller": "Lieferfrucht (61 % positiv)"
+    },
+    {
+     "price": 27.75,
+     "shipping": 0,
+     "total": 27.75,
+     "seller": "Italian Delivery SRL (37 % positiv)"
+    },
+    {
+     "price": 27.99,
+     "shipping": 0,
+     "total": 27.99,
+     "seller": "Five-Star-Trading-Holland (78 % positiv)"
+    },
+    {
+     "price": 34.49,
+     "shipping": 0,
+     "total": 34.49,
+     "seller": "Fooody4u GmbH"
+    },
+    {
+     "price": 24.86,
+     "shipping": 13.1,
+     "total": 37.96,
+     "seller": "MaccaninoDrink (81 % positiv)"
+    },
+    {
+     "price": 25.99,
+     "shipping": 12.13,
+     "total": 38.12,
+     "seller": "Conseil & Négoce Européen (53 % positiv)"
+    },
+    {
+     "price": 39.9,
+     "shipping": 0,
+     "total": 39.9,
+     "seller": "GB Glas (75 % positiv)"
+    },
+    {
+     "price": 39.99,
+     "shipping": 0,
+     "total": 39.99,
+     "seller": "LOGAN MALL (47 % positiv)"
+    }
+   ],
+   "lastOk": "2026-12-13T11:28:26.240Z"
+  },
+  "amazon:B0GG5JLZ86": {
+   "history": [
+    {
+     "d": "2026-12-13",
+     "p": 24.6
+    }
+   ],
+   "since": "2026-12-13T11:28:40.193Z",
+   "shop": "amazon",
+   "url": "https://www.amazon.de/dp/B0GG5JLZ86",
+   "checked": "2026-12-13T11:28:40.193Z",
+   "status": "ok",
+   "title": "Coca-Cola Zero 24 x 330 ml (24 Dosen – Import CZ-Version)",
+   "image": "https://m.media-amazon.com/images/I/71sZcgHH6RL._SL1500_.jpg",
+   "price": 24.6,
+   "shipping": 0,
+   "total": 24.6,
+   "seller": "Looksogood-eu (60 % positiv)",
+   "sellers": [
+    {
+     "price": 24.6,
+     "shipping": 0,
+     "total": 24.6,
+     "seller": "Looksogood-eu (60 % positiv)"
+    }
+   ],
+   "lastOk": "2026-12-13T11:28:40.193Z"
+  },
+  "amazon:B0767W56M9": {
+   "history": [
+    {
+     "d": "2026-12-13",
+     "p": 17
+    }
+   ],
+   "since": "2026-12-13T11:29:00.834Z",
+   "shop": "amazon",
+   "url": "https://www.amazon.de/dp/B0767W56M9",
+   "checked": "2026-12-13T11:29:00.834Z",
+   "status": "ok",
+   "title": "Fanta Orange Zero sugar (24x0,33l Dosen) DK",
+   "image": "https://m.media-amazon.com/images/I/71nVqi54kPL._SL1500_.jpg",
+   "price": 17,
+   "shipping": 0,
+   "total": 17,
+   "seller": "Lieferfrucht (61 % positiv)",
+   "sellers": [
+    {
+     "price": 17,
+     "shipping": 0,
+     "total": 17,
+     "seller": "Lieferfrucht (61 % positiv)"
+    },
+    {
+     "price": 24.9,
+     "shipping": 0,
+     "total": 24.9,
+     "seller": "PB-ViGoods (86 % positiv)"
+    },
+    {
+     "price": 25.9,
+     "shipping": 0,
+     "total": 25.9,
+     "seller": "Johann Lizenberger´s Fair Trade (63 % positiv)"
+    },
+    {
+     "price": 37.07,
+     "shipping": 0,
+     "total": 37.07,
+     "seller": "Italiaen Gourmet (77 % positiv)"
+    }
+   ],
+   "lastOk": "2026-12-13T11:29:00.834Z"
   }
  },
  "drinks": {
@@ -582,16 +726,16 @@
    "history": [
     {
      "d": "2026-12-13",
-     "p": 23.76
+     "p": 17
     }
    ],
    "best": {
-    "key": "amazon:B0CRSPJQ42",
-    "total": 23.76,
+    "key": "amazon:B0767W56M9",
+    "total": 17,
     "shop": "amazon",
-    "seller": "Amazon",
+    "seller": "Lieferfrucht (61 % positiv)",
     "fresh": true,
-    "lastOk": "2026-12-13T06:45:13.421Z"
+    "lastOk": "2026-12-13T11:29:00.834Z"
    },
    "liters": 7.92,
    "image": "images/fanta-zero-orange.jpg"
@@ -690,16 +834,16 @@
    "history": [
     {
      "d": "2026-12-13",
-     "p": 24.9
+     "p": 19.99
     }
    ],
    "best": {
-    "key": "amazon:B01CFWDOZS",
-    "total": 24.9,
+    "key": "amazon:B086X52GJ1",
+    "total": 19.99,
     "shop": "amazon",
-    "seller": "Shishamour (62 % positiv)",
+    "seller": "Lieferfrucht (61 % positiv)",
     "fresh": true,
-    "lastOk": "2026-12-13T06:44:16.136Z"
+    "lastOk": "2026-12-13T11:28:26.240Z"
    },
    "liters": 7.92,
    "image": "images/coca-cola-zero.jpg"
@@ -735,20 +879,9 @@
    "image": "images/coca-cola-zero-vanille.jpg"
   }
  },
- "suggestions": [
-  {
-   "drink": "coca-cola-zero",
-   "asin": "B086X52GJ1",
-   "url": "https://www.amazon.de/dp/B086X52GJ1",
-   "title": "Coca-Cola Zero Sugar Coca Cola Zero Sugar 24 x 330 ml Dosen",
-   "image": "https://m.media-amazon.com/images/I/61tUIDfcsGL._AC_UL320_.jpg",
-   "price": 19.99,
-   "found": "2026-12-13"
-  }
- ],
- "updated": "2026-12-13T10:53:58.876Z",
+ "updated": "2026-12-13T11:29:05.027Z",
  "lastRun": {
-  "at": "2026-12-13T10:53:58.876Z",
+  "at": "2026-12-13T11:29:05.027Z",
   "blocked": 0
  },
  "searchTried": {
@@ -766,5 +899,19 @@
   "spezi-zero": "2026-12-13",
   "coca-cola-zero-vanille": "2026-12-13",
   "fanta-forest-berries-zero": "2026-12-13"
+ },
+ "altSearched": {
+  "7up-zero": "2026-12-13",
+  "coca-cola-vanilla": "2026-12-13",
+  "coca-cola-zero": "2026-12-13",
+  "fanta-forest-berries-zero": "2026-12-13",
+  "fanta-tutti-frutti-zero": "2026-12-13",
+  "fanta-zero-orange": "2026-12-13",
+  "lipton-ice-tea-sparkling-zitrone-zero": "2026-12-13",
+  "paulaner-spezi-zero": "2026-12-13",
+  "pfanner-eistee-pfirsich-zero": "2026-12-13",
+  "spezi-zero": "2026-12-13",
+  "sprite-zero": "2026-12-13",
+  "veltins-remix-cola-orange": "2026-12-13"
  }
 }

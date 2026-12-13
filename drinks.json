@@ -72,6 +72,11 @@
       },
       {
         "url": "https://www.amazon.de/dp/B086X52GJ1"
+      },
+      {
+        "url": "https://www.amazon.de/dp/B0GG5JLZ86",
+        "auto": true,
+        "alt": true
       }
     ]
   },
@@ -153,6 +158,11 @@
       {
         "url": "https://www.amazon.de/dp/B0CRSPJQ42",
         "auto": true
+      },
+      {
+        "url": "https://www.amazon.de/dp/B0767W56M9",
+        "auto": true,
+        "alt": true
       }
     ]
   },
