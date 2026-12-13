@@ -291,3 +291,17 @@ $('#sort').addEventListener('change', render);
 render();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// Zurück in der App (z. B. vom Home-Bildschirm): gibt es neue Preise, lädt sie sich von selbst neu.
+// Läuft die App schon lange, wird sie komplett neu geladen, damit auch neue App-Versionen ankommen.
+const loadedAt = Date.now();
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', async () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (!hiddenAt || Date.now() - hiddenAt < 60e3) return;
+  if (Date.now() - loadedAt > 6 * 3600e3) { location.reload(); return; }
+  try {
+    const fresh = await fetch('data/prices.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json());
+    if (fresh.lastRun?.at !== data.lastRun?.at || fresh.updated !== data.updated) location.reload();
+  } catch { /* offline: alles bleibt, wie es ist */ }
+});
