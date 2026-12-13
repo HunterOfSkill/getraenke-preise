@@ -241,3 +241,40 @@ export function applyTrust(rec, min = 80) {
   return rec;
 }
 
+
+// ---------- Kaufempfehlung ----------
+// Günstig genug ist ein Preis, wenn er unter dem eigenen Wunschpreis liegt – oder, sobald die App
+// die üblichen Preise kennt (eine Woche Preisverlauf), deutlich darunter bzw. so tief wie lange nicht.
+// Es zählen nur Preise von gut bewerteten Händlern.
+export const BUY_RULES = { minDays: 7, windowDays: 90, pct: 10, minSave: 1, lowPct: 5, maxAgeH: 48 };
+
+const dayNum = (d) => Math.round(Date.parse(d + 'T12:00:00Z') / 864e5);
+const median = (xs) => {
+  const s = [...xs].sort((a, b) => a - b), m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+
+export function buyAdvice(entry, { wish = null, now = Date.now(), rules = BUY_RULES } = {}) {
+  const best = entry?.best;
+  if (!best || best.total == null || !best.fresh || best.untrusted) return null;
+  if (best.lastOk && now - Date.parse(best.lastOk) > rules.maxAgeH * 36e5) return null; // Preis zu alt
+  const price = best.total;
+  const hist = (entry.history || []).filter((h) => h?.d && h.p > 0);
+  const last = hist.at(-1);
+  // Der letzte Punkt ist der aktuelle Preis; verglichen wird mit den Tagen davor
+  const prev = last ? hist.slice(0, -1).filter((h) => !h.u && dayNum(last.d) - dayNum(h.d) <= rules.windowDays) : [];
+  const needDays = Math.max(0, rules.minDays - 1 - prev.length);
+  const usual = needDays ? null : round2(median(prev.map((h) => h.p)));
+  const reasons = [];
+  if (wish > 0 && price <= wish + 0.001) reasons.push({ type: 'wish', wish });
+  if (usual != null) {
+    const save = round2(usual - price);
+    const pct = Math.round((save / usual) * 100);
+    const low = Math.min(...prev.map((h) => h.p));
+    if (pct >= rules.pct && save >= rules.minSave) reasons.push({ type: 'deal', usual, save, pct });
+    if (price < low - 0.005 && pct >= rules.lowPct && save >= rules.minSave / 2) {
+      reasons.push({ type: 'low', days: dayNum(last.d) - dayNum(prev[0].d), pct });
+    }
+  }
+  return { buy: reasons.length > 0, reasons, usual, needDays, since: last?.d ?? null, price };
+}

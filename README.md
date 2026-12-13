@@ -46,6 +46,14 @@ Nach dem Absenden trägt ein Bot das Getränk ein und schließt das Issue. Der R
   lieferbar ist, fliegt wieder raus). Selbst eingetragene Links bleiben immer.
 - **Preisverlauf**: Jede Karte zeigt den Verlauf des besten Preises (ein Punkt pro Tag) und
   verlinkt den Langzeit-Verlauf bei Keepa.
+- **Kaufempfehlung** („🛒 Jetzt kaufen“, oben in der App und auf der Karte): Ein Getränk wird
+  empfohlen, wenn sein Preis bei einem gut bewerteten Händler
+  - mindestens 10 % (und 1 €) unter dem üblichen Preis liegt (Median der letzten 90 Tage), oder
+  - so niedrig ist wie seit Beginn des Verlaufs nicht (mindestens 5 % unter dem üblichen Preis), oder
+  - unter dem eigenen **🎯 Wunschpreis** liegt. Den legt man auf der Karte fest; er wird nur auf
+    dem jeweiligen Handy gespeichert.
+
+  Den üblichen Preis kennt die App nach einer Woche Preisverlauf, mit Wunschpreis geht es sofort.
 - Wird ein Shop an einem Tag blockiert, bleibt der letzte Preis stehen (mit ⚠-Hinweis).
 
 ## Dateien

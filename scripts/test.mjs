@@ -214,3 +214,45 @@ import { sellerRating, sellerName, trustedSeller, applyTrust } from './lib.mjs';
   assert.deepEqual(pruneAlts(d, offers, Date.parse('2026-12-20T06:00:00Z')).map((o) => o.url.slice(-1)), ['0', '2', '3', '4']);
   console.log('Händler-Bewertungen ok ✔');
 }
+
+// Kaufempfehlung
+import { buyAdvice } from './lib.mjs';
+{
+  const NOW = Date.parse('2026-12-24T09:00:00Z');
+  const days = (n, p, start = 13) => Array.from({ length: n }, (_, i) => ({ d: `2026-12-${String(start + i).padStart(2, '0')}`, p: typeof p === 'function' ? p(i) : p }));
+  const entry = (hist, best = {}) => ({ history: hist, best: { total: hist.at(-1).p, fresh: true, lastOk: '2026-12-24T06:30:00Z', ...best } });
+  // Ohne Verlauf: keine Empfehlung, aber mit Wunschpreis sofort
+  const cold = entry([{ d: '2026-12-13', p: 17.99 }], { lastOk: '2026-12-13T06:30:00Z' });
+  const c = buyAdvice(cold, { now: Date.parse('2026-12-13T12:00:00Z') });
+  assert.equal(c.buy, false); assert.equal(c.needDays, 6); assert.equal(c.usual, null);
+  const w = buyAdvice(cold, { wish: 18, now: Date.parse('2026-12-13T12:00:00Z') });
+  assert.equal(w.buy, true); assert.deepEqual(w.reasons, [{ type: 'wish', wish: 18 }]);
+  assert.equal(buyAdvice(cold, { wish: 17.5, now: Date.parse('2026-12-13T12:00:00Z') }).buy, false);
+  // Gleichbleibender Preis: nie eine Empfehlung
+  assert.equal(buyAdvice(entry(days(12, 20)), { now: NOW }).buy, false);
+  // Deutlich unter dem üblichen Preis und so tief wie noch nie
+  const deal = buyAdvice(entry([...days(11, 20), { d: '2026-12-24', p: 17.5 }]), { now: NOW });
+  assert.equal(deal.buy, true); assert.equal(deal.usual, 20);
+  assert.deepEqual(deal.reasons, [{ type: 'deal', usual: 20, save: 2.5, pct: 13 }, { type: 'low', days: 11, pct: 13 }]);
+  // Nur 5–10 % günstiger, aber neuer Tiefstpreis → Empfehlung; nicht neuer Tiefstpreis → keine
+  const low = buyAdvice(entry([...days(11, 20), { d: '2026-12-24', p: 18.9 }]), { now: NOW });
+  assert.deepEqual(low.reasons.map((r) => r.type), ['low']);
+  const notLow = buyAdvice(entry([...days(10, 20), { d: '2026-12-23', p: 18.5 }, { d: '2026-12-24', p: 18.9 }]), { now: NOW });
+  assert.equal(notLow.buy, false);
+  // Kleines Getränk: 10 % sind weniger als 1 € → nur als Tiefstpreis
+  const small = buyAdvice(entry([...days(8, 9.5), { d: '2026-12-21', p: 8.6 }], { lastOk: '2026-12-21T06:30:00Z' }), { now: Date.parse('2026-12-21T09:00:00Z') });
+  assert.deepEqual(small.reasons.map((r) => r.type), ['low']);
+  // Ausreißer nach oben verschieben den üblichen Preis nicht (Median)
+  const spike = buyAdvice(entry([...days(8, (i) => i === 3 ? 35 : 20), { d: '2026-12-21', p: 20 }], { lastOk: '2026-12-21T06:30:00Z' }), { now: Date.parse('2026-12-21T09:00:00Z') });
+  assert.equal(spike.usual, 20); assert.equal(spike.buy, false);
+  // Tage mit nur schlecht bewerteten Händlern zählen nicht als üblicher Preis
+  const untrustedDays = [...days(6, 30).map((h) => ({ ...h, u: 1 })), ...days(5, 20, 19), { d: '2026-12-24', p: 19.5 }];
+  const ut = buyAdvice(entry(untrustedDays), { now: NOW });
+  assert.equal(ut.usual, null); assert.equal(ut.needDays, 1); assert.equal(ut.buy, false);
+  // Kein Rat bei schlecht bewertetem Händler, veraltetem oder fehlendem Preis
+  assert.equal(buyAdvice(entry(days(12, 15), { untrusted: true }), { wish: 99, now: NOW }), null);
+  assert.equal(buyAdvice(entry(days(12, 15), { fresh: false }), { wish: 99, now: NOW }), null);
+  assert.equal(buyAdvice(entry(days(12, 15), { lastOk: '2026-12-21T06:30:00Z' }), { wish: 99, now: NOW }), null);
+  assert.equal(buyAdvice({ history: [], best: null }, { wish: 99 }), null);
+  console.log('Kaufempfehlung ok ✔');
+}

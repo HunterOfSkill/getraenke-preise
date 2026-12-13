@@ -35,7 +35,7 @@ data.searchTried ||= {};
 data.altSearched ||= {};
 data.dropped ||= {}; // aussortierte Angebote: 14 Tage nicht wieder aufnehmen
 // Ändern sich die Regeln für den besten Preis, rechnet der nächste Lauf alles neu (ohne neu abzurufen)
-const RULES = 2;
+const RULES = 3; // 3: Preise nur von schlecht bewerteten Händlern im Verlauf markieren
 const rulesChanged = data.rules !== RULES;
 delete data.suggestions; // früher Vorschläge zum Übernehmen – jetzt wird automatisch mitverfolgt
 
@@ -422,7 +422,12 @@ function computeDrink(d) {
   if (best && !best.rec.untrusted && low && low.total < best.rec.total - 0.01) entry.cheaper = low;
   else delete entry.cheaper;
   entry.liters = size?.liters ?? null;
-  if (best && best.rec.status === 'ok') upsertHistory(entry.history, day, best.rec.total);
+  if (best && best.rec.status === 'ok') {
+    upsertHistory(entry.history, day, best.rec.total);
+    // Preise nur von schlecht bewerteten Händlern markieren: Sie zählen nicht als "üblicher Preis"
+    const pt = entry.history.at(-1);
+    if (best.rec.untrusted) pt.u = 1; else delete pt.u;
+  }
   entry.image = d.image || cands.map((c) => c.rec.image).find(Boolean)
     || (d.offers || []).map((o) => data.offers[offerInfo(o.url)?.key]?.image).find(Boolean) || entry.image || null;
 }

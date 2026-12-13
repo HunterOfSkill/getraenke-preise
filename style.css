@@ -43,7 +43,7 @@ a { color: var(--link); }
 [hidden] { display: none !important; }
 
 /* ---------- Glas-Bausteine ---------- */
-.card, .btn, .pill, .controls input, .controls select, .plot .tip {
+.card, .btn, .pill, .controls input, .controls select, .plot .tip, .buy-item, .buy-hint, .wish-form input {
   background: var(--glass-sheen), var(--glass-tint);
   -webkit-backdrop-filter: var(--glass-filter);
   backdrop-filter: var(--glass-filter);
@@ -135,6 +135,8 @@ main { padding-top: 14px; padding-bottom: 24px; }
   font-size: .75rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; color: #2a1240;
   background: linear-gradient(135deg, #ffd04d, #f59a1d);
 }
+.badge.buy { color: #0b2a18; background: linear-gradient(135deg, #b4ffd0, #3ccf7e); box-shadow: 0 4px 14px rgba(60, 207, 126, .35); }
+.why { font-size: .84rem; font-weight: 650; color: var(--down); margin-top: 5px; }
 .where { font-size: .88rem; color: var(--muted); margin-top: 3px; }
 .where b { color: var(--text); font-weight: 650; }
 .warn { font-size: .82rem; color: var(--warn); margin-top: 5px; }
@@ -191,6 +193,50 @@ details p.sub a { color: var(--link); }
 footer { padding-bottom: 32px; font-size: .88rem; color: var(--muted); text-align: center; text-shadow: 0 1px 8px rgba(23, 6, 2, .9); }
 footer a { color: var(--muted); }
 
+/* ---------- Kaufempfehlung ---------- */
+.card { scroll-margin: 90px 0; }
+.card.buy { box-shadow: var(--glass-shadow), 0 0 0 1px rgba(124, 240, 168, .32), 0 0 34px rgba(60, 220, 130, .16); }
+.card.buy::before {
+  background: linear-gradient(135deg, rgba(160, 255, 200, .95), rgba(124, 240, 168, .3) 32%, rgba(124, 240, 168, 0) 60%, rgba(124, 240, 168, .55));
+}
+.card.flash { animation: flash 1.8s ease-out; }
+@keyframes flash {
+  0%, 30% { box-shadow: var(--glass-shadow), 0 0 0 3px rgba(160, 255, 200, .9), 0 0 44px rgba(60, 220, 130, .5); }
+}
+
+.wish-btn {
+  display: block; margin-top: 4px; padding: 6px 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: .82rem; color: var(--muted); text-align: left; -webkit-tap-highlight-color: transparent;
+}
+.wish-btn:hover, .wish-btn:focus-visible { color: var(--text); }
+.wish-form { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; font-size: .82rem; color: var(--muted); }
+.wish-form label { flex-basis: 100%; }
+.wish-form input {
+  width: 7.2em; padding: 7px 12px; border-radius: 999px; color: var(--text); outline: none;
+  font: inherit; font-size: 16px; /* ab 16 px zoomt das iPhone nicht hinein */
+}
+.wish-form input:focus { border-color: rgba(124, 240, 168, .8); }
+.wish-form .btn.small { padding: 7px 12px; }
+
+.buy-box { margin: 0 0 16px; }
+.buy-box h2 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 800; text-shadow: 0 1px 10px rgba(29, 15, 56, .8); }
+.buy-list { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 8px; scrollbar-width: none; }
+.buy-list::-webkit-scrollbar { display: none; }
+.buy-item {
+  flex: 0 0 auto; scroll-snap-align: start; display: grid; grid-template-columns: 44px auto; column-gap: 10px; align-items: center;
+  min-width: 210px; max-width: 280px; padding: 9px 14px 9px 9px; border-radius: 20px; text-align: left; cursor: pointer;
+  color: var(--text); font: inherit; border-color: rgba(124, 240, 168, .45); -webkit-tap-highlight-color: transparent;
+}
+.buy-item:active { transform: scale(.97); }
+.buy-item img, .buy-item .ph {
+  grid-row: 1 / span 3; width: 44px; height: 44px; border-radius: 12px; background: #fff; object-fit: contain; padding: 3px;
+  display: grid; place-items: center; font-size: 1.4rem;
+}
+.bi-name { font-size: .86rem; font-weight: 650; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bi-price { font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.bi-why { font-size: .76rem; font-weight: 650; color: var(--down); white-space: nowrap; }
+.buy-hint { margin: 0; padding: 10px 14px; border-radius: 18px; font-size: .85rem; color: var(--muted); }
+
 @media (max-width: 420px) {
   .grid { grid-template-columns: 1fr; }
   .card { grid-template-columns: 76px 1fr; gap: 12px; }
@@ -199,4 +245,5 @@ footer a { color: var(--muted); }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
+  .card.flash { animation: none; }
 }

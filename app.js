@@ -1,4 +1,4 @@
-import { offerInfo, SHOP_NAMES, sellerRating, sellerName } from './scripts/lib.mjs';
+import { offerInfo, SHOP_NAMES, sellerRating, sellerName, buyAdvice, parsePrice } from './scripts/lib.mjs';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -34,6 +34,27 @@ if (data.updated) {
 } else {
   $('#stand').textContent = 'Noch keine Preise abgerufen – das passiert automatisch jeden Morgen.';
 }
+
+// Wunschpreise: nur auf diesem Gerät gespeichert
+let wishes = {};
+try { wishes = JSON.parse(localStorage.getItem('wunsch') || '{}') || {}; } catch { /* kaputt: neu anfangen */ }
+const saveWishes = () => localStorage.setItem('wunsch', JSON.stringify(wishes));
+let editing = null; // Getränk, dessen Wunschpreis gerade bearbeitet wird
+
+// Kaufempfehlung in Worten
+const cap = (t) => t ? t[0].toUpperCase() + t.slice(1) : t;
+const whyText = (a) => cap(a.reasons.map((r) =>
+  r.type === 'wish' ? `unter deinem Wunschpreis von ${eur(r.wish)}`
+  : r.type === 'deal' ? `${r.pct} % unter dem üblichen Preis (${eur(r.usual)})`
+  : `günstigster Preis seit ${r.days} Tagen`).join(' · '));
+function shortWhy(a) {
+  const r = (t) => a.reasons.find((x) => x.type === t);
+  const deal = r('deal'), low = r('low'), wish = r('wish');
+  if (deal) return `−${deal.pct} % · üblich ${eur(deal.usual)}`;
+  if (low) return `Tiefstpreis seit ${low.days} Tagen`;
+  return `Wunschpreis ${eur(wish.wish)} erreicht`;
+}
+const addDays = (d, n) => new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 
 // Änderung zwischen den letzten beiden Tagen im Verlauf
 function change(hist) {
@@ -190,8 +211,7 @@ function card(m) {
   const img = imgSrc
     ? `<img class="thumb" src="${esc(imgSrc)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
     : `<div class="thumb placeholder">🥤</div>`;
-  const hist = info.history || [];
-  const isLow = best && hist.length >= 5 && best.total <= Math.min(...hist.map((h) => h.p));
+  const adv = m.advice;
 
   let where = '';
   if (best) {
@@ -233,7 +253,24 @@ function card(m) {
     </li>`;
   }).join('');
 
-  return `<article class="card">
+  // Wunschpreis: Knopf oder Eingabe
+  const wish = wishes[d.id];
+  let wishHtml;
+  if (editing === d.id) {
+    const ex = best?.total ? Math.max(1, Math.floor(best.total * 0.9)) - 0.01 : 15.99;
+    wishHtml = `<form class="wish-form" data-id="${esc(d.id)}">
+        <label for="w-${esc(d.id)}">🎯 Wunschpreis</label>
+        <input id="w-${esc(d.id)}" name="w" inputmode="decimal" enterkeyhint="done" autocomplete="off"
+          placeholder="z. B. ${ex.toFixed(2).replace('.', ',')}" value="${wish ? esc(wish.toFixed(2).replace('.', ',')) : ''}">
+        <button class="btn small" type="submit">OK</button>
+        <button class="btn small" type="button" data-act="cancel" aria-label="Abbrechen">✕</button>
+      </form>`;
+  } else {
+    const gap = wish && best?.total != null && best.total > wish ? ` · noch ${eur(best.total - wish)} darüber` : '';
+    wishHtml = `<button class="wish-btn" type="button" data-id="${esc(d.id)}">🎯 ${wish ? `Wunschpreis ${eur(wish)}${gap}` : 'Wunschpreis festlegen'}</button>`;
+  }
+
+  return `<article class="card${adv?.buy ? ' buy' : ''}" id="d-${esc(d.id)}">
     ${img}
     <div>
       <div class="name">${esc(d.name)}</div>
@@ -241,11 +278,13 @@ function card(m) {
       <div class="price-row">
         <span class="price">${eur(best?.total)}</span>
         ${chgHtml(c)}
-        ${isLow ? '<span class="badge">Tiefstpreis</span>' : ''}
+        ${adv?.buy ? '<span class="badge buy">🛒 Jetzt kaufen</span>' : ''}
       </div>
       ${where ? `<div class="where">${where}</div>` : ''}
+      ${adv?.buy ? `<div class="why">✓ ${esc(whyText(adv))}</div>` : ''}
       ${warn ? `<div class="warn">${warn}</div>` : ''}
       ${cheaper}
+      ${wishHtml}
     </div>
     ${chart(m)}
     <details>
@@ -269,7 +308,37 @@ $('#summary').innerHTML = models.length
     (downs ? `<span class="pill down">▼ ${downs} günstiger</span>` : '')
   : '';
 
+// Bereich "Jetzt kaufen" über den Karten
+function renderBuy() {
+  const box = $('#buy');
+  const recs = models.filter((m) => m.advice?.buy);
+  const pctOf = (m) => Math.max(0, ...m.advice.reasons.map((r) => r.pct || 0));
+  recs.sort((a, b) => pctOf(b) - pctOf(a) || a.d.name.localeCompare(b.d.name, 'de'));
+  if (recs.length) {
+    box.innerHTML = `<h2>🛒 Jetzt kaufen</h2><div class="buy-list">${recs.map((m) => {
+      const src = m.d.image || m.info.image;
+      return `<button class="buy-item" type="button" data-go="${esc(m.d.id)}">
+        ${src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="ph">🥤</span>'}
+        <span class="bi-name">${esc(m.d.name)}</span>
+        <span class="bi-price">${eur(m.best.total)}</span>
+        <span class="bi-why">${esc(shortWhy(m.advice))}</span>
+      </button>`;
+    }).join('')}</div>`;
+    box.hidden = false;
+    return;
+  }
+  // Noch zu wenig Preisverlauf? Dann sagen, ab wann es Empfehlungen gibt
+  const waiting = models.filter((m) => m.advice);
+  if (waiting.length && waiting.every((m) => m.advice.needDays > 0)) {
+    const from = waiting.map((m) => addDays(m.advice.since, m.advice.needDays)).sort()[0];
+    box.innerHTML = `<p class="buy-hint">🛒 Kaufempfehlungen gibt es ab ca. ${dmy(from)} – dann kennt die App die üblichen Preise. Mit einem 🎯 Wunschpreis auf einer Karte geht es sofort.</p>`;
+    box.hidden = false;
+  } else box.hidden = true;
+}
+
 function render() {
+  for (const m of models) m.advice = buyAdvice(m.info, { wish: wishes[m.d.id] });
+  renderBuy();
   const q = $('#q').value.trim().toLowerCase();
   const sort = $('#sort').value;
   const list = models.filter((m) => !q || m.d.name.toLowerCase().includes(q));
@@ -285,6 +354,47 @@ function render() {
   $('#empty').hidden = drinks.length > 0;
   localStorage.setItem('sort', sort);
 }
+grid.addEventListener('click', (e) => {
+  const btn = e.target.closest?.('.wish-btn');
+  if (btn) {
+    editing = btn.dataset.id;
+    render();
+    const input = document.getElementById('w-' + editing);
+    input?.focus(); input?.select();
+  } else if (e.target.closest?.('[data-act="cancel"]')) {
+    editing = null; render();
+  }
+});
+grid.addEventListener('submit', (e) => {
+  const form = e.target.closest?.('.wish-form');
+  if (!form) return;
+  e.preventDefault();
+  const raw = form.w.value.trim();
+  const v = raw ? parsePrice(raw) : null;
+  if (raw && v == null) {
+    form.w.setCustomValidity('Bitte einen Preis eingeben, z. B. 15,99');
+    form.w.reportValidity();
+    return;
+  }
+  if (v == null) delete wishes[form.dataset.id]; else wishes[form.dataset.id] = v;
+  saveWishes();
+  editing = null;
+  render();
+});
+grid.addEventListener('input', (e) => { if (e.target.name === 'w') e.target.setCustomValidity(''); });
+grid.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && e.target.closest?.('.wish-form')) { editing = null; render(); }
+});
+$('#buy').addEventListener('click', (e) => {
+  const b = e.target.closest?.('[data-go]');
+  if (!b) return;
+  let el = document.getElementById('d-' + b.dataset.go);
+  if (!el) { $('#q').value = ''; render(); el = document.getElementById('d-' + b.dataset.go); }
+  if (!el) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+});
 $('#sort').value = localStorage.getItem('sort') || 'name';
 $('#q').addEventListener('input', render);
 $('#sort').addEventListener('change', render);
