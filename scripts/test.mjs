@@ -58,3 +58,30 @@ for (const d of drinks) {
   assert.deepEqual(hits, [d.id], `${d.id} erkennt: ${hits.join(', ')}`);
 }
 console.log('Suchregeln ok ✔ (jedes Getränk erkennt genau seinen Artikel)');
+
+// Neue Regeln, mit echten Titeln aus dem ersten Lauf auf dem Pi
+import { cleanTitle, dedupeName, rankMatches } from './lib.mjs';
+const byId = Object.fromEntries(drinks.map((d) => [d.id, d]));
+assert.equal(cleanTitle('Gesponserte Anzeige – Paulaner Spezi Zero, Dose'), 'Paulaner Spezi Zero, Dose');
+assert.equal(cleanTitle('Gesponsert Pfanner Eistee Pfirsich Zero'), 'Pfanner Eistee Pfirsich Zero');
+assert.equal(cleanTitle('Fanta Zero Orange'), 'Fanta Zero Orange');
+assert.equal(dedupeName('LieferfruchtLieferfrucht'), 'Lieferfrucht');
+assert.equal(dedupeName('Amazon'), 'Amazon');
+// Pepsi-Paket darf nicht als Schwip Schwap durchgehen, Spezi Energy nicht als Spezi Zero
+assert.deepEqual(findMatches(byId['schwip-schwap-zero-orange'], [{ asin: 'P1', price: 34.23,
+  title: 'Pepsi Zero Zucker, Das zuckerfreie Erfrischungsgetränk von Pepsi ohne Kalorien & Schwip Schwap, Das Original – Orange Zero, 24 x 0,33 l' }]), []);
+assert.deepEqual(findMatches(byId['spezi-zero'], [{ asin: 'E1', price: 28.39,
+  title: 'Spezi Energy Zero 24 x 0,33 l - Zuckerfreier Energy Drink Cola Orange' }]), []);
+// "7 UP" mit Leerzeichen zählt wie "7UP"
+assert.equal(findMatches(byId['7up-zero'], [{ asin: 'S1', price: 20, title: '7 UP Zero Zitrone-Limette, 24 x 330 ml Dose' }]).length, 1);
+// Der eigene Artikel gewinnt gegen ähnliche Angebote, auch wenn die billiger sind
+const cola = rankMatches(byId['coca-cola-zero'], [
+  { asin: 'B086X52GJ1', price: 21.69, title: 'Coca-Cola Zero Sugar Coca Cola Zero Sugar 24 x 330 ml Dosen' },
+  { asin: 'ORIGINAL', price: 27.02, title: 'Coca-Cola Zero Sugar, Softdrink ohne Zucker, Einweg Dosen, 24 x 330 ml' },
+]);
+assert.deepEqual(cola.map((r) => r.asin), ['ORIGINAL', 'B086X52GJ1']);
+// Ergebnisse ohne Preis werden nie als "günstiger" vorgeschlagen
+assert.deepEqual(findMatches(byId['sprite-zero'], [{ asin: 'N1', price: null, title: T['sprite-zero'] }], { cheaperThan: 25 }), []);
+// Gespeicherter Artikelname (ref) stimmt mit den Screenshot-Titeln überein
+for (const d of drinks) assert.equal(d.ref, T[d.id], `ref von ${d.id}`);
+console.log('Neue Regeln ok ✔');

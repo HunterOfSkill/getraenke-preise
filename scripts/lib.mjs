@@ -127,16 +127,56 @@ export function upsertHistory(hist, day, price, max = 400) {
 export const SHOP_NAMES = { amazon: 'Amazon', joybuy: 'Joybuy' };
 
 // Passt ein Suchergebnis zum Getränk? (alle Pflichtwörter, keine Ausschlusswörter, gleiche Packungsgröße)
+// Werbe-Vorsätze aus Amazon-Titeln entfernen ("Gesponserte Anzeige – …")
+export function cleanTitle(s) {
+  return String(s || '')
+    .replace(/^\s*(?:gesponsert\w*|anzeige)(?:[\s:–—-]+(?:gesponsert\w*|anzeige))*[\s:–—-]*/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// "LieferfruchtLieferfrucht" -> "Lieferfrucht" (Amazon hat manche Felder doppelt im HTML)
+export function dedupeName(s) {
+  const t = String(s || '').replace(/\s+/g, ' ').trim();
+  const h = t.length / 2;
+  return Number.isInteger(h) && h > 0 && t.slice(0, h) === t.slice(h) ? t.slice(h).trim() : t;
+}
+
+// Passt ein Suchergebnis zum Getränk? (Pflichtwörter, Ausschlusswörter, Packungsgröße, Marke vorne)
 export function findMatches(d, results, { exclude = new Set(), cheaperThan = null } = {}) {
   const must = (d.match && d.match.length ? d.match : nameTokens(d.name)).map(normalize);
   const not = (d.exclude || []).map(normalize);
   const size = parseSize(d.size || d.name);
+  const squash = (s) => s.replace(/ /g, '');
   return results.filter((r) => {
     if (exclude.has(`amazon:${r.asin}`)) return false;
     const t = ' ' + normalize(r.title) + ' ';
-    if (!must.every((w) => t.includes(' ' + w + ' ') || t.includes(w))) return false;
+    const has = (w, txt = t) => txt.includes(w) || squash(txt).includes(squash(w)); // "7 UP" = "7up"
+    if (!must.every((w) => has(w))) return false;
+    // Die Marke muss vorne stehen – sonst rutschen Pakete wie "Pepsi Zero … & Schwip Schwap" durch
+    if (must[0] && !has(must[0], t.slice(0, 32))) return false;
     if (not.some((w) => t.includes(' ' + w + ' '))) return false;
     if (size && !sameSize(size, parseSize(r.title))) return false;
-    return cheaperThan == null || r.price < cheaperThan - 0.01;
+    if (cheaperThan != null) return r.price != null && r.price < cheaperThan - 0.01;
+    return true;
   });
+}
+
+// Wie ähnlich sind zwei Titel? (Anteil gemeinsamer Wörter, 0..1)
+export function similarity(a, b) {
+  const A = new Set(nameTokens(a));
+  const B = new Set(nameTokens(b));
+  if (!A.size || !B.size) return 0;
+  let same = 0;
+  for (const w of A) if (B.has(w)) same++;
+  return same / (A.size + B.size - same);
+}
+
+// Passende Ergebnisse, das ähnlichste zum gespeicherten Artikelnamen (ref) zuerst
+export function rankMatches(d, results, opts) {
+  const ref = d.ref || `${d.name} ${d.size || ''}`;
+  return findMatches(d, results, opts)
+    .map((r, i) => ({ r, i, score: similarity(ref, r.title) }))
+    .sort((a, b) => b.score - a.score || a.i - b.i)
+    .map(({ r, score }) => ({ ...r, score }));
 }

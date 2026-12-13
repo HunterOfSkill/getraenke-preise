@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import * as cheerio from 'cheerio';
 import {
   parsePrice, parseEuro, priceFrom, parseSize, sameSize, nameTokens, normalize,
-  offerInfo, upsertHistory, today, sleep, round2, findMatches,
+  offerInfo, upsertHistory, today, sleep, round2, findMatches, rankMatches, cleanTitle, dedupeName,
 } from './lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -99,7 +99,7 @@ function parseAod(html) {
     ).trim();
     const dp = e.find('[data-csa-c-delivery-price]').first().attr('data-csa-c-delivery-price') || '';
     const shipping = !dp || /gratis|kostenlos|free/i.test(dp) ? 0 : (parseEuro(dp) ?? parsePrice(dp) ?? 0);
-    out.push({ price, shipping, total: round2(price + shipping), seller: seller || 'Amazon' });
+    out.push({ price, shipping, total: round2(price + shipping), seller: dedupeName(seller) || 'Amazon' });
   });
   const seen = new Set();
   return out
@@ -107,48 +107,73 @@ function parseAod(html) {
     .sort((a, b) => a.total - b.total);
 }
 
+const AOD_URLS = (asin) => [
+  `https://www.amazon.de/gp/aod/ajax/?asin=${asin}&pc=dp&experienceId=aodAjaxMain`,
+  `https://www.amazon.de/gp/product/ajax/aodAjaxMain/?asin=${asin}&pc=dp&experienceId=aodAjaxMain`,
+];
+
 async function scrapeAmazon(asin) {
   await amazonSetup();
   const url = `https://www.amazon.de/dp/${asin}`;
-  const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  // ?aod=1 öffnet die Liste "Alle Angebote" gleich mit (wie der Link "Alle Angebote ansehen")
+  const resp = await page.goto(`${url}?aod=1`, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  await page.waitForSelector('#aod-offer, #aod-pinned-offer', { timeout: 10000 }).catch(() => {});
   await sleep(1200);
   const html = await page.content();
   if (isBlocked(html)) return { status: 'blocked' };
   if (resp && resp.status() === 404) return { status: 'notfound' };
   const $ = cheerio.load(html);
-  const title = $('#productTitle').text().trim();
-  const img = $('#landingImage');
-  const image = img.attr('data-old-hires') || img.attr('src') || $('#imgTagWrapperId img').attr('src') || null;
+  const title = $('#productTitle').first().text().trim();
+  const img = $('#landingImage').first();
+  const image = img.attr('data-old-hires') || img.attr('src') || $('#imgTagWrapperId img').first().attr('src') || null;
 
   const buybox =
     priceFrom($, $('#corePrice_feature_div .a-price').first()) ??
     priceFrom($, $('#corePriceDisplay_desktop_feature_div .a-price:not(.a-text-price)').first()) ??
     priceFrom($, $('#apex_desktop .a-price:not(.a-text-price)').first()) ??
-    parsePrice($('#price_inside_buybox').text());
-  const buyboxSeller = (
-    $('#sellerProfileTriggerId').text() ||
+    parsePrice($('#price_inside_buybox').first().text());
+  const buyboxSeller = dedupeName(
+    $('#sellerProfileTriggerId').first().text() ||
     $('#merchantInfoFeature_feature_div .offer-display-feature-text-message').first().text() ||
-    ''
-  ).trim();
+    '',
+  );
 
-  // Alle Verkäufer ("Alle Angebote")
-  let offers = [];
-  try {
-    const r = await context.request.get(
-      `https://www.amazon.de/gp/product/ajax/aodAjaxMain/?asin=${asin}&pc=dp&experienceId=aodAjaxMain`,
-      { headers: { 'x-requested-with': 'XMLHttpRequest', referer: url }, timeout: 30000 },
-    );
-    const h = await r.text();
-    if (!isBlocked(h)) offers = parseAod(h);
-  } catch (e) {
-    log('  AOD-Fehler:', e.message.split('\n')[0]);
+  // Alle Verkäufer: zuerst aus der geöffneten Liste, sonst direkt abfragen
+  let offers = parseAod(html);
+  let via = 'Liste';
+  let ajaxHtml = '';
+  for (const u of offers.length ? [] : AOD_URLS(asin)) {
+    try {
+      const r = await context.request.get(u, { headers: { 'x-requested-with': 'XMLHttpRequest', referer: url }, timeout: 30000 });
+      ajaxHtml = await r.text();
+      if (!isBlocked(ajaxHtml)) offers = parseAod(ajaxHtml);
+      if (offers.length) { via = 'Abfrage'; break; }
+    } catch (e) {
+      log('  AOD-Fehler:', e.message.split('\n')[0]);
+    }
   }
-  if (!offers.length && buybox != null) {
-    offers = [{ price: buybox, shipping: 0, total: buybox, seller: buyboxSeller || 'Amazon' }];
+  if (!offers.length) {
+    await saveAodDebug(asin, $, ajaxHtml);
+    if (buybox != null) {
+      offers = [{ price: buybox, shipping: 0, total: buybox, seller: buyboxSeller || 'Amazon' }];
+      via = 'nur Hauptangebot';
+    }
   }
   if (!title && !offers.length) return { status: 'error', error: 'Seite nicht erkannt' };
   if (!offers.length) return { status: 'unavailable', title, image };
-  return { status: 'ok', title, image, offers };
+  return { status: 'ok', title, image, offers, via };
+}
+
+// Einmal pro Lauf den Teil "Alle Angebote" speichern, falls er nicht gelesen werden konnte
+let aodDebugSaved = false;
+async function saveAodDebug(asin, $, ajaxHtml) {
+  if (aodDebugSaved) return;
+  aodDebugSaved = true;
+  const file = path.join(ROOT, 'data', 'debug', 'alle-angebote.html');
+  const panel = $.html($('#aod-container, #all-offers-display').first()) || '(kein Angebots-Fenster auf der Seite)';
+  await fs.mkdir(path.dirname(file), { recursive: true });
+  await fs.writeFile(file, `<!-- ${asin} | Seite: -->\n${panel.slice(0, 300000)}\n<!-- Abfrage: -->\n${ajaxHtml.slice(0, 300000)}\n`);
+  log('  (Alle-Angebote-Teil zur Fehlersuche gespeichert: data/debug/alle-angebote.html)');
 }
 
 let debugSaved = 0;
@@ -174,14 +199,13 @@ async function searchAmazon(query) {
     const e = $(el);
     const asin = e.attr('data-asin');
     const h2 = e.find('h2').first();
-    const title = (h2.attr('aria-label') || e.find('[data-cy="title-recipe"]').text() || h2.text() || '')
-      .replace(/^Gesponsert[^A-Za-z0-9]*/i, '').replace(/\s+/g, ' ').trim();
+    const title = cleanTitle(h2.attr('aria-label') || e.find('[data-cy="title-recipe"]').text() || h2.text() || '');
     const price = priceFrom($, e.find('.a-price:not(.a-text-price)').first());
     if (asin && title) out.push({ asin, title, price, image: e.find('img.s-image').attr('src') || null });
   });
   log(`  Amazon-Seite: „${$('title').text().trim().slice(0, 60)}“ – ${raw.length} Ergebnisse, ${out.filter((r) => r.price != null).length} mit Preis`);
   if (!out.length) await saveDebug('suche-leer', html);
-  return out.filter((r) => r.price != null);
+  return out; // auch Ergebnisse ohne Preis (z. B. gerade nicht lieferbar)
 }
 
 const searchQuery = (d) => d.search || `${d.name} ${d.size || ''}`.trim();
@@ -245,25 +269,44 @@ async function resolveUrl(url) {
 // ---------- Ablauf ----------
 let changedDrinks = false;
 let blockedCount = 0;
+let okCount = 0;
 
-// Getränke ohne Link: passenden Amazon-Artikel suchen und automatisch übernehmen
+// Getränke ohne Link: passenden Amazon-Artikel suchen und automatisch übernehmen.
+// Gesucht wird zuerst mit dem genauen Artikelnamen (ref), dann mit dem kurzen Suchbegriff.
+// Übernommen wird das Ergebnis, das dem Artikelnamen am ähnlichsten ist; günstigere
+// Alternativen aus derselben Suche werden als Vorschläge angezeigt.
 for (const d of drinks) {
-  if (!targets.has(d.id)) continue;
-  if ((d.offers || []).length) continue;
+  if (!targets.has(d.id) || (d.offers || []).length) continue;
   data.searchTried[d.id] = day;
-  log(`\n🔎 Kein Link für ${d.name} – suche: ${searchQuery(d)}`);
-  let results = null;
-  try { results = await searchAmazon(searchQuery(d)); } catch (e) { log('  Suche fehlgeschlagen:', e.message.split('\n')[0]); }
-  const m = results && findMatches(d, results)[0]; // erstes passendes Ergebnis = meist der Original-Artikel
-  if (results && !m) results.slice(0, 4).forEach((r) => log(`    · ${r.title.slice(0, 90)} – ${r.price} €`));
-  if (m) {
-    d.offers = [{ url: `https://www.amazon.de/dp/${m.asin}`, auto: true }];
-    changedDrinks = true;
-    log(`  ➜ übernommen: ${m.title.slice(0, 80)} (${m.asin})`);
-  } else {
-    log(results ? '  nichts Passendes gefunden' : '  Suche blockiert');
+  const queries = [...new Set([d.ref, searchQuery(d)].filter(Boolean))];
+  let ranked = [];
+  for (const q of queries) {
+    log(`\n🔎 Kein Link für ${d.name} – suche: ${q}`);
+    let results = null;
+    try { results = await searchAmazon(q); } catch (e) { log('  Suche fehlgeschlagen:', e.message.split('\n')[0]); }
+    await sleep(3000 + Math.random() * 3000);
+    if (!results) { log('  Suche blockiert'); blockedCount++; continue; }
+    ranked = rankMatches(d, results);
+    if (ranked.length) break;
+    results.slice(0, 4).forEach((r) => log(`    · ${r.title.slice(0, 90)} – ${r.price ?? 'kein Preis'} €`));
+    log('  nichts Passendes gefunden');
   }
-  await sleep(3000 + Math.random() * 3000);
+  if (!ranked.length) continue;
+  const m = ranked[0];
+  d.offers = [{ url: `https://www.amazon.de/dp/${m.asin}`, auto: true }];
+  changedDrinks = true;
+  log(`  ➜ übernommen: ${m.title.slice(0, 80)} (${m.asin}, ${m.price ?? 'kein Preis'} €, Ähnlichkeit ${Math.round(m.score * 100)} %)`);
+  const alts = ranked.slice(1)
+    .filter((r) => r.price != null && (m.price == null || r.price < m.price - 0.01))
+    .sort((a, b) => a.price - b.price).slice(0, 3);
+  data.suggestions = data.suggestions.filter((s) => s.drink !== d.id);
+  for (const a of alts) {
+    data.suggestions.push({
+      drink: d.id, asin: a.asin, url: `https://www.amazon.de/dp/${a.asin}`,
+      title: a.title, image: a.image, price: a.price, found: day,
+    });
+    log(`    Vorschlag: ${a.title.slice(0, 70)} – ${a.price} €`);
+  }
 }
 
 for (const d of drinks) {
@@ -302,7 +345,8 @@ for (const d of drinks) {
         sellers: res.offers.slice(0, 8), lastOk: rec.checked,
       });
       upsertHistory(rec.history, day, best.total);
-      log(`  ✓ ${info.shop}: ${best.total.toFixed(2)} € ${best.seller ? '(' + best.seller + ')' : ''} – ${res.offers.length} Angebot(e)`);
+      okCount++;
+      log(`  ✓ ${info.shop}: ${best.total.toFixed(2)} € ${best.seller ? '(' + best.seller + ')' : ''} – ${res.offers.length} Angebot(e)${res.via ? ' [' + res.via + ']' : ''}`);
     } else {
       log(`  ✗ ${info.shop}: ${res.status}${res.error ? ' – ' + res.error : ''}`);
     }
@@ -347,7 +391,7 @@ for (const d of drinks) {
   try { results = await searchAmazon(query); } catch (e) { log('  Suche fehlgeschlagen:', e.message.split('\n')[0]); continue; }
   if (!results) { log('  Suche blockiert'); continue; }
   const best = data.drinks[d.id]?.best?.total ?? null;
-  const matches = findMatches(d, results, { exclude: tracked, cheaperThan: best })
+  const matches = findMatches(d, results.filter((r) => r.price != null), { exclude: tracked, cheaperThan: best })
     .sort((a, b) => a.price - b.price).slice(0, 3);
   data.suggestions = data.suggestions.filter((s) => s.drink !== d.id);
   for (const m of matches) {
@@ -367,7 +411,7 @@ for (const id of Object.keys(data.drinks)) if (!ids.has(id)) delete data.drinks[
 for (const k of Object.keys(data.offers)) if (!usedKeys.has(k)) delete data.offers[k];
 data.suggestions = data.suggestions.filter((s) => ids.has(s.drink) && !usedKeys.has(`amazon:${s.asin}`));
 
-if (!only && !newOnly) data.updated = new Date().toISOString();
+if ((!only && !newOnly) || okCount) data.updated = new Date().toISOString();
 data.lastRun = { at: new Date().toISOString(), blocked: blockedCount };
 await fs.mkdir(path.dirname(dataFile), { recursive: true });
 await fs.writeFile(dataFile, JSON.stringify(data, null, 1) + '\n');

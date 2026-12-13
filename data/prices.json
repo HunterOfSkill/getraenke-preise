@@ -27,60 +27,6 @@
    ],
    "lastOk": "2026-12-13T04:59:32.254Z"
   },
-  "amazon:B086X52GJ1": {
-   "history": [
-    {
-     "d": "2026-12-13",
-     "p": 21.69
-    }
-   ],
-   "shop": "amazon",
-   "url": "https://www.amazon.de/dp/B086X52GJ1",
-   "checked": "2026-12-13T04:59:52.421Z",
-   "status": "ok",
-   "title": "Coca-Cola Zero Sugar Coca Cola Zero Sugar 24 x 330 ml Dosen",
-   "image": "https://m.media-amazon.com/images/I/61tUIDfcsGL._SL1200_.jpg",
-   "price": 21.69,
-   "shipping": 0,
-   "total": 21.69,
-   "seller": "LieferfruchtLieferfrucht",
-   "sellers": [
-    {
-     "price": 21.69,
-     "shipping": 0,
-     "total": 21.69,
-     "seller": "LieferfruchtLieferfrucht"
-    }
-   ],
-   "lastOk": "2026-12-13T04:59:52.421Z"
-  },
-  "amazon:B0HDSG9FGS": {
-   "history": [
-    {
-     "d": "2026-12-13",
-     "p": 25.78
-    }
-   ],
-   "shop": "amazon",
-   "url": "https://www.amazon.de/dp/B0HDSG9FGS",
-   "checked": "2026-12-13T05:00:13.281Z",
-   "status": "ok",
-   "title": "Coca‑Cola Zero Creamy Vanilla, Softdrink ohne Zucker, EW Dosen, 24 x 330 ml",
-   "image": "https://m.media-amazon.com/images/I/81joyAyyt3L._SL1500_.jpg",
-   "price": 25.78,
-   "shipping": 0,
-   "total": 25.78,
-   "seller": "Amazon",
-   "sellers": [
-    {
-     "price": 25.78,
-     "shipping": 0,
-     "total": 25.78,
-     "seller": "Amazon"
-    }
-   ],
-   "lastOk": "2026-12-13T05:00:13.281Z"
-  },
   "amazon:B0FV865B62": {
    "history": [
     {
@@ -216,60 +162,6 @@
    ],
    "lastOk": "2026-12-13T05:02:04.271Z"
   },
-  "amazon:B0C284X6XJ": {
-   "history": [
-    {
-     "d": "2026-12-13",
-     "p": 34.23
-    }
-   ],
-   "shop": "amazon",
-   "url": "https://www.amazon.de/dp/B0C284X6XJ",
-   "checked": "2026-12-13T05:02:21.558Z",
-   "status": "ok",
-   "title": "Pepsi Zero Zucker, Das zuckerfreie Erfrischungsgetränk von Pepsi ohne Kalorien & Schwip Schwap, Das Original – Koffeinhaltiges Cola-Erfrischungsgetränk mit Orange, EINWEG Dose (24 x 0.33 l)",
-   "image": "https://m.media-amazon.com/images/I/512BIk70PgL._SL1001_.jpg",
-   "price": 34.23,
-   "shipping": 0,
-   "total": 34.23,
-   "seller": "Amazon",
-   "sellers": [
-    {
-     "price": 34.23,
-     "shipping": 0,
-     "total": 34.23,
-     "seller": "Amazon"
-    }
-   ],
-   "lastOk": "2026-12-13T05:02:21.558Z"
-  },
-  "amazon:B0GRVLPKY5": {
-   "history": [
-    {
-     "d": "2026-12-13",
-     "p": 28.39
-    }
-   ],
-   "shop": "amazon",
-   "url": "https://www.amazon.de/dp/B0GRVLPKY5",
-   "checked": "2026-12-13T05:02:38.318Z",
-   "status": "ok",
-   "title": "Spezi Energy Zero 24 x 0,33 l - Zuckerfreier Energy Drink Cola Orange",
-   "image": "https://m.media-amazon.com/images/I/71J-XEsgBwL._SL1500_.jpg",
-   "price": 28.39,
-   "shipping": 0,
-   "total": 28.39,
-   "seller": "Amazon",
-   "sellers": [
-    {
-     "price": 28.39,
-     "shipping": 0,
-     "total": 28.39,
-     "seller": "Amazon"
-    }
-   ],
-   "lastOk": "2026-12-13T05:02:38.318Z"
-  },
   "amazon:B0C6MYTLMD": {
    "history": [
     {
@@ -349,42 +241,6 @@
    },
    "liters": 7.92,
    "image": "images/coca-cola-vanilla.jpg"
-  },
-  "coca-cola-zero": {
-   "history": [
-    {
-     "d": "2026-12-13",
-     "p": 21.69
-    }
-   ],
-   "best": {
-    "key": "amazon:B086X52GJ1",
-    "total": 21.69,
-    "shop": "amazon",
-    "seller": "LieferfruchtLieferfrucht",
-    "fresh": true,
-    "lastOk": "2026-12-13T04:59:52.421Z"
-   },
-   "liters": 7.92,
-   "image": "images/coca-cola-zero.jpg"
-  },
-  "coca-cola-zero-vanille": {
-   "history": [
-    {
-     "d": "2026-12-13",
-     "p": 25.78
-    }
-   ],
-   "best": {
-    "key": "amazon:B0HDSG9FGS",
-    "total": 25.78,
-    "shop": "amazon",
-    "seller": "Amazon",
-    "fresh": true,
-    "lastOk": "2026-12-13T05:00:13.281Z"
-   },
-   "liters": 7.92,
-   "image": "images/coca-cola-zero-vanille.jpg"
   },
   "fanta-forest-berries-zero": {
    "history": [],
@@ -482,42 +338,6 @@
    "liters": 6,
    "image": "images/pfanner-eistee-pfirsich-zero.jpg"
   },
-  "schwip-schwap-zero-orange": {
-   "history": [
-    {
-     "d": "2026-12-13",
-     "p": 34.23
-    }
-   ],
-   "best": {
-    "key": "amazon:B0C284X6XJ",
-    "total": 34.23,
-    "shop": "amazon",
-    "seller": "Amazon",
-    "fresh": true,
-    "lastOk": "2026-12-13T05:02:21.558Z"
-   },
-   "liters": 7.92,
-   "image": "images/schwip-schwap-zero-orange.jpg"
-  },
-  "spezi-zero": {
-   "history": [
-    {
-     "d": "2026-12-13",
-     "p": 28.39
-    }
-   ],
-   "best": {
-    "key": "amazon:B0GRVLPKY5",
-    "total": 28.39,
-    "shop": "amazon",
-    "seller": "Amazon",
-    "fresh": true,
-    "lastOk": "2026-12-13T05:02:38.318Z"
-   },
-   "liters": 7.92,
-   "image": "images/spezi-zero.jpg"
-  },
   "sprite-zero": {
    "history": [
     {
@@ -562,18 +382,12 @@
   "blocked": 0
  },
  "searchTried": {
-  "7up-zero": "2026-12-13",
   "coca-cola-vanilla": "2026-12-13",
-  "coca-cola-zero": "2026-12-13",
-  "coca-cola-zero-vanille": "2026-12-13",
-  "fanta-forest-berries-zero": "2026-12-13",
   "fanta-tutti-frutti-zero": "2026-12-13",
   "fanta-zero-orange": "2026-12-13",
   "lipton-ice-tea-sparkling-zitrone-zero": "2026-12-13",
   "paulaner-spezi-zero": "2026-12-13",
   "pfanner-eistee-pfirsich-zero": "2026-12-13",
-  "schwip-schwap-zero-orange": "2026-12-13",
-  "spezi-zero": "2026-12-13",
   "sprite-zero": "2026-12-13",
   "veltins-remix-cola-orange": "2026-12-13"
  }

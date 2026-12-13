@@ -4,6 +4,7 @@
     "name": "7UP Zero",
     "size": "24 x 0,33 l",
     "image": "images/7up-zero.jpg",
+    "ref": "7UP Zero, Zuckerfreie Limonade mit Zitronen- und Limettengeschmack in der Dose, EINWEG (24 x 0,33 l)",
     "search": "7UP Zero Dose 24 x 0,33 l",
     "match": [
       "7up",
@@ -12,7 +13,8 @@
     "exclude": [
       "packung mit 4",
       "4er pack",
-      "4 x 24"
+      "4 x 24",
+      "cherry"
     ],
     "offers": []
   },
@@ -21,6 +23,7 @@
     "name": "Coca-Cola Vanilla",
     "size": "24 x 0,33 l",
     "image": "images/coca-cola-vanilla.jpg",
+    "ref": "Coca-Cola Vanilla, koffeinhaltiger Softdrink, Einweg Dose, 24 x 330 ml",
     "search": "Coca-Cola Vanilla Dose 24 x 330 ml",
     "match": [
       "coca cola",
@@ -41,6 +44,7 @@
     "name": "Coca-Cola Zero Sugar",
     "size": "24 x 0,33 l",
     "image": "images/coca-cola-zero.jpg",
+    "ref": "Coca-Cola Zero Sugar, Softdrink ohne Zucker, Einweg Dosen, 24 x 330 ml",
     "search": "Coca-Cola Zero Sugar Dose 24 x 330 ml",
     "match": [
       "coca cola",
@@ -51,39 +55,33 @@
       "vanilla",
       "cherry",
       "lemon",
-      "lime"
+      "lime",
+      "koffeinfrei",
+      "caffeine"
     ],
-    "offers": [
-      {
-        "url": "https://www.amazon.de/dp/B086X52GJ1",
-        "auto": true
-      }
-    ]
+    "offers": []
   },
   {
     "id": "coca-cola-zero-vanille",
     "name": "Coca-Cola Zero Vanille",
     "size": "24 x 0,33 l",
     "image": "images/coca-cola-zero-vanille.jpg",
+    "ref": "Coca-Cola - Zero - Vanille - Dose - 24 x 0,33 l",
     "search": "Coca-Cola Zero Vanille Dose 24 x 330 ml",
     "match": [
       "coca cola",
       "zero",
       "vanill"
     ],
-    "offers": [
-      {
-        "url": "https://www.amazon.de/dp/B0HDSG9FGS",
-        "auto": true
-      }
-    ]
+    "offers": []
   },
   {
     "id": "fanta-forest-berries-zero",
     "name": "Fanta Forest Berries Zero",
     "size": "24 x 0,33 l",
     "image": "images/fanta-forest-berries-zero.jpg",
-    "search": "Fanta Forest Berries Zero Sugar 24 x 330 ml",
+    "ref": "Fanta Forest Berries Zero Sugar, Limonade, Einweg Dose, 24 x 330 ml",
+    "search": "Fanta Forest Berries Zero",
     "match": [
       "fanta",
       "forest berries"
@@ -95,6 +93,7 @@
     "name": "Fanta Tutti Frutti Zero",
     "size": "24 x 0,33 l",
     "image": "images/fanta-tutti-frutti-zero.jpg",
+    "ref": "Fanta Tutti Frutti ohne zucker, Limonade, Einweg Dose, 24 x 330 ml",
     "search": "Fanta Tutti Frutti ohne Zucker 24 x 330 ml",
     "match": [
       "fanta",
@@ -112,6 +111,7 @@
     "name": "Fanta Zero Orange",
     "size": "24 x 0,33 l",
     "image": "images/fanta-zero-orange.jpg",
+    "ref": "Fanta Zero Orange, Softdrink ohne Zucker, Einweg Dosen, 24 x 330 ml",
     "search": "Fanta Zero Orange Dose 24 x 330 ml",
     "match": [
       "fanta",
@@ -136,6 +136,7 @@
     "name": "Lipton Ice Tea Sparkling Zitrone Zero",
     "size": "24 x 0,33 l",
     "image": "images/lipton-ice-tea-sparkling-zitrone-zero.jpg",
+    "ref": "LIPTON ICE TEA Sparkling Lemon Zero, Eistee ohne Zucker, EINWEG Dosen (24 x 0.33 l)",
     "search": "Lipton Ice Tea Sparkling Lemon Zero 24 x 0,33 l",
     "match": [
       "lipton",
@@ -154,11 +155,15 @@
     "name": "Paulaner Spezi Zero",
     "size": "24 x 0,33 l",
     "image": "images/paulaner-spezi-zero.jpg",
+    "ref": "Paulaner Spezi Zero, Erfrischungsgetränk, Cola & Orange, Dose, Ohne Zucker, EINWEG (24x0,33l), 24 Stück",
     "search": "Paulaner Spezi Zero Dose 24 x 0,33 l",
     "match": [
       "paulaner",
       "spezi",
       "zero"
+    ],
+    "exclude": [
+      "energy"
     ],
     "offers": [
       {
@@ -172,6 +177,7 @@
     "name": "Pfanner Eistee Pfirsich Zero",
     "size": "8 x 0,75 l",
     "image": "images/pfanner-eistee-pfirsich-zero.jpg",
+    "ref": "Pfanner Eistee Pfirsich Zero - 8 x 750 ml Vorratspack - Ice Tea Karton ohne Zucker",
     "search": "Pfanner Eistee Pfirsich Zero 8 x 750 ml",
     "match": [
       "pfanner",
@@ -190,44 +196,41 @@
     "name": "Schwip Schwap Zero Orange",
     "size": "24 x 0,33 l",
     "image": "images/schwip-schwap-zero-orange.jpg",
+    "ref": "Schwip Schwap Zero Orange, 24x0,33l – Zuckerfreies Getränk mit Orangengeschmack, Dose",
     "search": "Schwip Schwap Zero Orange 24 x 0,33 l",
     "match": [
       "schwip schwap",
       "zero",
       "orange"
     ],
-    "offers": [
-      {
-        "url": "https://www.amazon.de/dp/B0C284X6XJ",
-        "auto": true
-      }
-    ]
+    "exclude": [
+      "pepsi"
+    ],
+    "offers": []
   },
   {
     "id": "spezi-zero",
     "name": "Spezi Zero",
     "size": "24 x 0,33 l",
     "image": "images/spezi-zero.jpg",
+    "ref": "Spezi Zero Dosen – Cola Orangenlimonade ohne Zucker, 24 x 0,33 l",
     "search": "Spezi Zero Dosen 24 x 0,33 l",
     "match": [
       "spezi",
       "zero"
     ],
     "exclude": [
-      "paulaner"
+      "paulaner",
+      "energy"
     ],
-    "offers": [
-      {
-        "url": "https://www.amazon.de/dp/B0GRVLPKY5",
-        "auto": true
-      }
-    ]
+    "offers": []
   },
   {
     "id": "sprite-zero",
     "name": "Sprite Zero Sugar",
     "size": "24 x 0,33 l",
     "image": "images/sprite-zero.jpg",
+    "ref": "Sprite Zero Sugar, Limonade ohne Zucker, Einweg Dosen, 24 x 330 ml",
     "search": "Sprite Zero Sugar Dose 24 x 330 ml",
     "match": [
       "sprite",
@@ -245,6 +248,7 @@
     "name": "Veltins Remix Cola-Orange",
     "size": "24 x 0,33 l",
     "image": "images/veltins-remix-cola-orange.jpg",
+    "ref": "VELTINS Remix Cola-Orange Alkoholfrei, EINWEG (24 x 0,33 l Dose) – Cola-Orangen-Limonade",
     "search": "Veltins Remix Cola-Orange 24 x 0,33 l Dose",
     "match": [
       "veltins",
