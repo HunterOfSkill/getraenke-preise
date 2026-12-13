@@ -22,9 +22,8 @@ letzten Update. Aktualisiert sich jeden Morgen automatisch.
 Alles über Knöpfe in der App (öffnet ein kurzes GitHub-Formular):
 
 - **+ Getränk**: Name, Packungsgröße und Links (einer pro Zeile). Ohne Link sucht die App
-  selbst auf Amazon und schlägt passende Angebote vor.
+  selbst auf Amazon und übernimmt den passenden Artikel automatisch.
 - **+ Link hinzufügen** (in „Alle Angebote“): weiteren Shop-Link zu einem Getränk.
-- **Übernehmen** bei einem Vorschlag: den gefundenen günstigeren Artikel mitverfolgen.
 - **Getränk entfernen**: unten auf der Seite.
 
 Nach dem Absenden trägt ein Bot das Getränk ein und schließt das Issue. Der Raspberry Pi holt die Preise dafür innerhalb von 30 Minuten.
@@ -39,7 +38,11 @@ Nach dem Absenden trägt ein Bot das Getränk ein und schließt das Issue. Der R
 - **Amazon**: Produktseite + Liste „Alle Angebote“ → günstigster Neuware-Preis inkl. Versand.
   Lieferadresse wird auf die PLZ aus `config.json` gesetzt.
 - **Joybuy / andere Shops**: Preis aus den Produktdaten der Seite.
-- **Montags** wird zusätzlich nach neuen, günstigeren Angeboten gesucht (gleiche Packungsgröße).
+- **Einmal am Tag** sucht der Pi nach günstigeren Angeboten derselben Sorte und Packungsgröße
+  und verfolgt sie automatisch mit (höchstens 3 zusätzliche pro Getränk; was 3 Tage lang nicht
+  lieferbar ist, fliegt wieder raus). Selbst eingetragene Links bleiben immer.
+- **Preisverlauf**: Jede Karte zeigt den Verlauf des besten Preises (ein Punkt pro Tag) und
+  verlinkt den Langzeit-Verlauf bei Keepa.
 - Wird ein Shop an einem Tag blockiert, bleibt der letzte Preis stehen (mit ⚠-Hinweis).
 
 ## Dateien

@@ -13,14 +13,9 @@ const [cfg, allDrinks, data] = await Promise.all([
   fetch('drinks.json' + bust).then((r) => r.json()).catch(() => []),
   fetch('data/prices.json' + bust).then((r) => r.json()).catch(() => ({})),
 ]);
-data.offers ||= {}; data.drinks ||= {}; data.suggestions ||= []; data.searchTried ||= {};
+data.offers ||= {}; data.drinks ||= {}; data.searchTried ||= {};
 // Getränke mit "hideUntilFound" erst zeigen, wenn die tägliche Suche sie gefunden hat
 const drinks = allDrinks.filter((d) => !d.hideUntilFound || (d.offers || []).length);
-const trackedAsins = new Set(allDrinks.flatMap((d) => (d.offers || []).map((o) => offerInfo(o.url)?.asin).filter(Boolean)));
-data.suggestions = data.suggestions.filter((s) => {
-  const cur = data.drinks[s.drink]?.best?.total;
-  return s.price != null && (cur == null || s.price < cur - 0.01) && !trackedAsins.has(s.asin);
-});
 
 const repo = `https://github.com/${cfg.owner}/${cfg.repo}`;
 const issueUrl = (tpl, params = {}) => {
@@ -53,22 +48,126 @@ function chgHtml(c, small = false) {
   return `<span class="chg ${cls}" title="seit ${dmy(c.since)}">${c.delta > 0 ? '▲' : '▼'} ${signed(c.delta)}</span>`;
 }
 
-function sparkline(hist) {
-  const h = (hist || []).slice(-60);
-  if (h.length < 2) return '';
-  const W = 300, H = 34, pad = 3;
+// ---------- Preisverlauf ----------
+// Stufenlinie: ein Preis gilt, bis eine neue Messung kommt (ein Punkt pro Tag).
+const DAY = 864e5;
+const tOf = (d) => Date.parse(d + 'T12:00:00Z');
+const todayBerlin = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }); // JJJJ-MM-TT
+const dayLabel = (d) => d === todayBerlin ? 'heute'
+  : new Date(tOf(d)).toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', timeZone: 'UTC' });
+const charts = new Map(); // Getränk-ID -> Punkte mit Lage im Diagramm (für Fadenkreuz und Tooltip)
+
+function keepaLink(m) {
+  const keys = [m.best?.key, ...m.offers.map((o) => o.info?.key)];
+  const asin = keys.find((k) => k?.startsWith('amazon:'))?.slice(7);
+  return asin ? `https://keepa.com/#!product/3-${asin}` : null;
+}
+
+function chart(m) {
+  const h = (m.info.history || []).filter((x) => x?.d && x.p != null).slice(-120);
+  if (!h.length) return '';
   const ps = h.map((x) => x.p);
   const min = Math.min(...ps), max = Math.max(...ps);
-  const span = max - min || 1;
-  const pts = h.map((x, i) => [pad + (i / (h.length - 1)) * (W - 2 * pad), H - pad - ((x.p - min) / span) * (H - 2 * pad)]);
-  const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('');
-  const area = `${line}L${pts.at(-1)[0].toFixed(1)},${H}L${pts[0][0].toFixed(1)},${H}Z`;
+  // Kleine Schwankungen nicht aufblasen: Höhe mindestens 8 % des Preises bzw. 1 €
+  const span = Math.max(max - min, max * 0.08, 1);
+  const mid = (max + min) / 2, hi = mid + span / 2;
+  const single = h.length === 1;
+  const y = (p) => single ? 70 : 20 + ((hi - p) / span) * 60; // in % der Diagrammhöhe
+  const tLast = tOf(h.at(-1).d);
+  const t0 = Math.min(tOf(h[0].d), tLast - 6 * DAY); // mindestens eine Woche breit
+  const x = (d) => ((tOf(d) - t0) / (tLast - t0)) * 100;
+  const pts = h.map((v) => ({ ...v, x: x(v.d), y: y(v.p) }));
+  charts.set(m.d.id, pts);
+
+  const f = (n) => n.toFixed(2);
+  const line = pts.map((q, i) => (i ? `H${f(q.x)}V${f(q.y)}` : `M${f(q.x)},${f(q.y)}`)).join('');
+  const grid = [...new Set([max, min])].map((p) =>
+    `<line x1="0" x2="100" y1="${f(y(p))}" y2="${f(y(p))}" vector-effect="non-scaling-stroke"/>`).join('');
+  const ylab = single || max === min
+    ? `<span style="top:${f(y(max))}%;transform:translateY(-50%)">${eur(max)}</span>`
+    : `<span style="top:${f(y(max))}%;transform:translateY(-100%)">${eur(max)}</span>` +
+      `<span style="top:${f(y(min))}%">${eur(min)}</span>`;
   const last = pts.at(-1);
-  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
-      <path class="area" d="${area}"/><path class="line" d="${line}" vector-effect="non-scaling-stroke"/>
-      <circle cx="${last[0]}" cy="${last[1]}" r="2.5"/></svg>
-    <div class="spark-legend"><span>${dmy(h[0].d)}</span><span>min ${eur(min)} · max ${eur(max)}</span></div>`;
+  const keepa = keepaLink(m);
+  const aria = `Preisverlauf seit ${dmy(h[0].d)}: aktuell ${eur(last.p)}` +
+    (max !== min ? `, niedrigster Preis ${eur(min)}, höchster ${eur(max)}` : ', bisher unverändert');
+  return `<figure class="chart${single ? ' single' : ''}">
+      <figcaption><span>Preisverlauf</span>${keepa ? `<a href="${esc(keepa)}" target="_blank" rel="noopener">Älterer Verlauf: Keepa ↗</a>` : ''}</figcaption>
+      <div class="chart-body">
+        <div class="plot" data-id="${esc(m.d.id)}" tabindex="0" role="img" aria-label="${esc(aria)}">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <g class="grid">${grid}</g>
+            ${pts.length > 1 ? `<path class="line" d="${line}" vector-effect="non-scaling-stroke"/>` : ''}
+          </svg>
+          ${single ? `<span class="note">${last.d === todayBerlin ? 'Ab morgen siehst du hier die Kurve.' : 'Mit dem nächsten Preis siehst du hier die Kurve.'}</span>` : ''}
+          <span class="dot" style="left:${f(last.x)}%;top:${f(last.y)}%"></span>
+          <span class="cross" hidden></span><span class="hdot" hidden></span><span class="tip" hidden></span>
+        </div>
+        <div class="yaxis" aria-hidden="true">${ylab}</div>
+      </div>
+      <div class="xaxis" aria-hidden="true"><span>${pts.length > 1 ? 'seit ' + dmy(h[0].d) : ''}</span><span>${last.d === todayBerlin ? 'heute' : dmy(last.d)}</span></div>
+    </figure>`;
 }
+
+// Fadenkreuz + Tooltip: Maus, Finger (wischen/tippen) und Tastatur (Pfeiltasten)
+function showPoint(plot, i) {
+  const pts = charts.get(plot.dataset.id);
+  if (!pts?.length) return;
+  i = Math.max(0, Math.min(pts.length - 1, i));
+  plot.dataset.i = i;
+  const q = pts[i];
+  const cross = plot.querySelector('.cross'), hdot = plot.querySelector('.hdot'), tip = plot.querySelector('.tip');
+  cross.style.left = hdot.style.left = q.x + '%';
+  hdot.style.top = q.y + '%';
+  const b = document.createElement('b');
+  b.textContent = eur(q.p);
+  tip.replaceChildren(b, document.createTextNode(' · ' + dayLabel(q.d)));
+  cross.hidden = hdot.hidden = tip.hidden = false;
+  const w = plot.clientWidth, tw = tip.offsetWidth;
+  tip.style.left = Math.max(0, Math.min(w - tw, (q.x / 100) * w - tw / 2)) + 'px';
+}
+function hidePoint(plot) {
+  for (const el of plot.querySelectorAll('.cross, .hdot, .tip')) el.hidden = true;
+}
+function nearestIndex(plot, clientX) {
+  const pts = charts.get(plot.dataset.id) || [];
+  const r = plot.getBoundingClientRect();
+  const px = ((clientX - r.left) / r.width) * 100;
+  let best = 0;
+  pts.forEach((q, i) => { if (Math.abs(q.x - px) < Math.abs(pts[best].x - px)) best = i; });
+  return best;
+}
+let hideTimer;
+const grid = $('#grid');
+for (const type of ['pointerdown', 'pointermove']) {
+  grid.addEventListener(type, (e) => {
+    const plot = e.target.closest?.('.plot');
+    if (!plot) return;
+    clearTimeout(hideTimer);
+    showPoint(plot, nearestIndex(plot, e.clientX));
+  });
+}
+grid.addEventListener('pointerleave', (e) => {
+  if (e.pointerType === 'mouse' && e.target.classList?.contains('plot')) hidePoint(e.target);
+}, true);
+for (const type of ['pointerup', 'pointercancel']) {
+  grid.addEventListener(type, (e) => {
+    const plot = e.target.closest?.('.plot');
+    if (plot && e.pointerType !== 'mouse') { clearTimeout(hideTimer); hideTimer = setTimeout(() => hidePoint(plot), 2500); }
+  });
+}
+grid.addEventListener('focusin', (e) => {
+  const plot = e.target.classList?.contains('plot') ? e.target : null;
+  if (plot && plot.querySelector('.tip').hidden) showPoint(plot, (charts.get(plot.dataset.id) || []).length - 1);
+});
+grid.addEventListener('focusout', (e) => { if (e.target.classList?.contains('plot')) hidePoint(e.target); });
+grid.addEventListener('keydown', (e) => {
+  const plot = e.target.classList?.contains('plot') ? e.target : null;
+  if (!plot || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+  e.preventDefault();
+  const n = (charts.get(plot.dataset.id) || []).length, i = Number(plot.dataset.i ?? n - 1);
+  showPoint(plot, e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : i + (e.key === 'ArrowLeft' ? -1 : 1));
+});
 
 function model(d) {
   const info = data.drinks[d.id] || {};
@@ -138,8 +237,8 @@ function card(m) {
       </div>
       ${where ? `<div class="where">${where}</div>` : ''}
       ${warn ? `<div class="warn">${warn}</div>` : ''}
-      ${sparkline(hist)}
     </div>
+    ${chart(m)}
     <details>
       <summary>Alle Angebote (${offers.reduce((n, o) => n + (o.rec?.sellers?.length || (o.rec?.total != null ? 1 : 0)), 0)})</summary>
       <ul class="offers">${rows}</ul>
@@ -158,25 +257,8 @@ const downs = models.filter((m) => m.c?.delta < 0).length;
 $('#summary').innerHTML = models.length
   ? `<span class="pill">${models.length} Getränke</span>` +
     (ups ? `<span class="pill up">▲ ${ups} teurer</span>` : '') +
-    (downs ? `<span class="pill down">▼ ${downs} günstiger</span>` : '') +
-    (data.suggestions.length ? `<span class="pill down">${data.suggestions.length === 1 ? '1 neues Angebot' : data.suggestions.length + ' neue Angebote'}</span>` : '')
+    (downs ? `<span class="pill down">▼ ${downs} günstiger</span>` : '')
   : '';
-
-// Vorschläge
-if (data.suggestions.length) {
-  $('#suggestions').hidden = false;
-  const byId = Object.fromEntries(drinks.map((d) => [d.id, d]));
-  $('#sugg-list').innerHTML = data.suggestions.map((s) => {
-    const d = byId[s.drink];
-    const cur = data.drinks[s.drink]?.best?.total;
-    return `<div class="sugg">
-      ${s.image ? `<img src="${esc(s.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span></span>'}
-      <div><a class="t" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>
-        <div class="for">für ${esc(d?.name)} · <span class="p">${eur(s.price)}</span>${cur ? ` statt ${eur(cur)}` : ''}</div></div>
-      <a class="btn" target="_blank" rel="noopener" href="${esc(issueUrl('link.yml', { title: '[Link] ' + (d?.name || ''), getraenk: s.drink, link: s.url }))}">Übernehmen</a>
-    </div>`;
-  }).join('');
-}
 
 function render() {
   const q = $('#q').value.trim().toLowerCase();
@@ -189,7 +271,8 @@ function render() {
     if (sort === 'change') return Math.abs(b.c?.delta || 0) - Math.abs(a.c?.delta || 0);
     return a.d.name.localeCompare(b.d.name, 'de');
   });
-  $('#grid').innerHTML = list.map(card).join('');
+  charts.clear();
+  grid.innerHTML = list.map(card).join('');
   $('#empty').hidden = drinks.length > 0;
   localStorage.setItem('sort', sort);
 }

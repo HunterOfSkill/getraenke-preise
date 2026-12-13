@@ -135,3 +135,50 @@ assert.equal(staleAuto(auto, recs('2026-12-13T10:00:00Z', '2026-12-19T06:00:00Z'
 assert.equal(staleAuto(auto, recs('2026-12-19T10:00:00Z', null), now), false);                    // erst seit gestern beobachtet
 assert.equal(staleAuto({ offers: [{ url: 'https://www.amazon.de/dp/B0FKMSGBJT' }] }, recs('2026-12-01T00:00:00Z', null), now), false); // selbst eingetragen
 console.log('Ersatzsuche ok ✔');
+
+// Dosen-Getränke: keine Flaschen-Angebote (Glas, PET, Mehrweg) übernehmen
+{
+  const drinks = JSON.parse(fs.readFileSync(new URL('../drinks.json', import.meta.url), 'utf8'));
+  const byId = Object.fromEntries(drinks.map((d) => [d.id, d]));
+  const r = (title, asin = 'B000000001') => ({ asin, title, price: 15 });
+  const zero = byId['coca-cola-zero'];
+  assert.equal(findMatches(zero, [r('Coca-Cola Zero Sugar, Einweg Dosen, 24 x 330 ml')]).length, 1);
+  for (const t of ['Coca-Cola Zero Sugar 24 x 0,33 l Glasflasche', 'Coca-Cola Zero Sugar, 24 x 0,33 l Mehrweg',
+    'Coca-Cola Zero Sugar PET-Flasche 24 x 0,33 l', 'Coca-Cola Zero 24 x 330 ml Glas']) {
+    assert.equal(findMatches(zero, [r(t)]).length, 0, t);
+  }
+  assert.equal(findMatches(byId['veltins-remix-cola-orange'], [r('VELTINS Remix Cola-Orange 24 x 0,33 l Flasche')]).length, 0);
+  // Pfanner gibt es im Karton – dort gilt die Dosen-Regel nicht
+  assert.equal(findMatches(byId['pfanner-eistee-pfirsich-zero'], [r('Pfanner Eistee Pfirsich Zero 8 x 750 ml Karton')]).length, 1);
+  console.log('Dosen statt Flaschen ok ✔');
+}
+
+// Automatisch mitverfolgte günstigere Angebote: höchstens 3, nicht lieferbare fliegen nach 3 Tagen raus
+import { pruneAlts } from './lib.mjs';
+{
+  const now = Date.parse('2026-12-20T06:00:00Z');
+  const u = (a) => `https://www.amazon.de/dp/B00000000${a}`;
+  const d = { offers: [
+    { url: u(1), auto: true },                 // Hauptartikel – bleibt immer
+    { url: u(2) },                             // selbst eingetragen – bleibt immer
+    { url: u(3), auto: true, alt: true },      // 19,99
+    { url: u(4), auto: true, alt: true },      // 21,00
+    { url: u(5), auto: true, alt: true },      // 18,50
+    { url: u(6), auto: true, alt: true },      // 23,00 → zu viele, teuerstes fliegt
+    { url: u(7), auto: true, alt: true },      // seit 5 Tagen nicht lieferbar → fliegt
+    { url: u(8), auto: true, alt: true },      // noch ohne Preis → bei zu vielen als Erstes raus
+  ] };
+  const ok = (total) => ({ status: 'ok', total, since: '2026-12-10T06:00:00Z', lastOk: '2026-12-20T05:00:00Z' });
+  const offers = {
+    'amazon:B000000001': { status: 'unavailable', since: '2026-12-01T00:00:00Z', lastOk: '2026-12-02T00:00:00Z' },
+    'amazon:B000000002': { status: 'unavailable', since: '2026-12-01T00:00:00Z' },
+    'amazon:B000000003': ok(19.99), 'amazon:B000000004': ok(21), 'amazon:B000000005': ok(18.5), 'amazon:B000000006': ok(23),
+    'amazon:B000000007': { status: 'unavailable', since: '2026-12-10T06:00:00Z', lastOk: '2026-12-15T06:00:00Z' },
+  };
+  const kept = pruneAlts(d, offers, now).map((o) => o.url.slice(-1));
+  assert.deepEqual(kept, ['1', '2', '3', '4', '5']);
+  // gestern noch lieferbar → bleibt
+  offers['amazon:B000000007'].lastOk = '2026-12-19T06:00:00Z';
+  assert.ok(pruneAlts(d, offers, now, { maxAlts: 9 }).some((o) => o.url.endsWith('7')));
+  console.log('Günstigere Angebote mitverfolgen ok ✔');
+}

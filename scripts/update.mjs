@@ -1,6 +1,6 @@
 // Holt die aktuellen Preise aller Getränke und schreibt data/prices.json.
-//   node scripts/update.mjs              -> alle Getränke (montags auch Suche nach neuen Angeboten)
-//   node scripts/update.mjs --search     -> zusätzlich Suche nach neuen Angeboten erzwingen
+//   node scripts/update.mjs              -> alle Getränke (einmal am Tag auch Suche nach günstigeren Angeboten)
+//   node scripts/update.mjs --search     -> Suche nach günstigeren Angeboten erzwingen
 //   node scripts/update.mjs --only <id>  -> nur ein Getränk
 //   node scripts/update.mjs --new        -> nur neu eingetragene Getränke/Links (schnell, für häufige Läufe)
 import fs from 'node:fs/promises';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import * as cheerio from 'cheerio';
 import {
   parsePrice, parseEuro, priceFrom, parseSize, sameSize, nameTokens, normalize,
-  offerInfo, upsertHistory, today, sleep, round2, findMatches, rankMatches, cleanTitle, dedupeName, staleAuto,
+  offerInfo, upsertHistory, today, sleep, round2, findMatches, rankMatches, cleanTitle, dedupeName, staleAuto, pruneAlts,
 } from './lib.mjs';
 import { parseAod } from './aod.mjs';
 
@@ -28,19 +28,20 @@ let data;
 try { data = JSON.parse(await fs.readFile(dataFile, 'utf8')); } catch { data = {}; }
 data.offers ||= {};
 data.drinks ||= {};
-data.suggestions ||= [];
 
 const day = today();
 data.searchTried ||= {};
+data.altSearched ||= {};
+delete data.suggestions; // früher Vorschläge zum Übernehmen – jetzt wird automatisch mitverfolgt
 
 // Welche Getränke werden in diesem Lauf bearbeitet?
 const needsWork = (d) => {
   if (!(d.offers || []).length) return data.searchTried[d.id] !== day; // ohne Link: höchstens 1 Suchversuch pro Tag
   return d.offers.some((o) => { const k = offerInfo(o.url)?.key; return !k || !data.offers[k] || data.offers[k].refresh; });
 };
-const targets = new Set(drinks.filter((d) => (!only || d.id === only) && (!newOnly || needsWork(d))).map((d) => d.id));
+const altDue = (d) => (d.offers || []).length > 0 && (forceSearch || data.altSearched[d.id] !== day);
+const targets = new Set(drinks.filter((d) => (!only || d.id === only) && (!newOnly || needsWork(d) || altDue(d))).map((d) => d.id));
 if (newOnly && !targets.size) process.exit(3); // nichts zu tun
-const isMonday = new Date().toLocaleDateString('en-US', { weekday: 'short', timeZone: 'Europe/Berlin' }) === 'Mon';
 
 // ---------- Browser ----------
 const { chromium } = await import('playwright');
@@ -250,7 +251,7 @@ let okCount = 0;
 // Getränke ohne Link: passenden Amazon-Artikel suchen und automatisch übernehmen.
 // Gesucht wird zuerst mit dem genauen Artikelnamen (ref), dann mit dem kurzen Suchbegriff.
 // Übernommen wird das Ergebnis, das dem Artikelnamen am ähnlichsten ist; günstigere
-// Alternativen aus derselben Suche werden als Vorschläge angezeigt.
+// Angebote aus derselben Suche werden gleich mitverfolgt.
 // Liefern automatisch gefundene Links seit Tagen keinen Preis mehr, wird ein Ersatz gesucht.
 for (const d of drinks) {
   if (!targets.has(d.id)) continue;
@@ -280,15 +281,35 @@ for (const d of drinks) {
   log(`  ➜ übernommen: ${m.title.slice(0, 80)} (${m.asin}, ${m.price ?? 'kein Preis'} €, Ähnlichkeit ${Math.round(m.score * 100)} %)`);
   const alts = ranked.slice(1)
     .filter((r) => r.price != null && (m.price == null || r.price < m.price - 0.01))
-    .sort((a, b) => a.price - b.price).slice(0, 3);
-  data.suggestions = data.suggestions.filter((s) => s.drink !== d.id);
+    .sort((a, b) => a.price - b.price).slice(0, 2);
   for (const a of alts) {
-    data.suggestions.push({
-      drink: d.id, asin: a.asin, url: `https://www.amazon.de/dp/${a.asin}`,
-      title: a.title, image: a.image, price: a.price, found: day,
-    });
-    log(`    Vorschlag: ${a.title.slice(0, 70)} – ${a.price} €`);
+    d.offers.push({ url: `https://www.amazon.de/dp/${a.asin}`, auto: true, alt: true });
+    log(`    + günstigeres Angebot mitverfolgt: ${a.title.slice(0, 70)} – ${a.price} €`);
   }
+  data.altSearched[d.id] = day; // die Suche gerade zählt schon als tägliche Suche
+}
+
+// Einmal am Tag: nach günstigeren Angeboten desselben Getränks suchen (gleiche Sorte und
+// Packungsgröße) und sie automatisch mitverfolgen – ohne dass jemand etwas eintragen muss.
+for (const d of drinks) {
+  if (!targets.has(d.id) || !altDue(d)) continue;
+  data.altSearched[d.id] = day;
+  const query = searchQuery(d);
+  log(`\n🔎 Günstigere Angebote für ${d.name} – suche: ${query}`);
+  let results = null;
+  try { results = await searchAmazon(query); } catch (e) { log('  Suche fehlgeschlagen:', e.message.split('\n')[0]); }
+  await sleep(3000 + Math.random() * 3000);
+  if (!results) { log('  Suche blockiert'); blockedCount++; continue; }
+  const best = data.drinks[d.id]?.best?.total ?? null;
+  const trackedNow = new Set(drinks.flatMap((x) => (x.offers || []).map((o) => offerInfo(o.url)?.key).filter(Boolean)));
+  const found = findMatches(d, results.filter((r) => r.price != null), { exclude: trackedNow, cheaperThan: best })
+    .sort((a, b) => a.price - b.price).slice(0, 2);
+  for (const m of found) {
+    d.offers.push({ url: `https://www.amazon.de/dp/${m.asin}`, auto: true, alt: true });
+    changedDrinks = true;
+    log(`  + mitverfolgt: ${m.title.slice(0, 70)} – ${m.price} €`);
+  }
+  if (!found.length) log(`  nichts Günstigeres als ${best != null ? best.toFixed(2) + ' €' : 'bisher'}`);
 }
 
 for (const d of drinks) {
@@ -303,6 +324,7 @@ for (const d of drinks) {
       if (info?.key) { o.url = info.url; changedDrinks = true; }
     }
     if (!info?.key) { log('  ✗ Link nicht erkannt:', o.url); continue; }
+    if (newOnly && data.offers[info.key] && !data.offers[info.key].refresh) continue; // schon bekannt
 
     let res;
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -338,6 +360,17 @@ for (const d of drinks) {
   }
 }
 
+// Mitverfolgte Alternativen begrenzen (nicht mehr lieferbar / zu viele)
+for (const d of drinks) {
+  if (!targets.has(d.id)) continue;
+  const keep = pruneAlts(d, data.offers);
+  if (keep.length !== (d.offers || []).length) {
+    log(`  ${d.name}: ${d.offers.length - keep.length} Angebot(e) nicht mehr mitverfolgt`);
+    d.offers = keep;
+    changedDrinks = true;
+  }
+}
+
 // Bestpreis pro Getränk
 function computeDrink(d) {
   const size = parseSize(d.size || d.name);
@@ -363,40 +396,11 @@ function computeDrink(d) {
 }
 for (const d of drinks) if (targets.has(d.id)) computeDrink(d);
 
-// Wöchentliche Suche nach neuen/günstigeren Angeboten (montags, mit --search, oder bei Getränken ohne Links)
-const tracked = new Set(Object.keys(data.offers));
-for (const d of drinks) {
-  if (!targets.has(d.id)) continue;
-  const noOffers = !(d.offers || []).length;
-  if (noOffers || !(forceSearch || (isMonday && !only && !newOnly))) continue;
-  const query = searchQuery(d);
-  log(`\n🔎 Suche: ${query}`);
-  let results;
-  try { results = await searchAmazon(query); } catch (e) { log('  Suche fehlgeschlagen:', e.message.split('\n')[0]); continue; }
-  if (!results) { log('  Suche blockiert'); continue; }
-  const best = data.drinks[d.id]?.best?.total ?? null;
-  const matches = findMatches(d, results.filter((r) => r.price != null), { exclude: tracked, cheaperThan: best })
-    .sort((a, b) => a.price - b.price).slice(0, 3);
-  data.suggestions = data.suggestions.filter((s) => s.drink !== d.id);
-  for (const m of matches) {
-    data.suggestions.push({
-      drink: d.id, asin: m.asin, url: `https://www.amazon.de/dp/${m.asin}`,
-      title: m.title, image: m.image, price: m.price, found: day,
-    });
-  }
-  log(`  ${matches.length} Vorschlag/Vorschläge`);
-  await sleep(3000 + Math.random() * 3000);
-}
-
-// Aufräumen: entfernte Getränke/Links und schon übernommene Vorschläge
+// Aufräumen: entfernte Getränke/Links
 const ids = new Set(drinks.map((d) => d.id));
 const usedKeys = new Set(drinks.flatMap((d) => (d.offers || []).map((o) => offerInfo(o.url)?.key).filter(Boolean)));
 for (const id of Object.keys(data.drinks)) if (!ids.has(id)) delete data.drinks[id];
 for (const k of Object.keys(data.offers)) if (!usedKeys.has(k)) delete data.offers[k];
-data.suggestions = data.suggestions.filter((s) => {
-  const cur = data.drinks[s.drink]?.best?.total;
-  return ids.has(s.drink) && !usedKeys.has(`amazon:${s.asin}`) && s.price != null && (cur == null || s.price < cur - 0.01);
-});
 
 if ((!only && !newOnly) || okCount) data.updated = new Date().toISOString();
 data.lastRun = { at: new Date().toISOString(), blocked: blockedCount };

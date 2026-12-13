@@ -149,6 +149,8 @@ export function findMatches(d, results, { exclude = new Set(), cheaperThan = nul
   const not = (d.exclude || []).map(normalize);
   const size = parseSize(d.size || d.name);
   const squash = (s) => s.replace(/ /g, '');
+  // Getränke in Dosen: Angebote in Flaschen (Glas, PET, Mehrweg) zählen nicht
+  const cansOnly = /\bdosen?\b/.test(normalize(`${d.ref || ''} ${d.search || ''}`));
   return results.filter((r) => {
     if (exclude.has(`amazon:${r.asin}`)) return false;
     const t = ' ' + normalize(r.title) + ' ';
@@ -157,6 +159,7 @@ export function findMatches(d, results, { exclude = new Set(), cheaperThan = nul
     // Die Marke muss vorne stehen – sonst rutschen Pakete wie "Pepsi Zero … & Schwip Schwap" durch
     if (must[0] && !has(must[0], t.slice(0, 32))) return false;
     if (not.some((w) => t.includes(' ' + w + ' '))) return false;
+    if (cansOnly && /\b(glas|pet|mehrweg)\b|flaschen?\b/.test(t)) return false;
     if (size && !sameSize(size, parseSize(r.title))) return false;
     if (cheaperThan != null) return r.price != null && r.price < cheaperThan - 0.01;
     return true;
@@ -194,4 +197,19 @@ export function staleAuto(d, offers, now = Date.now(), days = 3) {
     const lastOk = rec.lastOk ? Date.parse(rec.lastOk) : 0;
     return lastOk < limit && Date.parse(rec.since) < limit;
   });
+}
+
+// Automatisch mitverfolgte günstigere Angebote (alt) begrenzen: Angebote, die seit Tagen
+// keinen Preis liefern, fliegen raus; von den übrigen bleiben die günstigsten maxAlts.
+export function pruneAlts(d, offers, now = Date.now(), { maxAlts = 3, days = 3 } = {}) {
+  const limit = now - days * 864e5;
+  const rec = (o) => offers[offerInfo(o.url)?.key];
+  const gone = (o) => {
+    const r = rec(o);
+    return !!r && !!r.since && r.status !== 'ok' && (r.lastOk ? Date.parse(r.lastOk) : 0) < limit && Date.parse(r.since) < limit;
+  };
+  const alts = (d.offers || []).filter((o) => o.alt && !gone(o))
+    .sort((a, b) => (rec(a)?.total ?? Infinity) - (rec(b)?.total ?? Infinity));
+  const keep = new Set(alts.slice(0, maxAlts));
+  return (d.offers || []).filter((o) => !o.alt || keep.has(o));
 }

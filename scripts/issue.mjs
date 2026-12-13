@@ -55,7 +55,7 @@ if (title.startsWith('[Getränk]')) {
   drinks.push(d);
   drinks.sort((a, b) => a.name.localeCompare(b.name, 'de'));
   await save();
-  await out({ ok: 'true', id, msg: `✅ „${name}“ wurde hinzugefügt (${n} Link${n === 1 ? '' : 's'}).${n ? '' : ' Ohne Link suche ich automatisch passende Angebote und zeige sie als Vorschlag in der App.'}` });
+  await out({ ok: 'true', id, msg: `✅ „${name}“ wurde hinzugefügt (${n} Link${n === 1 ? '' : 's'}).${n ? '' : ' Ohne Link sucht die App selbst den passenden Artikel und übernimmt ihn automatisch.'}` });
 } else if (title.startsWith('[Link]')) {
   const d = findDrink(field('Getränk'));
   if (!d) { await out({ ok: 'false', msg: `Getränk „${field('Getränk')}“ nicht gefunden.` }); process.exit(0); }
