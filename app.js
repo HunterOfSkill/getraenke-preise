@@ -144,6 +144,27 @@ function chart(m) {
     </figure>`;
 }
 
+// Mini-Verlauf für die zugeklappte Karte (gleiche Stufenlinie wie das große Diagramm)
+function spark(m) {
+  const h = (m.info.history || []).filter((x) => x?.d && x.p != null).slice(-60);
+  if (!h.length) return '';
+  const ps = h.map((x) => x.p);
+  const min = Math.min(...ps), max = Math.max(...ps);
+  const span = Math.max(max - min, max * 0.08, 1);
+  const hi = (max + min) / 2 + span / 2;
+  const W = 54, H = 18, pad = 2.5;
+  const tLast = tOf(h.at(-1).d), t0 = Math.min(tOf(h[0].d), tLast - 6 * DAY);
+  const x = (d) => pad + ((tOf(d) - t0) / (tLast - t0)) * (W - 2 * pad);
+  const y = (p) => (h.length === 1 ? H / 2 : pad + ((hi - p) / span) * (H - 2 * pad));
+  const f = (n) => n.toFixed(1);
+  const pts = h.map((v) => [x(v.d), y(v.p)]);
+  const [lx, ly] = pts.at(-1);
+  const line = pts.length > 1
+    ? `<path d="${pts.map(([px, py], i) => (i ? `H${f(px)}V${f(py)}` : `M${f(px)},${f(py)}`)).join('')}"/>`
+    : `<line class="base" x1="${pad}" x2="${f(lx)}" y1="${f(ly)}" y2="${f(ly)}"/>`;
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true">${line}<circle cx="${f(lx)}" cy="${f(ly)}" r="2.6"/></svg>`;
+}
+
 // Fadenkreuz + Tooltip: Maus, Finger (wischen/tippen) und Tastatur (Pfeiltasten)
 function showPoint(plot, i) {
   const pts = charts.get(plot.dataset.id);
@@ -224,7 +245,7 @@ function card(m) {
   const imgSrc = d.image || info.image;
   const img = imgSrc
     ? `<img class="thumb" src="${esc(imgSrc)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
-    : `<div class="thumb placeholder">🥤</div>`;
+    : `<span class="thumb placeholder">🥤</span>`;
   const adv = m.advice;
 
   let where = '';
@@ -291,30 +312,51 @@ function card(m) {
     }
   }
 
-  return `<article class="card${adv?.buy ? ' buy' : ''}" id="d-${esc(d.id)}">
-    ${img}
-    <div>
-      <div class="name">${esc(d.name)}</div>
-      ${d.size ? `<div class="size">${esc(d.size)}</div>` : ''}
-      <div class="price-row">
+  // Zugeklappt: das Wichtigste auf einen Blick. Aufgeklappt: Diagramm, alle Angebote, Wunschpreis
+  const open = openIds.has(d.id) || editing === d.id;
+  let seller = '';
+  if (best) {
+    seller = best.seller && !/^amazon/i.test(best.seller) ? sellerName(best.seller) : shopName(best.shop);
+    if (best.untrusted) { const r = sellerRating(best.seller); seller = `⚠ ${seller}${r != null ? ` (${r} %)` : ''}`; }
+    else if (!best.fresh) seller = `⚠ Stand ${dmy(best.lastOk)} · ${seller}`;
+  }
+  let short = '';
+  if (!best && offers.length) short = '⚠ Noch kein Preis';
+  else if (offers.some((o) => !o.rec)) short = '⏳ Neuer Link, Preis kommt';
+  else if (!offers.length) short = data.searchTried[d.id] ? 'Gerade nicht zu finden' : '⏳ Wird gesucht …';
+  const meta = [d.size, m.perLiter ? `${eur(m.perLiter)}/l` : ''].filter(Boolean).join(' · ');
+  const line3 = short || seller;
+
+  return `<article class="card${adv?.buy ? ' buy' : ''}${open ? ' open' : ''}" id="d-${esc(d.id)}">
+    <button class="head" type="button" aria-expanded="${open}" aria-controls="m-${esc(d.id)}">
+      ${img}
+      <span class="main">
+        <span class="name">${esc(d.name)}</span>
+        ${meta ? `<span class="meta">${esc(meta)}</span>` : ''}
+        ${line3 ? `<span class="meta${/^[⚠⏳]/.test(line3) ? ' warn-s' : ''}">${esc(line3)}</span>` : ''}
+      </span>
+      <span class="side">
         <span class="price">${eur(best?.total)}</span>
-        ${chgHtml(c)}
-        ${adv?.buy ? '<span class="badge buy">🛒 Jetzt kaufen</span>' : ''}
-      </div>
+        ${chgHtml(c, true)}
+        <span class="trend">${spark(m)}<span class="chev" aria-hidden="true"></span></span>
+      </span>
+    </button>
+    ${adv?.buy ? `<div class="buyline">🛒 Jetzt kaufen · ${esc(shortWhy(adv))}</div>` : ''}
+    <div class="more" id="m-${esc(d.id)}"${open ? '' : ' hidden'}>
       ${where ? `<div class="where">${where}</div>` : ''}
       ${adv?.buy ? `<div class="why">✓ ${esc(buyWhy(adv))}</div>` : ''}
       ${warn ? `<div class="warn">${warn}</div>` : ''}
       ${cheaper}
       ${wishHtml}
-    </div>
-    ${chart(m)}
-    <details>
+      ${chart(m)}
+      <details>
       <summary>Alle Angebote (${offers.reduce((n, o) => n + (o.rec?.sellers?.length || (o.rec?.total != null ? 1 : 0)), 0)})</summary>
       <ul class="offers">${rows}</ul>
       <p class="sub" style="margin:8px 0 0;font-size:.82rem">
         <a href="${esc(issueUrl('link.yml', { title: '[Link] ' + d.name, getraenk: d.id }))}" target="_blank" rel="noopener">+ Link hinzufügen</a>
       </p>
     </details>
+    </div>
   </article>`;
 }
 
@@ -360,6 +402,22 @@ function renderBuy() {
   } else box.hidden = true;
 }
 
+// Aufgeklappte Karten (bleiben auch nach dem Neuzeichnen offen)
+const openIds = new Set();
+function setOpen(el, open, reveal = false) {
+  const id = el.id.slice(2);
+  if (open) openIds.add(id); else openIds.delete(id);
+  el.classList.toggle('open', open);
+  el.querySelector('.head')?.setAttribute('aria-expanded', String(open));
+  const more = el.querySelector('.more');
+  if (more) more.hidden = !open;
+  // Aufgeklappt, aber unten abgeschnitten? Dann so weit scrollen, dass man die Details sieht
+  if (open && reveal && el.getBoundingClientRect().bottom > innerHeight) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
+  }
+}
+
 function render() {
   for (const m of models) m.advice = buyAdvice(m.info, { wish: wishOf(m.d) });
   renderBuy();
@@ -379,6 +437,8 @@ function render() {
   localStorage.setItem('sort', sort);
 }
 grid.addEventListener('click', (e) => {
+  const head = e.target.closest?.('.head');
+  if (head) { const el = head.closest('.card'); setOpen(el, !el.classList.contains('open'), true); return; }
   const btn = e.target.closest?.('.wish-btn');
   if (btn) {
     editing = btn.dataset.id;
@@ -419,6 +479,7 @@ $('#buy').addEventListener('click', (e) => {
   let el = document.getElementById('d-' + b.dataset.go);
   if (!el) { $('#q').value = ''; render(); el = document.getElementById('d-' + b.dataset.go); }
   if (!el) return;
+  setOpen(el, true);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
   el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
@@ -432,6 +493,7 @@ render();
 function jumpToHash() {
   const el = location.hash.startsWith('#d-') && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (!el) return;
+  setOpen(el, true);
   el.scrollIntoView({ block: 'center' });
   el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
 }

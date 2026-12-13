@@ -101,7 +101,7 @@ main { padding-top: 14px; padding-bottom: 24px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
 .card {
   position: relative; border-radius: var(--radius);
-  padding: 16px; display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: start;
+  padding: 12px 14px; display: block;
 }
 /* leuchtende Kante oben links und unten rechts */
 .card::before {
@@ -122,7 +122,6 @@ main { padding-top: 14px; padding-bottom: 24px; }
 .thumb.placeholder { display: grid; place-items: center; font-size: 2.2rem; }
 .name { font-weight: 700; font-size: 1.04rem; line-height: 1.25; }
 .size { color: var(--muted); font-size: .85rem; }
-.price-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
 .price {
   font: 800 1.7rem/1.1 ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
   letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
@@ -131,16 +130,45 @@ main { padding-top: 14px; padding-bottom: 24px; }
 .chg.up { color: var(--up); background: var(--up-bg); }
 .chg.down { color: var(--down); background: var(--down-bg); }
 .chg.same { color: var(--muted); }
-.badge {
-  font-size: .75rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; color: #2a1240;
-  background: linear-gradient(135deg, #ffd04d, #f59a1d);
-}
-.badge.buy { color: #0b2a18; background: linear-gradient(135deg, #b4ffd0, #3ccf7e); box-shadow: 0 4px 14px rgba(60, 207, 126, .35); }
 .why { font-size: .84rem; font-weight: 650; color: var(--down); margin-top: 5px; }
 .where { font-size: .88rem; color: var(--muted); margin-top: 3px; }
 .where b { color: var(--text); font-weight: 650; }
 .warn { font-size: .82rem; color: var(--warn); margin-top: 5px; }
 .cheaper { font-size: .8rem; color: var(--muted); margin-top: 5px; }
+
+/* ---------- Kompakte Karte: das Wichtigste auf einen Blick, Details per Tippen ---------- */
+.head {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; column-gap: 12px; align-items: center;
+  width: 100%; margin: 0; padding: 0; border: 0; border-radius: 14px; background: none;
+  color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.head:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+.head .thumb { width: 56px; height: 56px; border-radius: 14px; padding: 3px; box-shadow: 0 4px 12px rgba(0, 0, 0, .28); }
+.head .thumb.placeholder { display: grid; place-items: center; font-size: 1.6rem; }
+.head .main { display: grid; gap: 2px; min-width: 0; }
+.head .name {
+  font-size: .98rem; line-height: 1.2;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.head .meta { font-size: .78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.head .meta.warn-s { color: var(--warn); }
+.head .side { display: grid; justify-items: end; gap: 3px; }
+.head .price { font-size: 1.3rem; }
+.head .chg { font-size: .72rem; padding: 1px 7px; }
+.trend { display: flex; align-items: center; gap: 7px; }
+.spark { width: 54px; height: 18px; overflow: visible; }
+.spark path { fill: none; stroke: var(--chart); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.spark .base { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; }
+.spark circle { fill: var(--chart); }
+.chev {
+  width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  opacity: .55; transform: translateY(-2px) rotate(45deg); transition: transform .2s ease;
+}
+.card.open .chev { transform: translateY(2px) rotate(-135deg); }
+.buyline { margin-top: 8px; font-size: .8rem; font-weight: 700; color: var(--down); }
+.more { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+.more .chart { margin-top: 10px; }
+.more details { margin-top: 10px; }
 
 /* ---------- Preisverlauf ---------- */
 .chart { grid-column: 1 / -1; margin: 0; padding-top: 10px; border-top: 1px solid var(--line); }
@@ -239,12 +267,11 @@ footer a { color: var(--muted); }
 .buy-hint { margin: 0; padding: 10px 14px; border-radius: 18px; font-size: .85rem; color: var(--muted); }
 
 @media (max-width: 420px) {
-  .grid { grid-template-columns: 1fr; }
-  .card { grid-template-columns: 76px 1fr; gap: 12px; }
-  .thumb { width: 76px; height: 76px; border-radius: 18px; }
+  .grid { grid-template-columns: 1fr; gap: 10px; }
   h1 { font-size: 1.75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
   .card.flash { animation: none; }
+  .chev { transition: none; }
 }
