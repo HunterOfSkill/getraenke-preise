@@ -16,9 +16,10 @@ const [cfg, allDrinks, data] = await Promise.all([
 data.offers ||= {}; data.drinks ||= {}; data.suggestions ||= []; data.searchTried ||= {};
 // Getränke mit "hideUntilFound" erst zeigen, wenn die tägliche Suche sie gefunden hat
 const drinks = allDrinks.filter((d) => !d.hideUntilFound || (d.offers || []).length);
+const trackedAsins = new Set(allDrinks.flatMap((d) => (d.offers || []).map((o) => offerInfo(o.url)?.asin).filter(Boolean)));
 data.suggestions = data.suggestions.filter((s) => {
   const cur = data.drinks[s.drink]?.best?.total;
-  return s.price != null && (cur == null || s.price < cur - 0.01);
+  return s.price != null && (cur == null || s.price < cur - 0.01) && !trackedAsins.has(s.asin);
 });
 
 const repo = `https://github.com/${cfg.owner}/${cfg.repo}`;
@@ -102,6 +103,7 @@ function card(m) {
   let warn = '';
   if (best && !best.fresh) warn = `⚠ Heute nicht abrufbar – Preis vom ${dmy(best.lastOk)}`;
   else if (!best && offers.length) warn = '⚠ Noch kein Preis – wird beim nächsten Update geholt';
+  else if (offers.some((o) => !o.rec)) warn = '⏳ Neuer Link – der Preis wird in spätestens 30 Minuten abgerufen.';
   else if (!offers.length) warn = data.searchTried[d.id]
     ? 'Bei Amazon gerade nicht zu finden – die App sucht jeden Tag weiter. Oder füg unten selbst einen Link hinzu.'
     : 'Noch kein Link – ich suche automatisch nach Angeboten';
