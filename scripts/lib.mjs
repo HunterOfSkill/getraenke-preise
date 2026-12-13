@@ -58,7 +58,7 @@ export function parseSize(text) {
   const vol = t.match(/(\d+(?:\.\d+)?)\s*(ml|cl|liter|ltr|l)\b/);
   if (!vol) return null;
   const each = +vol[1] * UNIT[vol[2]];
-  const pack = t.match(/(\d+)\s*(?:er|-er)?[\s-]*(?:pack|packung|stück|stk|dosen|flaschen|kiste)/);
+  const pack = t.match(/(\d+)\s*(?:er|-er)?[\s-]*(?:pack|packung|stück|stk|dosen|flaschen|kiste|tray)/);
   const count = pack ? +pack[1] : 1;
   return { count, each, liters: round3(count * each) };
 }

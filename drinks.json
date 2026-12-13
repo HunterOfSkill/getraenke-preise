@@ -208,6 +208,22 @@
     ]
   },
   {
+    "id": "paulaner-spezi-zero-0-5-l",
+    "name": "Paulaner Spezi Zero 0,5 l",
+    "size": "24 x 0,5 l",
+    "ref": "Paulaner Spezi Zero, Erfrischungsgetränk, Cola & Orange, Dose, Ohne Zucker, EINWEG (24 x 0,5 l)",
+    "search": "Paulaner Spezi Zero Dose 24 x 0,5 l",
+    "match": [
+      "paulaner",
+      "spezi",
+      "zero"
+    ],
+    "exclude": [
+      "energy"
+    ],
+    "offers": []
+  },
+  {
     "id": "pfanner-eistee-pfirsich-zero",
     "name": "Pfanner Eistee Pfirsich Zero",
     "size": "8 x 0,75 l",

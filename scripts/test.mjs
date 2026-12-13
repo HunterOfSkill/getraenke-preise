@@ -47,6 +47,7 @@ const T = {
   'schwip-schwap-zero-orange': 'Schwip Schwap Zero Orange, 24x0,33l – Zuckerfreies Getränk mit Orangengeschmack, Dose',
   'spezi-zero': 'Spezi Zero Dosen – Cola Orangenlimonade ohne Zucker, 24 x 0,33 l',
   'paulaner-spezi-zero': 'Paulaner Spezi Zero, Erfrischungsgetränk, Cola & Orange, Dose, Ohne Zucker, EINWEG (24x0,33l), 24 Stück',
+  'paulaner-spezi-zero-0-5-l': 'Paulaner Spezi Zero, Erfrischungsgetränk, Cola & Orange, Dose, Ohne Zucker, EINWEG (24 x 0,5 l)',
 };
 const all = Object.entries(T).map(([id, title], i) => ({ id, asin: 'A' + i, title, price: 10 }));
 const extra = [
@@ -87,6 +88,11 @@ for (const d of drinks) assert.equal(d.ref, T[d.id], `ref von ${d.id}`);
 // Waldbeere = Forest Berries (laut Nutzer dieselbe Sorte), aber nur ohne Zucker
 assert.equal(findMatches(byId['fanta-forest-berries-zero'], [{ asin: 'W1', price: 22.34, title: 'Fanta Waldbeere ohne Zucker Halloween-Edition, Limonade, Dose, 24 x 330 ml' }]).length, 1);
 assert.equal(findMatches(byId['fanta-forest-berries-zero'], [{ asin: 'W2', price: 19.99, title: 'Fanta Waldbeere, Limonade, Dose, 24 x 330 ml' }]).length, 0);
+// Paulaner Spezi Zero: 0,5 l und 0,33 l werden nicht verwechselt, auch nicht als "24er Tray"
+assert.deepEqual(parseSize('Paulaner Spezi Zero 0,5L Dose 24er Tray'), { count: 24, each: 0.5, liters: 12 });
+assert.equal(findMatches(byId['paulaner-spezi-zero-0-5-l'], [{ asin: 'T1', price: 21.84, title: 'Paulaner Spezi Zero 0,5L Dose 24er Tray' }]).length, 1);
+assert.equal(findMatches(byId['paulaner-spezi-zero'], [{ asin: 'T1', price: 21.84, title: 'Paulaner Spezi Zero 0,5L Dose 24er Tray' }]).length, 0);
+assert.equal(findMatches(byId['paulaner-spezi-zero-0-5-l'], [{ asin: 'T2', price: 17.49, title: 'Paulaner Spezi Zero 20 x 0,5 l Glas Mehrweg' }]).length, 0);
 console.log('Neue Regeln ok ✔');
 
 // Liste "Alle Angebote": echte Antwort von Amazon (7UP Zero, nur ein Händler, Überschrift "Einmaliger Kauf")
