@@ -103,7 +103,12 @@
       "forest berries|waldbeere",
       "zero|ohne zucker|zuckerfrei"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B0FKMSGBJT",
+        "auto": true
+      }
+    ]
   },
   {
     "id": "fanta-tutti-frutti-zero",

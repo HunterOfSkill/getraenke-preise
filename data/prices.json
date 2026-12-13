@@ -464,6 +464,33 @@
     }
    ],
    "lastOk": "2026-12-13T06:46:39.375Z"
+  },
+  "amazon:B0FKMSGBJT": {
+   "history": [
+    {
+     "d": "2026-12-13",
+     "p": 22.34
+    }
+   ],
+   "shop": "amazon",
+   "url": "https://www.amazon.de/dp/B0FKMSGBJT",
+   "checked": "2026-12-13T10:53:54.265Z",
+   "status": "ok",
+   "title": "Fanta Waldbeere ohne Zucker Halloween-Edition, Limonade, Dose, 24 x 330 ml",
+   "image": "https://m.media-amazon.com/images/I/81BRebH9YnL._SL1500_.jpg",
+   "price": 22.34,
+   "shipping": 0,
+   "total": 22.34,
+   "seller": "Amazon",
+   "sellers": [
+    {
+     "price": 22.34,
+     "shipping": 0,
+     "total": 22.34,
+     "seller": "Amazon"
+    }
+   ],
+   "lastOk": "2026-12-13T10:53:54.265Z"
   }
  },
  "drinks": {
@@ -504,8 +531,20 @@
    "image": "images/coca-cola-vanilla.jpg"
   },
   "fanta-forest-berries-zero": {
-   "history": [],
-   "best": null,
+   "history": [
+    {
+     "d": "2026-12-13",
+     "p": 22.34
+    }
+   ],
+   "best": {
+    "key": "amazon:B0FKMSGBJT",
+    "total": 22.34,
+    "shop": "amazon",
+    "seller": "Amazon",
+    "fresh": true,
+    "lastOk": "2026-12-13T10:53:54.265Z"
+   },
    "liters": 7.92,
    "image": "images/fanta-forest-berries-zero.jpg"
   },
@@ -676,6 +715,12 @@
    },
    "liters": 7.92,
    "image": "images/spezi-zero.jpg"
+  },
+  "coca-cola-zero-vanille": {
+   "history": [],
+   "best": null,
+   "liters": 7.92,
+   "image": "images/coca-cola-zero-vanille.jpg"
   }
  },
  "suggestions": [
@@ -689,9 +734,9 @@
    "found": "2026-12-13"
   }
  ],
- "updated": "2026-12-13T06:47:20.323Z",
+ "updated": "2026-12-13T10:53:58.876Z",
  "lastRun": {
-  "at": "2026-12-13T06:47:20.323Z",
+  "at": "2026-12-13T10:53:58.876Z",
   "blocked": 0
  },
  "searchTried": {
@@ -706,6 +751,8 @@
   "7up-zero": "2026-12-13",
   "coca-cola-zero": "2026-12-13",
   "schwip-schwap-zero-orange": "2026-12-13",
-  "spezi-zero": "2026-12-13"
+  "spezi-zero": "2026-12-13",
+  "coca-cola-zero-vanille": "2026-12-13",
+  "fanta-forest-berries-zero": "2026-12-13"
  }
 }
