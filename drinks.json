@@ -223,7 +223,8 @@
     "exclude": [
       "pepsi"
     ],
-    "offers": []
+    "offers": [],
+    "hideUntilFound": true
   },
   {
     "id": "spezi-zero",
