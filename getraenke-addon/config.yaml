@@ -1,5 +1,5 @@
 name: Getränke-Preise
-version: "1.0.0"
+version: "1.0.1"
 slug: getraenke_preise
 description: Holt jeden Morgen die Getränkepreise von Amazon und lädt sie zur Getränke-App hoch.
 url: https://github.com/HunterOfSkill/getraenke-preise
