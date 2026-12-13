@@ -301,22 +301,18 @@
     ]
   },
   {
-    "id": "veltins-remix-cola-orange",
-    "name": "Veltins Remix Cola-Orange",
+    "id": "veltins-remix-cola-orange-zero",
+    "name": "Veltins Remix Cola-Orange Zero",
     "size": "24 x 0,33 l",
-    "image": "images/veltins-remix-cola-orange.jpg",
-    "ref": "VELTINS Remix Cola-Orange Alkoholfrei, EINWEG (24 x 0,33 l Dose) – Cola-Orangen-Limonade",
-    "search": "Veltins Remix Cola-Orange 24 x 0,33 l Dose",
+    "ref": "VELTINS Remix Cola-Orange Zero, EINWEG (24 x 0,33 l Dose)",
+    "search": "Veltins Remix Cola-Orange Zero Dose 24 x 0,33 l",
     "match": [
       "veltins",
       "remix",
-      "cola orange"
+      "cola orange",
+      "zero|ohne zucker|zuckerfrei"
     ],
-    "offers": [
-      {
-        "url": "https://www.amazon.de/dp/B0GQCG6X59",
-        "auto": true
-      }
-    ]
+    "offers": [],
+    "hideUntilFound": true
   }
 ]

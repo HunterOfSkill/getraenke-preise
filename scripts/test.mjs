@@ -35,7 +35,7 @@ const drinks = JSON.parse(fs.readFileSync(new URL('../drinks.json', import.meta.
 const T = {
   'fanta-tutti-frutti-zero': 'Fanta Tutti Frutti ohne zucker, Limonade, Einweg Dose, 24 x 330 ml',
   'sprite-zero': 'Sprite Zero Sugar, Limonade ohne Zucker, Einweg Dosen, 24 x 330 ml',
-  'veltins-remix-cola-orange': 'VELTINS Remix Cola-Orange Alkoholfrei, EINWEG (24 x 0,33 l Dose) – Cola-Orangen-Limonade',
+  'veltins-remix-cola-orange-zero': 'VELTINS Remix Cola-Orange Zero, EINWEG (24 x 0,33 l Dose)',
   'fanta-forest-berries-zero': 'Fanta Forest Berries Zero Sugar, Limonade, Einweg Dose, 24 x 330 ml',
   'coca-cola-zero-vanille': 'Coca-Cola - Zero - Vanille - Dose - 24 x 0,33 l',
   'coca-cola-vanilla': 'Coca-Cola Vanilla, koffeinhaltiger Softdrink, Einweg Dose, 24 x 330 ml',
@@ -93,6 +93,10 @@ assert.deepEqual(parseSize('Paulaner Spezi Zero 0,5L Dose 24er Tray'), { count: 
 assert.equal(findMatches(byId['paulaner-spezi-zero-0-5-l'], [{ asin: 'T1', price: 21.84, title: 'Paulaner Spezi Zero 0,5L Dose 24er Tray' }]).length, 1);
 assert.equal(findMatches(byId['paulaner-spezi-zero'], [{ asin: 'T1', price: 21.84, title: 'Paulaner Spezi Zero 0,5L Dose 24er Tray' }]).length, 0);
 assert.equal(findMatches(byId['paulaner-spezi-zero-0-5-l'], [{ asin: 'T2', price: 17.49, title: 'Paulaner Spezi Zero 20 x 0,5 l Glas Mehrweg' }]).length, 0);
+// Veltins nur als Zero: die normale Remix (mit Zucker) zählt nicht mehr
+assert.equal(findMatches(byId['veltins-remix-cola-orange-zero'], [{ asin: 'V1', price: 12.99,
+  title: 'VELTINS Remix Cola-Orange Alkoholfrei, EINWEG (24 x 0,33 l Dose) – Cola-Orangen-Limonade mit deutlich mehr Fruchtsaft, 0,0% Alkohol – fruchtig-spritzig im nostalgischen Retro-Design' }]).length, 0);
+assert.equal(findMatches(byId['veltins-remix-cola-orange-zero'], [{ asin: 'V2', price: 13.99, title: 'VELTINS Remix Cola-Orange ohne Zucker, EINWEG (24 x 0,33 l Dose)' }]).length, 1);
 console.log('Neue Regeln ok ✔');
 
 // Liste "Alle Angebote": echte Antwort von Amazon (7UP Zero, nur ein Händler, Überschrift "Einmaliger Kauf")
@@ -153,7 +157,7 @@ console.log('Ersatzsuche ok ✔');
     'Coca-Cola Zero Sugar PET-Flasche 24 x 0,33 l', 'Coca-Cola Zero 24 x 330 ml Glas']) {
     assert.equal(findMatches(zero, [r(t)]).length, 0, t);
   }
-  assert.equal(findMatches(byId['veltins-remix-cola-orange'], [r('VELTINS Remix Cola-Orange 24 x 0,33 l Flasche')]).length, 0);
+  assert.equal(findMatches(byId['veltins-remix-cola-orange-zero'], [r('VELTINS Remix Cola-Orange Zero 24 x 0,33 l Flasche')]).length, 0);
   // Pfanner gibt es im Karton – dort gilt die Dosen-Regel nicht
   assert.equal(findMatches(byId['pfanner-eistee-pfirsich-zero'], [r('Pfanner Eistee Pfirsich Zero 8 x 750 ml Karton')]).length, 1);
   console.log('Dosen statt Flaschen ok ✔');
