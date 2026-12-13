@@ -97,10 +97,11 @@
     "size": "24 x 0,33 l",
     "image": "images/fanta-forest-berries-zero.jpg",
     "ref": "Fanta Forest Berries Zero Sugar, Limonade, Einweg Dose, 24 x 330 ml",
-    "search": "Fanta Forest Berries Zero",
+    "search": "Fanta Waldbeere ohne Zucker Dose 24 x 330 ml",
     "match": [
       "fanta",
-      "forest berries"
+      "forest berries|waldbeere",
+      "zero|ohne zucker|zuckerfrei"
     ],
     "offers": []
   },

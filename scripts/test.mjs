@@ -84,6 +84,9 @@ assert.deepEqual(cola.map((r) => r.asin), ['ORIGINAL', 'B086X52GJ1']);
 assert.deepEqual(findMatches(byId['sprite-zero'], [{ asin: 'N1', price: null, title: T['sprite-zero'] }], { cheaperThan: 25 }), []);
 // Gespeicherter Artikelname (ref) stimmt mit den Screenshot-Titeln überein
 for (const d of drinks) assert.equal(d.ref, T[d.id], `ref von ${d.id}`);
+// Waldbeere = Forest Berries (laut Nutzer dieselbe Sorte), aber nur ohne Zucker
+assert.equal(findMatches(byId['fanta-forest-berries-zero'], [{ asin: 'W1', price: 22.34, title: 'Fanta Waldbeere ohne Zucker Halloween-Edition, Limonade, Dose, 24 x 330 ml' }]).length, 1);
+assert.equal(findMatches(byId['fanta-forest-berries-zero'], [{ asin: 'W2', price: 19.99, title: 'Fanta Waldbeere, Limonade, Dose, 24 x 330 ml' }]).length, 0);
 console.log('Neue Regeln ok ✔');
 
 // Liste "Alle Angebote": echte Antwort von Amazon (7UP Zero, nur ein Händler, Überschrift "Einmaliger Kauf")
