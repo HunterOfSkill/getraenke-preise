@@ -342,22 +342,24 @@
   },
   {
     "id": "sonstiges-1",
-    "name": "Kaustangen für Hunde",
+    "name": "Kaustangen Ente",
     "extra": true,
     "offers": [
       {
         "url": "https://www.amazon.de/dp/B0H8VLLHZL"
       }
-    ]
+    ],
+    "size": "840 g"
   },
   {
     "id": "sonstiges-2",
-    "name": "Kaustangen für Hunde",
+    "name": "Kaustangen Huhn",
     "extra": true,
     "offers": [
       {
         "url": "https://www.amazon.de/dp/B0H8V4KCP7"
       }
-    ]
+    ],
+    "size": "840 g"
   }
 ]
