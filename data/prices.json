@@ -867,6 +867,63 @@
     }
    ],
    "lastOk": "2026-12-14T21:05:28.029Z"
+  },
+  "amazon:B08YLBPWBT": {
+   "history": [
+    {
+     "d": "2026-12-15",
+     "p": 45.78
+    }
+   ],
+   "since": "2026-12-14T23:13:14.274Z",
+   "shop": "amazon",
+   "url": "https://www.amazon.de/dp/B08YLBPWBT",
+   "checked": "2026-12-14T23:13:14.274Z",
+   "status": "ok",
+   "title": "7 UP Zitronen- und Limetten-Null-Erfrischung, zuckerfrei und kalorienfrei, 24 x 330 ml Dosen, insgesamt 7,92 l, Limon Zero",
+   "image": "https://m.media-amazon.com/images/I/716jp6KE7TL._SL1500_.jpg",
+   "price": 45.78,
+   "shipping": null,
+   "total": 45.78,
+   "seller": "MADALO DE",
+   "sellers": [
+    {
+     "price": 27.02,
+     "shipping": null,
+     "total": 27.02,
+     "seller": "Looksogood-eu (60 % positiv)"
+    },
+    {
+     "price": 32.44,
+     "shipping": null,
+     "total": 32.44,
+     "seller": "Johann Lizenberger´s Fair Trade (63 % positiv)"
+    },
+    {
+     "price": 37.97,
+     "shipping": null,
+     "total": 37.97,
+     "seller": "LOGAN MALL (47 % positiv)"
+    },
+    {
+     "price": 45.78,
+     "shipping": null,
+     "total": 45.78,
+     "seller": "MADALO DE"
+    },
+    {
+     "price": 54.33,
+     "shipping": null,
+     "total": 54.33,
+     "seller": "Sedovin S.L. (67 % positiv)"
+    }
+   ],
+   "lastOk": "2026-12-14T23:13:14.274Z",
+   "cheapest": {
+    "total": 27.02,
+    "seller": "Looksogood-eu (60 % positiv)",
+    "shipUnknown": true
+   }
   }
  },
  "drinks": {
@@ -881,20 +938,29 @@
      "d": "2026-12-14",
      "p": 18.9,
      "u": 1
+    },
+    {
+     "d": "2026-12-15",
+     "p": 45.78
     }
    ],
    "best": {
-    "key": "amazon:B0G5PPHWCZ",
-    "total": 18.9,
+    "key": "amazon:B08YLBPWBT",
+    "total": 45.78,
     "shop": "amazon",
-    "seller": "Looksogood-eu (60 % positiv)",
+    "seller": "MADALO DE",
     "fresh": true,
-    "lastOk": "2026-12-14T21:01:30.123Z",
-    "untrusted": true,
+    "lastOk": "2026-12-14T23:13:14.274Z",
     "shipUnknown": true
    },
    "liters": 7.92,
-   "image": "images/7up-zero.jpg"
+   "image": "images/7up-zero.jpg",
+   "cheaper": {
+    "key": "amazon:B0G5PPHWCZ",
+    "total": 18.9,
+    "seller": "Looksogood-eu (60 % positiv)",
+    "shipUnknown": true
+   }
   },
   "coca-cola-vanilla": {
    "history": [
@@ -904,6 +970,10 @@
     },
     {
      "d": "2026-12-14",
+     "p": 16.99
+    },
+    {
+     "d": "2026-12-15",
      "p": 16.99
     }
    ],
@@ -927,6 +997,10 @@
     {
      "d": "2026-12-14",
      "p": 22.34
+    },
+    {
+     "d": "2026-12-15",
+     "p": 22.34
     }
    ],
    "best": {
@@ -949,6 +1023,10 @@
     {
      "d": "2026-12-14",
      "p": 15.15
+    },
+    {
+     "d": "2026-12-15",
+     "p": 15.15
     }
    ],
    "best": {
@@ -970,6 +1048,10 @@
     },
     {
      "d": "2026-12-14",
+     "p": 23.76
+    },
+    {
+     "d": "2026-12-15",
      "p": 23.76
     }
    ],
@@ -999,6 +1081,10 @@
     {
      "d": "2026-12-14",
      "p": 16.39
+    },
+    {
+     "d": "2026-12-15",
+     "p": 16.39
     }
    ],
    "best": {
@@ -1020,6 +1106,10 @@
     },
     {
      "d": "2026-12-14",
+     "p": 22.8
+    },
+    {
+     "d": "2026-12-15",
      "p": 22.8
     }
    ],
@@ -1043,6 +1133,10 @@
     {
      "d": "2026-12-14",
      "p": 9.52
+    },
+    {
+     "d": "2026-12-15",
+     "p": 9.52
     }
    ],
    "best": {
@@ -1065,6 +1159,10 @@
     {
      "d": "2026-12-14",
      "p": 23.76
+    },
+    {
+     "d": "2026-12-15",
+     "p": 23.76
     }
    ],
    "best": {
@@ -1086,6 +1184,10 @@
     },
     {
      "d": "2026-12-14",
+     "p": 15.99
+    },
+    {
+     "d": "2026-12-15",
      "p": 15.99
     }
    ],
@@ -1115,6 +1217,10 @@
     {
      "d": "2026-12-14",
      "p": 20.4
+    },
+    {
+     "d": "2026-12-15",
+     "p": 20.4
     }
    ],
    "best": {
@@ -1143,6 +1249,10 @@
     {
      "d": "2026-12-14",
      "p": 30
+    },
+    {
+     "d": "2026-12-15",
+     "p": 30
     }
    ],
    "best": {
@@ -1163,9 +1273,9 @@
    "image": null
   }
  },
- "updated": "2026-12-14T21:07:16.478Z",
+ "updated": "2026-12-14T23:13:19.819Z",
  "lastRun": {
-  "at": "2026-12-14T21:07:16.478Z",
+  "at": "2026-12-14T23:13:19.819Z",
   "blocked": 0
  },
  "searchTried": {
@@ -1179,27 +1289,27 @@
   "veltins-remix-cola-orange": "2026-12-13",
   "7up-zero": "2026-12-13",
   "coca-cola-zero": "2026-12-13",
-  "schwip-schwap-zero-orange": "2026-12-14",
+  "schwip-schwap-zero-orange": "2026-12-15",
   "spezi-zero": "2026-12-13",
-  "coca-cola-zero-vanille": "2026-12-14",
+  "coca-cola-zero-vanille": "2026-12-15",
   "fanta-forest-berries-zero": "2026-12-13",
   "paulaner-spezi-zero-0-5-l": "2026-12-13",
-  "veltins-remix-cola-orange-zero": "2026-12-14"
+  "veltins-remix-cola-orange-zero": "2026-12-15"
  },
  "altSearched": {
-  "7up-zero": "2026-12-14",
-  "coca-cola-vanilla": "2026-12-14",
-  "coca-cola-zero": "2026-12-14",
-  "fanta-forest-berries-zero": "2026-12-14",
-  "fanta-tutti-frutti-zero": "2026-12-14",
-  "fanta-zero-orange": "2026-12-14",
-  "lipton-ice-tea-sparkling-zitrone-zero": "2026-12-14",
-  "paulaner-spezi-zero": "2026-12-14",
-  "pfanner-eistee-pfirsich-zero": "2026-12-14",
-  "spezi-zero": "2026-12-14",
-  "sprite-zero": "2026-12-14",
+  "7up-zero": "2026-12-15",
+  "coca-cola-vanilla": "2026-12-15",
+  "coca-cola-zero": "2026-12-15",
+  "fanta-forest-berries-zero": "2026-12-15",
+  "fanta-tutti-frutti-zero": "2026-12-15",
+  "fanta-zero-orange": "2026-12-15",
+  "lipton-ice-tea-sparkling-zitrone-zero": "2026-12-15",
+  "paulaner-spezi-zero": "2026-12-15",
+  "pfanner-eistee-pfirsich-zero": "2026-12-15",
+  "spezi-zero": "2026-12-15",
+  "sprite-zero": "2026-12-15",
   "veltins-remix-cola-orange": "2026-12-13",
-  "paulaner-spezi-zero-0-5-l": "2026-12-14"
+  "paulaner-spezi-zero-0-5-l": "2026-12-15"
  },
  "dropped": {},
  "rules": 3,
