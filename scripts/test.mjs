@@ -107,7 +107,7 @@ assert.deepEqual(parseAod(aodReal), [{ price: 18.9, shipping: null, total: 18.9,
 const aodOffer = (heading, price, seller, ship) => `<div id="aod-offer"><div id="aod-offer-heading"><span>${heading}</span></div>
   <span class="a-price apex-pricetopay-value"><span class="a-offscreen"> </span><span aria-hidden="true"><span class="a-price-whole">${price.split(',')[0]}<span class="a-price-decimal">,</span></span><span class="a-price-fraction">${price.split(',')[1]}</span></span></span>
   <div id="aod-offer-soldBy"><div class="a-col-right"><a>${seller}</a><span>(1.234 Bewertungen) 98 % positiv</span></div></div>
-  <span data-csa-c-delivery-price="${ship}"></span></div>`;
+  <span data-csa-c-delivery-price="${ship}" data-csa-c-delivery-time="Freitag, 18. Dezember"></span></div>`;
 const aodMix = parseAod(`<div id="aod-offer-list">${aodOffer('Einmaliger Kauf', '22,50', 'Getränke Müller', '4,99 €')}${aodOffer('Spar-Abo', '19,00', 'Amazon', 'GRATIS')}${aodOffer('Gebraucht – Wie neu', '15,00', 'Resteposten', 'GRATIS')}${aodOffer('Neu', '23,90', 'Lieferfrucht', 'GRATIS')}</div>`);
 assert.deepEqual(aodMix.map((o) => `${o.seller} ${o.total}`), ['Lieferfrucht 23.9', 'Getränke Müller 27.49']);
 // "a|b" in den Suchwörtern
@@ -116,8 +116,12 @@ assert.equal(findMatches({ name: 'X', size: '24 x 0,33 l', match: ['fanta', 'for
 // Hauptangebot von Amazon: Name ohne Link, daneben der Link "Rücknahmerichtlinien"
 const aodAmazon = parseAod(`<div id="aod-pinned-offer"><span class="a-price apex-pricetopay-value"><span class="a-offscreen">23,76 €</span></span>
   <div id="aod-offer-soldBy"><div class="a-col-left"><span>Verkäufer</span></div><div class="a-col-right"><span class="a-size-small a-color-base">Amazon</span>
-  <a href="/gp/help/customer/display.html?nodeId=GKM69DUUYKQWKWX7">Rücknahmerichtlinien</a></div></div></div>`);
+  <a href="/gp/help/customer/display.html?nodeId=GKM69DUUYKQWKWX7">Rücknahmerichtlinien</a></div></div>
+  <span data-csa-c-delivery-price="GRATIS" data-csa-c-delivery-time="Mittwoch, 16. Dezember"></span></div>`);
 assert.deepEqual(aodAmazon.map((o) => o.seller), ['Amazon']);
+// Ohne Liefertermin kann man nicht bestellen -> zählt nicht
+assert.deepEqual(parseAod(`<div id="aod-offer-list">${aodOffer('Einmaliger Kauf', '22,50', 'Getränke Müller', '4,99 €')
+  .replace(' data-csa-c-delivery-time="Freitag, 18. Dezember"', '')}</div>`), []);
 console.log('Alle-Angebote-Liste ok ✔');
 
 // lib.mjs wird auch von der App im Browser geladen: dort gehen keine Node-Pakete
@@ -138,6 +142,10 @@ assert.deepEqual(fx('cola-zero', { prime: true }).map((o) => [o.seller, o.price,
 assert.deepEqual(fx('cola-vanilla', { prime: true }).map((o) => [o.seller, o.shipping, !!o.fba]), [['Amazon', 0, true], ['IremVI (83 % positiv)', null, false]]);
 assert.deepEqual(fx('cola-vanilla').map((o) => [o.seller, o.shipping]), [['Amazon', null], ['IremVI (83 % positiv)', null]]);
 assert.equal(fx('7up').length, 1);
+// Amazon selbst steht in der Liste (15,99 €), aber ohne Liefertermin – auf dem Handy gibt es das Angebot nicht
+const ohneTermin = fx('cola-zero-ohne-termin', { prime: true });
+assert.ok(!ohneTermin.some((o) => o.seller === 'Amazon'), 'Amazon-Angebot ohne Liefertermin darf nicht zählen');
+assert.deepEqual(ohneTermin.slice(0, 2).map((o) => [o.seller, o.total]), [['Shishamour (62 % positiv)', 24.9], ['Good4 you (62 % positiv)', 25.2]]);
 console.log('Echte Angebotslisten ok ✔');
 
 // Ersatzsuche nur für automatisch gefundene Links, die seit Tagen keinen Preis liefern

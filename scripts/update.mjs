@@ -47,9 +47,12 @@ delete data.suggestions; // früher Vorschläge zum Übernehmen – jetzt wird a
 // Gesucht wird dabei nicht zusätzlich. Hat Amazon zuletzt blockiert, pausiert das (Captchas werden nie umgangen).
 const startedAt = new Date().toISOString();
 const PAUSE_HOURS = 6;
-const refresh = newOnly && !only && refreshDue({
+// Ändert sich, wie die Angebote gelesen werden, ruft der nächste Lauf einmal alles neu ab (auch nachts)
+const PARSER = 2; // 2: Angebote ohne Liefertermin zählen nicht
+const paused = !!data.pauseUntil && Date.now() < Date.parse(data.pauseUntil);
+const refresh = newOnly && !only && !paused && (data.parser !== PARSER || refreshDue({
   lastRefresh: data.lastRefresh, pauseUntil: data.pauseUntil, every: Number(config.preiseAlleMinuten ?? 60),
-});
+}));
 const quick = newOnly && !refresh; // nur neu eingetragene Getränke/Links
 
 // Welche Getränke werden in diesem Lauf bearbeitet?
@@ -60,7 +63,7 @@ const needsWork = (d) => {
 const altDue = (d) => (d.offers || []).length > 0 && (forceSearch || data.altSearched[d.id] !== day);
 const targets = new Set(drinks.filter((d) => (!only || d.id === only) && (!quick || rulesChanged || needsWork(d) || altDue(d))).map((d) => d.id));
 if (quick && !targets.size) process.exit(3); // nichts zu tun
-if (refresh) log('⏱ Tagsüber-Aktualisierung: alle Preise neu abrufen');
+if (refresh) log(data.parser !== PARSER ? '⏱ Neue Leseregel: alle Preise einmal neu abrufen' : '⏱ Tagsüber-Aktualisierung: alle Preise neu abrufen');
 
 // ---------- Browser ----------
 const { chromium } = await import('playwright');
@@ -156,10 +159,7 @@ async function scrapeAmazon(asin) {
       via = 'nur Hauptangebot';
     }
   }
-  if (DEBUG_ASINS.has(asin)) {
-    await saveAsinDebug(asin, $, ajaxHtml, offers, buybox, buyboxSeller);
-    await saveShippingDebug(ajaxHtml);
-  }
+  if (DEBUG_ASINS.has(asin)) await saveAsinDebug(asin, $, ajaxHtml, offers, buybox, buyboxSeller);
   if (!title && !offers.length) return { status: 'error', error: 'Seite nicht erkannt' };
   if (!offers.length) return { status: 'unavailable', title, image };
   return { status: 'ok', title, image, offers, via };
@@ -177,25 +177,6 @@ async function saveAsinDebug(asin, $, ajaxHtml, offers, buybox, buyboxSeller) {
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, `<!-- ${asin} ${new Date().toISOString()} | Produktseite: -->\n${box.slice(0, 300000)}\n<!-- Alle Angebote: -->\n${ajaxHtml.slice(0, 300000)}\n`);
   log(`  [Fehlersuche] Seite gespeichert: data/debug/${asin}.html`);
-}
-
-// Fehlersuche: einmal die Versandkosten-Seite eines Händlers speichern, der selbst verschickt
-async function saveShippingDebug(ajaxHtml) {
-  const file = path.join(ROOT, 'data', 'debug', 'versandkosten.html');
-  if (await fs.access(file).then(() => true, () => false)) return;
-  const $a = cheerio.load(ajaxHtml);
-  const href = $a('a[href*="sshmPath=shipping-rates"]').first().attr('href');
-  if (!href) return;
-  try {
-    const r = await context.request.get(new URL(href, 'https://www.amazon.de').href, { timeout: 30000 });
-    const html = await r.text();
-    if (isBlocked(html)) return;
-    const $s = cheerio.load(html);
-    const main = $s.html($s('#aag_shipping, #shipping-rates, #aag_detailsAbout, #a-page').first()) || html;
-    await fs.mkdir(path.dirname(file), { recursive: true });
-    await fs.writeFile(file, `<!-- ${href} ${new Date().toISOString()} -->\n${main.slice(0, 400000)}\n`);
-    log('  [Fehlersuche] Versandkosten-Seite gespeichert: data/debug/versandkosten.html');
-  } catch (e) { log('  [Fehlersuche] Versandkosten-Seite nicht geladen:', e.message.split('\n')[0]); }
 }
 
 // Einmal pro Lauf den Teil "Alle Angebote" speichern, falls er nicht gelesen werden konnte
@@ -497,6 +478,7 @@ for (const [asin, when] of Object.entries(data.dropped)) if (Date.parse(day) - D
 if (!only) data.rules = RULES;
 if ((!only && !newOnly) || okCount) data.updated = new Date().toISOString();
 if (!only && !quick) data.lastRefresh = startedAt; // alle Preise abgerufen (morgens oder tagsüber)
+if (!only && !quick && okCount && !blockedCount) data.parser = PARSER;
 if (blockedCount) {
   data.pauseUntil = new Date(Date.now() + PAUSE_HOURS * 3600e3).toISOString();
   log(`⏸ Abfrage blockiert – stündliche Aktualisierung pausiert bis ${new Date(data.pauseUntil).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' })} Uhr`);

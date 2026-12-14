@@ -4,6 +4,5 @@
   "plz": "68753",
   "minBewertung": 80,
   "prime": true,
-  "preiseAlleMinuten": 60,
-  "debugAsins": ["B01CFWDOZS"]
+  "preiseAlleMinuten": 60
 }

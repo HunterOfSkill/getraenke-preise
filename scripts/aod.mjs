@@ -14,6 +14,9 @@ export function parseAod(html, { prime = false } = {}) {
     // Überschrift ist z. B. "Einmaliger Kauf", "Neu", "Spar-Abo" oder "Gebraucht – Sehr gut"
     const heading = e.find('#aod-offer-heading').first().text().replace(/\s+/g, ' ').trim();
     if (/gebraucht|used|überholt|refurb|b-ware|spar-abo|\babo\b|subscribe/i.test(heading)) return;
+    // Ohne Liefertermin kann man das Angebot gerade nicht bestellen: Amazon führt es dann noch in der
+    // Liste, verkauft es aber nicht (so bei Amazon selbst für 13,59–15,99 €, wenn ausverkauft).
+    if (!e.find('[data-csa-c-delivery-time]').toArray().some((x) => ($(x).attr('data-csa-c-delivery-time') || '').trim())) return;
     const price = priceFrom($, e.find('.a-price.apex-pricetopay-value').first())
       ?? priceFrom($, e.find('.a-price:not(.a-text-price)').first());
     if (price == null) return;
