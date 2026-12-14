@@ -102,7 +102,8 @@ console.log('Neue Regeln ok ✔');
 // Liste "Alle Angebote": echte Antwort von Amazon (7UP Zero, nur ein Händler, Überschrift "Einmaliger Kauf")
 import { parseAod } from './aod.mjs';
 const aodReal = fs.readFileSync(new URL('./fixtures/alle-angebote-7up.html', import.meta.url), 'utf8');
-assert.deepEqual(parseAod(aodReal), [{ price: 18.9, shipping: 0, total: 18.9, seller: 'Looksogood-eu (60 % positiv)' }]);
+// "GRATIS Lieferung für qualifizierte Erstbestellung" gilt nur für Neukunden: Der Händler verschickt selbst -> Versand unbekannt
+assert.deepEqual(parseAod(aodReal), [{ price: 18.9, shipping: null, total: 18.9, seller: 'Looksogood-eu (60 % positiv)' }]);
 const aodOffer = (heading, price, seller, ship) => `<div id="aod-offer"><div id="aod-offer-heading"><span>${heading}</span></div>
   <span class="a-price apex-pricetopay-value"><span class="a-offscreen"> </span><span aria-hidden="true"><span class="a-price-whole">${price.split(',')[0]}<span class="a-price-decimal">,</span></span><span class="a-price-fraction">${price.split(',')[1]}</span></span></span>
   <div id="aod-offer-soldBy"><div class="a-col-right"><a>${seller}</a><span>(1.234 Bewertungen) 98 % positiv</span></div></div>
@@ -125,13 +126,17 @@ assert.ok(!/^\s*import\s[^;]*from\s+['"][^./]/m.test(libSrc), 'lib.mjs darf kein
 console.log('Browser-tauglich ✔');
 
 // Echte Antworten mit Hauptangebot (Amazon selbst bzw. Händler) und mehreren Verkäufern
-const fx = (name) => parseAod(fs.readFileSync(new URL(`./fixtures/alle-angebote-${name}.html`, import.meta.url), 'utf8'));
+const fx = (name, opts) => parseAod(fs.readFileSync(new URL(`./fixtures/alle-angebote-${name}.html`, import.meta.url), 'utf8'), opts);
 assert.deepEqual(fx('cola-vanilla').map((o) => [o.seller, o.total]), [['Amazon', 17.99], ['IremVI (83 % positiv)', 33.99]]);
-assert.deepEqual(fx('cola-zero').map((o) => [o.seller, o.price, o.shipping, o.total]), [
-  ['Shishamour (62 % positiv)', 24.9, 0, 24.9], ['Good4 you (62 % positiv)', 25.2, 0, 25.2],
-  ['Getränkeland Online (77 % positiv)', 29.86, 0, 29.86], ['Italian Delivery SRL (37 % positiv)', 31.6, 0, 31.6],
-  ['Looksogood-eu (60 % positiv)', 18.6, 15.99, 34.59], ['B.L.K (69 % positiv)', 36.13, 0, 36.13],
+// Versand: "GRATIS … für qualifizierte Erstbestellung" -> unbekannt (null), echtes "GRATIS" -> 0, Betrag -> Betrag
+assert.deepEqual(fx('cola-zero', { prime: true }).map((o) => [o.seller, o.price, o.shipping, o.total]), [
+  ['Shishamour (62 % positiv)', 24.9, null, 24.9], ['Good4 you (62 % positiv)', 25.2, null, 25.2],
+  ['Getränkeland Online (77 % positiv)', 29.86, null, 29.86], ['Italian Delivery SRL (37 % positiv)', 31.6, 0, 31.6],
+  ['Looksogood-eu (60 % positiv)', 18.6, 15.99, 34.59], ['B.L.K (69 % positiv)', 36.13, null, 36.13],
 ]);
+// Von Amazon verschickt: mit Prime gratis, ohne Prime unbekannt (hängt vom Bestellwert ab)
+assert.deepEqual(fx('cola-vanilla', { prime: true }).map((o) => [o.seller, o.shipping, !!o.fba]), [['Amazon', 0, true], ['IremVI (83 % positiv)', null, false]]);
+assert.deepEqual(fx('cola-vanilla').map((o) => [o.seller, o.shipping]), [['Amazon', null], ['IremVI (83 % positiv)', null]]);
 assert.equal(fx('7up').length, 1);
 console.log('Echte Angebotslisten ok ✔');
 
@@ -287,4 +292,16 @@ import { berlinHour, refreshDue } from './lib.mjs';
   assert.equal(refreshDue({ now: at('2026-12-14T21:59:00Z') }), true);  // 22:59 Uhr
   assert.equal(refreshDue({ now: at('2026-12-14T22:00:00Z') }), false); // 23 Uhr: Nachtruhe
   console.log('Stündliche Aktualisierung ok ✔');
+}
+
+// Günstigerer, schlecht bewerteter Händler: merkt sich, dass noch Versand dazukommt
+{
+  const { applyTrust } = await import('./lib.mjs');
+  const r = applyTrust({ sellers: [
+    { seller: 'Shishamour (62 % positiv)', price: 24.9, shipping: null, total: 24.9 },
+    { seller: 'Infinity Commerce s.r.o (83 % positiv)', price: 28.9, shipping: null, total: 28.9 },
+  ] });
+  assert.equal(r.seller, 'Infinity Commerce s.r.o (83 % positiv)'); assert.equal(r.shipping, null);
+  assert.deepEqual(r.cheapest, { total: 24.9, seller: 'Shishamour (62 % positiv)', shipUnknown: true });
+  console.log('Versand bei Prime ok ✔');
 }

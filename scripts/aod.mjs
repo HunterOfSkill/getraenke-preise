@@ -2,8 +2,11 @@
 import * as cheerio from 'cheerio';
 import { priceFrom, parseEuro, parsePrice, round2, dedupeName } from './lib.mjs';
 
-// Neuware als Einmalkauf, Preis + Versand, Verkäufer
-export function parseAod(html) {
+// Neuware als Einmalkauf, Preis + Versand, Verkäufer.
+// Der Pi ist bei Amazon nicht angemeldet und bekommt "GRATIS Lieferung für qualifizierte Erstbestellung"
+// angezeigt. Für ein normales Konto stimmt das nicht: Mit Prime ist der Versand gratis, wenn Amazon
+// verschickt; verschickt der Händler selbst, kostet er etwas (Betrag unbekannt -> shipping: null).
+export function parseAod(html, { prime = false } = {}) {
   const $ = cheerio.load(html);
   const out = [];
   $('#aod-pinned-offer, #aod-offer').each((_, el) => {
@@ -23,9 +26,16 @@ export function parseAod(html) {
       .map((x) => $(x).text().replace(/\s+/g, ' ').trim()).find((t) => t && !noName.test(t)) || '');
     const positive = (sold.text().match(/(\d+)\s*%\s*positiv/i) || [])[1];
     if (seller && positive && +positive < 90) seller += ` (${positive} % positiv)`;
-    const dp = e.find('[data-csa-c-delivery-price]').first().attr('data-csa-c-delivery-price') || '';
-    const shipping = !dp || /gratis|kostenlos|free/i.test(dp) ? 0 : (parseEuro(dp) ?? parsePrice(dp) ?? 0);
-    out.push({ price, shipping, total: round2(price + shipping), seller: seller || 'Amazon' });
+    const del = e.find('[data-csa-c-delivery-price]').first();
+    const dp = del.attr('data-csa-c-delivery-price') || '';
+    const firstOrderOnly = /erstbestellung/i.test(del.attr('data-csa-c-delivery-condition') || '')
+      || del.attr('data-csa-c-delivery-benefit-program-id') === 'ncp';
+    const shipsFrom = e.find('#aod-offer-shipsFrom').first().text().replace(/\s+/g, ' ').trim().replace(/^versand\s*/i, '');
+    const byAmazon = /^amazon\b/i.test(shipsFrom) || (!shipsFrom && !seller); // von Amazon verschickt
+    let shipping;
+    if (!dp || /gratis|kostenlos|free/i.test(dp)) shipping = firstOrderOnly && !(prime && byAmazon) ? null : 0;
+    else shipping = parseEuro(dp) ?? parsePrice(dp) ?? null;
+    out.push({ price, shipping, total: round2(price + (shipping ?? 0)), seller: seller || 'Amazon', ...(byAmazon ? { fba: true } : {}) });
   });
   const seen = new Set();
   return out

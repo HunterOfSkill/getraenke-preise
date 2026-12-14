@@ -24,6 +24,7 @@ const log = (...a) => console.log(...a);
 
 const config = JSON.parse(await fs.readFile(path.join(ROOT, 'config.json'), 'utf8'));
 const minRating = Number(config.minBewertung ?? 80); // Händler darunter zählen nicht als bester Preis
+const PRIME = config.prime === true; // mit Prime: Versand gratis, wenn Amazon verschickt
 const drinksFile = path.join(ROOT, 'drinks.json');
 const drinks = JSON.parse(await fs.readFile(drinksFile, 'utf8'));
 const dataFile = path.join(ROOT, 'data', 'prices.json');
@@ -141,7 +142,7 @@ async function scrapeAmazon(asin) {
     try {
       const r = await context.request.get(u, { headers: { 'x-requested-with': 'XMLHttpRequest', referer: url }, timeout: 30000 });
       ajaxHtml = await r.text();
-      if (!isBlocked(ajaxHtml)) offers = parseAod(ajaxHtml);
+      if (!isBlocked(ajaxHtml)) offers = parseAod(ajaxHtml, { prime: PRIME });
       if (offers.length) break;
     } catch (e) {
       log('  AOD-Fehler:', e.message.split('\n')[0]);
@@ -150,11 +151,15 @@ async function scrapeAmazon(asin) {
   if (!offers.length) {
     await saveAodDebug(asin, $, ajaxHtml);
     if (buybox != null) {
-      offers = [{ price: buybox, shipping: 0, total: buybox, seller: buyboxSeller || 'Amazon' }];
+      const fromAmazon = /^amazon/i.test(buyboxSeller || 'Amazon');
+      offers = [{ price: buybox, shipping: fromAmazon && PRIME ? 0 : null, total: buybox, seller: buyboxSeller || 'Amazon' }];
       via = 'nur Hauptangebot';
     }
   }
-  if (DEBUG_ASINS.has(asin)) await saveAsinDebug(asin, $, ajaxHtml, offers, buybox, buyboxSeller);
+  if (DEBUG_ASINS.has(asin)) {
+    await saveAsinDebug(asin, $, ajaxHtml, offers, buybox, buyboxSeller);
+    await saveShippingDebug(ajaxHtml);
+  }
   if (!title && !offers.length) return { status: 'error', error: 'Seite nicht erkannt' };
   if (!offers.length) return { status: 'unavailable', title, image };
   return { status: 'ok', title, image, offers, via };
@@ -172,6 +177,25 @@ async function saveAsinDebug(asin, $, ajaxHtml, offers, buybox, buyboxSeller) {
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, `<!-- ${asin} ${new Date().toISOString()} | Produktseite: -->\n${box.slice(0, 300000)}\n<!-- Alle Angebote: -->\n${ajaxHtml.slice(0, 300000)}\n`);
   log(`  [Fehlersuche] Seite gespeichert: data/debug/${asin}.html`);
+}
+
+// Fehlersuche: einmal die Versandkosten-Seite eines Händlers speichern, der selbst verschickt
+async function saveShippingDebug(ajaxHtml) {
+  const file = path.join(ROOT, 'data', 'debug', 'versandkosten.html');
+  if (await fs.access(file).then(() => true, () => false)) return;
+  const $a = cheerio.load(ajaxHtml);
+  const href = $a('a[href*="sshmPath=shipping-rates"]').first().attr('href');
+  if (!href) return;
+  try {
+    const r = await context.request.get(new URL(href, 'https://www.amazon.de').href, { timeout: 30000 });
+    const html = await r.text();
+    if (isBlocked(html)) return;
+    const $s = cheerio.load(html);
+    const main = $s.html($s('#aag_shipping, #shipping-rates, #aag_detailsAbout, #a-page').first()) || html;
+    await fs.mkdir(path.dirname(file), { recursive: true });
+    await fs.writeFile(file, `<!-- ${href} ${new Date().toISOString()} -->\n${main.slice(0, 400000)}\n`);
+    log('  [Fehlersuche] Versandkosten-Seite gespeichert: data/debug/versandkosten.html');
+  } catch (e) { log('  [Fehlersuche] Versandkosten-Seite nicht geladen:', e.message.split('\n')[0]); }
 }
 
 // Einmal pro Lauf den Teil "Alle Angebote" speichern, falls er nicht gelesen werden konnte
@@ -397,7 +421,7 @@ for (const d of drinks) {
       applyTrust(rec, minRating);
       upsertHistory(rec.history, day, rec.total);
       okCount++;
-      log(`  ✓ ${info.shop}: ${rec.total.toFixed(2)} € ${rec.seller ? '(' + rec.seller + ')' : ''}${rec.untrusted ? ' ⚠ nur schlecht bewertete Händler' : ''}` +
+      log(`  ✓ ${info.shop}: ${rec.total.toFixed(2)} €${rec.shipping == null ? ' + Versand' : ''} ${rec.seller ? '(' + rec.seller + ')' : ''}${rec.untrusted ? ' ⚠ nur schlecht bewertete Händler' : ''}` +
         `${rec.cheapest ? ` · günstiger: ${rec.cheapest.total.toFixed(2)} € (${rec.cheapest.seller})` : ''} – ${res.offers.length} Angebot(e)${res.via ? ' [' + res.via + ']' : ''}`);
     } else {
       log(`  ✗ ${info.shop}: ${res.status}${res.error ? ' – ' + res.error : ''}`);
@@ -440,12 +464,14 @@ function computeDrink(d) {
   entry.best = best ? {
     key: best.key, total: best.rec.total, shop: best.rec.shop, seller: best.rec.seller,
     fresh: best.rec.status === 'ok', lastOk: best.rec.lastOk, ...(best.rec.untrusted ? { untrusted: true } : {}),
+    ...(best.rec.shipping == null ? { shipUnknown: true } : {}), // Händler verschickt selbst, Versand kommt dazu
   } : null;
   // Günstiger, aber nur bei schlecht bewerteten Händlern? Dann als Hinweis merken
   let low = null;
   for (const c of cands) {
     const t = c.rec.cheapest?.total ?? c.rec.total, s = c.rec.cheapest?.seller ?? c.rec.seller;
-    if (!low || t < low.total) low = { key: c.key, total: t, seller: s };
+    const unknown = c.rec.cheapest ? !!c.rec.cheapest.shipUnknown : c.rec.shipping == null;
+    if (!low || t < low.total) low = { key: c.key, total: t, seller: s, ...(unknown ? { shipUnknown: true } : {}) };
   }
   if (best && !best.rec.untrusted && low && low.total < best.rec.total - 0.01) entry.cheaper = low;
   else delete entry.cheaper;

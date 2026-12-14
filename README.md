@@ -43,6 +43,9 @@ Nach dem Absenden trägt ein Bot die Änderung ein und schließt das Issue. Der 
   „Getränke-Preise“ installieren. Protokoll im Reiter *Protokoll* des Add-ons.
 - Ohne Home Assistant (normales Raspberry Pi OS): `curl -fsSL https://raw.githubusercontent.com/HunterOfSkill/getraenke-preise/main/pi/setup.sh | bash`
 - **Amazon**: Produktseite + Liste „Alle Angebote“ → günstigster Neuware-Preis inkl. Versand.
+  Der Pi ist nicht angemeldet; Amazon zeigt ihm „GRATIS Lieferung für qualifizierte Erstbestellung“.
+  Deshalb gilt: Verschickt Amazon, ist der Versand mit Prime gratis (`prime` in `config.json`);
+  verschickt der Händler selbst, steht in der App „zzgl. Versand“ (den Betrag zeigt Amazon erst angemeldet).
   Als bester Preis zählen nur Amazon selbst und Händler mit mindestens 80 % positiven Bewertungen
   (`minBewertung` in `config.json`). Ist ein schlechter bewerteter Händler günstiger, steht das als
   Hinweis in der Karte. Gibt es ein Getränk nur bei solchen Händlern, zeigt die Karte den Preis mit ⚠.

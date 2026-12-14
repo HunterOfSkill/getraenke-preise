@@ -103,7 +103,7 @@ async function main() {
 
   // Nachrichten zusammenstellen
   const absolute = (src) => !src ? undefined : /^https?:/.test(src) ? src : site + src.replace(/^\.?\//, '');
-  const where = (best) => `bei ${SHOP_NAMES[best.shop] || best.shop || 'Amazon'}${best.seller && !/^amazon/i.test(best.seller) ? ' (' + sellerName(best.seller) + ')' : ''}`;
+  const where = (best) => `${best.shipUnknown ? '+ Versand ' : ''}bei ${SHOP_NAMES[best.shop] || best.shop || 'Amazon'}${best.seller && !/^amazon/i.test(best.seller) ? ' (' + sellerName(best.seller) + ')' : ''}`;
   const messages = [];
   if (welcome) {
     messages.push({

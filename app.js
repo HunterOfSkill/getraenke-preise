@@ -258,6 +258,7 @@ function card(m) {
     where = `bei <b>${esc(shopName(best.shop))}</b>`;
     if (best.seller && !/^amazon/i.test(best.seller)) where += ` · ${esc(best.seller)}`;
     if (m.perLiter) where += ` · ${eur(m.perLiter)}/l`;
+    if (best.shipUnknown) where += ' · zzgl. Versand';
   }
   let warn = '';
   if (best && !best.fresh) warn = isToday(best.lastOk)
@@ -273,7 +274,7 @@ function card(m) {
   // Günstiger, aber nur bei einem schlecht bewerteten Händler
   const ch = info.cheaper;
   const rating = ch && sellerRating(ch.seller);
-  const cheaper = ch ? `<div class="cheaper">⚠ ${eur(ch.total)} bei ${esc(sellerName(ch.seller))} – ${rating != null ? `nur ${rating} % positive Bewertungen` : 'schlechte Bewertungen'}</div>` : '';
+  const cheaper = ch ? `<div class="cheaper">⚠ ${eur(ch.total)}${ch.shipUnknown ? ' + Versand' : ''} bei ${esc(sellerName(ch.seller))} – ${rating != null ? `nur ${rating} % positive Bewertungen` : 'schlechte Bewertungen'}</div>` : '';
 
   const rows = offers.map((o) => {
     const r = o.rec;
@@ -284,9 +285,11 @@ function card(m) {
     else if (r.status === 'notfound') status = 'Seite nicht gefunden';
     else if (r.status !== 'ok') status = `${isToday(r.lastOk) ? 'gerade' : 'heute'} nicht abrufbar${r.lastOk ? ' · Stand ' + stand(r.lastOk) + (isToday(r.lastOk) ? ' Uhr' : '') : ''}`;
     else if (r.untrusted) status = '⚠ nur Händler mit schlechten Bewertungen';
-    const ship = r?.shipping > 0 ? `inkl. ${eur(r.shipping)} Versand` : r?.shipping === 0 ? 'Versand gratis' : '';
+    // Versand: der Händler verschickt selbst (shipping null) -> kommt noch dazu, Betrag zeigt Amazon
+    const ship = r?.shipping > 0 ? `inkl. ${eur(r.shipping)} Versand` : r?.shipping === 0 ? 'Versand gratis'
+      : r?.status === 'ok' && r.shop === 'amazon' ? 'zzgl. Versand' : '';
     const rest = (r?.sellers || []).filter((s) => !(s.seller === r.seller && s.total === r.total));
-    const others = rest.slice(0, 3).map((s) => `${esc(s.seller)} ${eur(s.total)}`).join(' · ');
+    const others = rest.slice(0, 3).map((s) => `${esc(s.seller)} ${eur(s.total)}${s.shipping == null ? ' + Versand' : ''}`).join(' · ');
     return `<li class="${isBest ? 'best' : ''}">
       <a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(shopName(o.info?.shop))}${r?.seller && o.info?.shop === 'amazon' && !/^amazon/i.test(r.seller) ? ' – ' + esc(r.seller) : ''}</a>
       <span class="p">${eur(r?.total)} ${chgHtml(change(r?.history), true)}</span>
@@ -326,6 +329,7 @@ function card(m) {
     seller = best.seller && !/^amazon/i.test(best.seller) ? sellerName(best.seller) : shopName(best.shop);
     if (best.untrusted) { const r = sellerRating(best.seller); seller = `⚠ ${seller}${r != null ? ` (${r} %)` : ''}`; }
     else if (!best.fresh) seller = `⚠ Stand ${stand(best.lastOk)} · ${seller}`;
+    if (best.shipUnknown) seller = `+ Versand · ${seller}`; // vorne, damit es bei langen Namen nicht abgeschnitten wird
   }
   let short = '';
   if (!best && offers.length) short = '⚠ Noch kein Preis';

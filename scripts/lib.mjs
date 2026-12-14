@@ -253,7 +253,9 @@ export function applyTrust(rec, min = 80) {
   const pick = good || list[0];
   Object.assign(rec, { price: pick.price, shipping: pick.shipping, total: pick.total, seller: pick.seller });
   if (good) delete rec.untrusted; else rec.untrusted = true;
-  if (good && list[0].total < good.total - 0.01) rec.cheapest = { total: list[0].total, seller: list[0].seller };
+  if (good && list[0].total < good.total - 0.01) {
+    rec.cheapest = { total: list[0].total, seller: list[0].seller, ...(list[0].shipping == null ? { shipUnknown: true } : {}) };
+  }
   else delete rec.cheapest;
   return rec;
 }
