@@ -154,9 +154,24 @@ async function scrapeAmazon(asin) {
       via = 'nur Hauptangebot';
     }
   }
+  if (DEBUG_ASINS.has(asin)) await saveAsinDebug(asin, $, ajaxHtml, offers, buybox, buyboxSeller);
   if (!title && !offers.length) return { status: 'error', error: 'Seite nicht erkannt' };
   if (!offers.length) return { status: 'unavailable', title, image };
   return { status: 'ok', title, image, offers, via };
+}
+
+// Fehlersuche für einzelne Artikel (debugAsins in config.json): einmal speichern, wenn Amazon selbst anbietet
+const DEBUG_ASINS = new Set(config.debugAsins || []);
+async function saveAsinDebug(asin, $, ajaxHtml, offers, buybox, buyboxSeller) {
+  log(`  [Fehlersuche] Hauptangebot auf der Produktseite: ${buybox ?? '–'} € (${buyboxSeller || '?'})`);
+  if (!offers.some((o) => /^amazon$/i.test(o.seller))) return;
+  const file = path.join(ROOT, 'data', 'debug', `${asin}.html`);
+  if (await fs.access(file).then(() => true, () => false)) return;
+  const box = ['#desktop_buybox', '#buybox', '#apex_desktop', '#availability', '#corePrice_feature_div']
+    .map((s) => `<!-- ${s} -->\n${$.html($(s).first()) || '(fehlt)'}`).join('\n');
+  await fs.mkdir(path.dirname(file), { recursive: true });
+  await fs.writeFile(file, `<!-- ${asin} ${new Date().toISOString()} | Produktseite: -->\n${box.slice(0, 300000)}\n<!-- Alle Angebote: -->\n${ajaxHtml.slice(0, 300000)}\n`);
+  log(`  [Fehlersuche] Seite gespeichert: data/debug/${asin}.html`);
 }
 
 // Einmal pro Lauf den Teil "Alle Angebote" speichern, falls er nicht gelesen werden konnte

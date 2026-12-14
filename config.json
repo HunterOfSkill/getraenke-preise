@@ -3,5 +3,6 @@
   "repo": "getraenke-preise",
   "plz": "68753",
   "minBewertung": 80,
-  "preiseAlleMinuten": 60
+  "preiseAlleMinuten": 60,
+  "debugAsins": ["B01CFWDOZS"]
 }
