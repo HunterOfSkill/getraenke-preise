@@ -308,3 +308,27 @@ export function buyWhy(adv) {
     : `günstigster Preis seit ${r.days} Tagen`).join(' · ');
   return t ? t[0].toUpperCase() + t.slice(1) : t;
 }
+
+// Kurzer Name aus einem langen Amazon-Titel: bis zum ersten Komma, Gedankenstrich oder zur ersten Klammer
+export function shortTitle(t, max = 48) {
+  const full = String(t || '').replace(/\s+/g, ' ').trim();
+  let s = full.split(/\s[-–—|]\s|,|\(|\[/)[0].trim() || full;
+  if (s.length > max) s = s.slice(0, max).replace(/\s+\S*$/, '') + '…';
+  return s;
+}
+
+// Kurzlinks (amzn.eu/d/…, a.co/…) auflösen, ohne die Amazon-Seite selbst zu laden:
+// den Weiterleitungen folgen, bis ein Link mit Artikelnummer auftaucht
+export async function resolveShort(url, { ua, max = 6, fetchImpl = globalThis.fetch } = {}) {
+  let cur = url;
+  for (let i = 0; i < max; i++) {
+    let r;
+    try { r = await fetchImpl(cur, { redirect: 'manual', headers: ua ? { 'user-agent': ua } : {} }); } catch { return null; }
+    try { await r.body?.cancel?.(); } catch {}
+    const loc = r.headers.get('location');
+    if (!loc) return offerInfo(cur)?.key ? cur : null;
+    cur = new URL(loc, cur).href;
+    if (offerInfo(cur)?.key) return cur;
+  }
+  return null;
+}

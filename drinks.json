@@ -339,5 +339,27 @@
     ],
     "offers": [],
     "hideUntilFound": true
+  },
+  {
+    "id": "sonstiges-1",
+    "name": "Amazon-Artikel 1",
+    "extra": true,
+    "autoName": true,
+    "offers": [
+      {
+        "url": "https://amzn.eu/d/03YBwS7x"
+      }
+    ]
+  },
+  {
+    "id": "sonstiges-2",
+    "name": "Amazon-Artikel 2",
+    "extra": true,
+    "autoName": true,
+    "offers": [
+      {
+        "url": "https://amzn.eu/d/0gQWLdJr"
+      }
+    ]
   }
 ]

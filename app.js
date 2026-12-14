@@ -260,13 +260,14 @@ function card(m) {
     if (m.perLiter) where += ` · ${eur(m.perLiter)}/l`;
     if (best.shipUnknown) where += ' · zzgl. Versand';
   }
+  const newLink = offers.some((o) => !o.rec); // Link eingetragen, aber noch nie abgerufen
   let warn = '';
   if (best && !best.fresh) warn = isToday(best.lastOk)
     ? `⚠ Gerade nicht abrufbar – Preis von ${hm(best.lastOk)} Uhr`
     : `⚠ Heute nicht abrufbar – Preis vom ${dmy(best.lastOk)}`;
   else if (best?.untrusted) warn = '⚠ Gibt es gerade nur bei Händlern mit schlechten Bewertungen.';
-  else if (!best && offers.length) warn = '⚠ Noch kein Preis – wird beim nächsten Update geholt';
-  else if (offers.some((o) => !o.rec)) warn = '⏳ Neuer Link – der Preis wird in spätestens 30 Minuten abgerufen.';
+  else if (!best && offers.length && !newLink) warn = '⚠ Noch kein Preis – wird beim nächsten Update geholt';
+  else if (newLink) warn = '⏳ Neuer Link – der Preis wird in spätestens 30 Minuten abgerufen.';
   else if (!offers.length) warn = data.searchTried[d.id]
     ? 'Bei Amazon gerade nicht zu finden – die App sucht jeden Tag weiter. Oder füg unten selbst einen Link hinzu.'
     : 'Noch kein Link – ich suche automatisch nach Angeboten';
@@ -332,8 +333,8 @@ function card(m) {
     if (best.shipUnknown) seller = `+ Versand · ${seller}`; // vorne, damit es bei langen Namen nicht abgeschnitten wird
   }
   let short = '';
-  if (!best && offers.length) short = '⚠ Noch kein Preis';
-  else if (offers.some((o) => !o.rec)) short = '⏳ Neuer Link, Preis kommt';
+  if (!best && offers.length && !newLink) short = '⚠ Noch kein Preis';
+  else if (newLink) short = '⏳ Neuer Link, Preis kommt';
   else if (!offers.length) short = data.searchTried[d.id] ? 'Gerade nicht zu finden' : '⏳ Wird gesucht …';
   const meta = [d.size, m.perLiter ? `${eur(m.perLiter)}/l` : ''].filter(Boolean).join(' · ');
   const line3 = short || seller;
@@ -444,7 +445,10 @@ function render() {
     return byName;
   });
   charts.clear();
-  grid.innerHTML = list.map(card).join('');
+  // Sonstige Artikel (keine Getränke) stehen immer ganz unten in einem eigenen Bereich
+  const extras = list.filter((m) => m.d.extra);
+  grid.innerHTML = list.filter((m) => !m.d.extra).map(card).join('')
+    + (extras.length ? `<h2 class="group-title">Sonstiges</h2>${extras.map(card).join('')}` : '');
   $('#empty').hidden = drinks.length > 0;
   localStorage.setItem('sortierung', sort);
 }

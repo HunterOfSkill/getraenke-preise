@@ -99,6 +99,7 @@ h1 {
 /* ---------- Karten ---------- */
 main { padding-top: 14px; padding-bottom: 24px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.group-title { grid-column: 1 / -1; margin: 14px 2px -4px; font-size: 1.05rem; font-weight: 800; text-shadow: 0 1px 10px rgba(29, 15, 56, .8); }
 .card {
   position: relative; border-radius: var(--radius);
   padding: 12px 14px; display: block;

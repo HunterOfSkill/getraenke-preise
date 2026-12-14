@@ -313,3 +313,26 @@ import { berlinHour, refreshDue } from './lib.mjs';
   assert.deepEqual(r.cheapest, { total: 24.9, seller: 'Shishamour (62 % positiv)', shipUnknown: true });
   console.log('Versand bei Prime ok ✔');
 }
+
+// Sonstige Artikel: kurzer Name aus dem Amazon-Titel, Kurzlinks über Weiterleitungen auflösen
+import { shortTitle, resolveShort } from './lib.mjs';
+{
+  assert.equal(shortTitle('Coca-Cola Zero Sugar, Erfrischungsgetränk mit Cola-Geschmack, 24 x 330 ml'), 'Coca-Cola Zero Sugar');
+  assert.equal(shortTitle('Diymore ESP32 Board – 3 Stück'), 'Diymore ESP32 Board');
+  assert.equal(shortTitle('(Neu) Lampe'), '(Neu) Lampe');
+  const long = shortTitle('Sehr langer Produktname ohne irgendein Komma der einfach immer weiter und weiter geht');
+  assert.ok(long.length <= 49 && long.endsWith('…'), long);
+  const hops = {
+    'https://amzn.eu/d/abc': 'https://www.amazon.de/dp/B0TEST0001?ref=cm_sw_r_x&social_share=y',
+    'https://amzn.eu/d/two': '/zwischenschritt',
+    'https://amzn.eu/zwischenschritt': 'https://www.amazon.de/-/de/Testartikel/dp/B0TEST0002/ref=x',
+  };
+  const fakeFetch = async (u) => ({ headers: { get: (k) => (k === 'location' ? hops[u] ?? null : null) }, body: null });
+  const r1 = await resolveShort('https://amzn.eu/d/abc', { fetchImpl: fakeFetch });
+  assert.equal(offerInfo(r1).key, 'amazon:B0TEST0001');
+  assert.equal(offerInfo(r1).url, 'https://www.amazon.de/dp/B0TEST0001'); // gespeichert wird nur der saubere Link
+  assert.equal(offerInfo(await resolveShort('https://amzn.eu/d/two', { fetchImpl: fakeFetch })).key, 'amazon:B0TEST0002');
+  assert.equal(await resolveShort('https://amzn.eu/d/kaputt', { fetchImpl: fakeFetch }), null);
+  assert.equal(await resolveShort('https://amzn.eu/d/x', { fetchImpl: async () => { throw new Error('offline'); } }), null);
+  console.log('Sonstige Artikel ok ✔');
+}

@@ -31,6 +31,11 @@ Alles über Knöpfe in der App (öffnet ein kurzes GitHub-Formular):
   Bis der Bot ihn eingetragen hat, steht „⏳ wird gespeichert“ daneben.
 - **Getränk entfernen**: unten auf der Seite.
 
+**Sonstiges** (keine Getränke): In `drinks.json` mit `"extra": true` eingetragen, stehen sie in der App
+immer ganz unten in einem eigenen Bereich. Verfolgt wird nur der eingetragene Link: ohne Suche nach
+Alternativen und ohne Preis pro Liter. Mit `"autoName": true` übernimmt der Pi beim ersten Abruf einen
+kurzen Namen aus dem Amazon-Titel. Kurzlinks wie `amzn.eu/d/…` löst er auf und speichert nur den sauberen Artikel-Link.
+
 Nach dem Absenden trägt ein Bot die Änderung ein und schließt das Issue. Der Raspberry Pi holt die Preise für neue Getränke und Links innerhalb von 30 Minuten.
 
 ## Wie die Preise geholt werden

@@ -11,7 +11,7 @@ import * as cheerio from 'cheerio';
 import {
   parsePrice, parseEuro, priceFrom, parseSize, sameSize, nameTokens, normalize,
   offerInfo, upsertHistory, today, sleep, round2, findMatches, rankMatches, cleanTitle, dedupeName, staleAuto, pruneAlts, applyTrust, trustedSeller,
-  refreshDue,
+  refreshDue, shortTitle, resolveShort,
 } from './lib.mjs';
 import { parseAod } from './aod.mjs';
 
@@ -60,7 +60,8 @@ const needsWork = (d) => {
   if (!(d.offers || []).length) return data.searchTried[d.id] !== day; // ohne Link: höchstens 1 Suchversuch pro Tag
   return d.offers.some((o) => { const k = offerInfo(o.url)?.key; return !k || !data.offers[k] || data.offers[k].refresh; });
 };
-const altDue = (d) => (d.offers || []).length > 0 && (forceSearch || data.altSearched[d.id] !== day);
+// Sonstige Artikel (keine Getränke, "extra") werden nur über ihre Links verfolgt – ohne Suche nach Alternativen
+const altDue = (d) => !d.extra && (d.offers || []).length > 0 && (forceSearch || data.altSearched[d.id] !== day);
 const targets = new Set(drinks.filter((d) => (!only || d.id === only) && (!quick || rulesChanged || needsWork(d) || altDue(d))).map((d) => d.id));
 if (quick && !targets.size) process.exit(3); // nichts zu tun
 if (refresh) log(data.parser !== PARSER ? '⏱ Neue Leseregel: alle Preise einmal neu abrufen' : '⏱ Tagsüber-Aktualisierung: alle Preise neu abrufen');
@@ -273,12 +274,9 @@ async function scrapeGeneric(url) {
 
 // Kurzlinks wie amzn.eu/d/xyz auflösen
 async function resolveUrl(url) {
-  try {
-    const r = await fetch(url, { redirect: 'follow', headers: { 'user-agent': UA } });
-    return r.url;
-  } catch {
-    try { await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 }); return page.url(); } catch { return url; }
-  }
+  const real = await resolveShort(url, { ua: UA }); // nur den Weiterleitungen folgen
+  if (real) return real;
+  try { await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 }); return page.url(); } catch { return url; }
 }
 
 // ---------- Ablauf ----------
@@ -292,7 +290,7 @@ let okCount = 0;
 // Angebote aus derselben Suche werden gleich mitverfolgt.
 // Liefern automatisch gefundene Links seit Tagen keinen Preis mehr, wird ein Ersatz gesucht.
 for (const d of drinks) {
-  if (!targets.has(d.id)) continue;
+  if (!targets.has(d.id) || d.extra) continue;
   const stale = staleAuto(d, data.offers);
   if ((d.offers || []).length && !stale) continue;
   if (data.searchTried[d.id] === day && (stale || newOnly)) continue;
@@ -389,6 +387,12 @@ for (const d of drinks) {
     delete rec.refresh;
     if (res.title) rec.title = res.title;
     if (res.image) rec.image = res.image;
+    if (d.autoName && res.title) { // Name noch offen (z. B. nur ein Link eingetragen): kurz aus dem Artikeltitel
+      d.name = shortTitle(res.title);
+      delete d.autoName;
+      changedDrinks = true;
+      log(`  Name übernommen: ${d.name}`);
+    }
     if (res.status === 'ok') {
       const top = res.offers[0];
       // die 10 günstigsten Angebote merken – und das günstigste gut bewertete, falls es weiter hinten steht
@@ -425,7 +429,7 @@ for (const d of drinks) {
 
 // Bestpreis pro Getränk
 function computeDrink(d) {
-  const size = parseSize(d.size || d.name);
+  const size = d.extra ? null : parseSize(d.size || d.name); // kein Preis pro Liter für sonstige Artikel
   const cands = [];
   for (const o of d.offers || []) {
     const info = offerInfo(o.url);
