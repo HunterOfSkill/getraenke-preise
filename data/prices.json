@@ -5,33 +5,37 @@
     {
      "d": "2026-12-13",
      "p": 17.99
+    },
+    {
+     "d": "2026-12-14",
+     "p": 19.52
     }
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0DPKTTXQX",
-   "checked": "2026-12-13T06:43:56.769Z",
+   "checked": "2026-12-14T05:26:54.934Z",
    "status": "ok",
    "title": "Coca-Cola Vanilla, koffeinhaltiger Softdrink, Einweg Dose, 24 x 330 ml",
    "image": "https://m.media-amazon.com/images/I/81d8VeTm1lL._SL1500_.jpg",
-   "price": 17.99,
+   "price": 19.52,
    "shipping": 0,
-   "total": 17.99,
+   "total": 19.52,
    "seller": "Amazon",
    "sellers": [
     {
-     "price": 17.99,
+     "price": 19.52,
      "shipping": 0,
-     "total": 17.99,
+     "total": 19.52,
      "seller": "Amazon"
     },
     {
-     "price": 33.99,
+     "price": 36.88,
      "shipping": 0,
-     "total": 33.99,
+     "total": 36.88,
      "seller": "IremVI (83 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T06:43:56.769Z",
+   "lastOk": "2026-12-14T05:26:54.934Z",
    "since": "2026-12-13T06:43:56.769Z"
   },
   "amazon:B0FV865B62": {
@@ -39,33 +43,37 @@
     {
      "d": "2026-12-13",
      "p": 14.48
+    },
+    {
+     "d": "2026-12-14",
+     "p": 15.71
     }
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0FV865B62",
-   "checked": "2026-12-13T06:44:51.834Z",
+   "checked": "2026-12-14T05:28:58.617Z",
    "status": "ok",
    "title": "Fanta Tutti Frutti ohne zucker, Limonade, Einweg Dose, 24 x 330 ml",
    "image": "https://m.media-amazon.com/images/I/8141ozLEYyL._SL1500_.jpg",
-   "price": 14.48,
+   "price": 15.71,
    "shipping": 0,
-   "total": 14.48,
+   "total": 15.71,
    "seller": "Amazon",
    "sellers": [
     {
-     "price": 14.48,
+     "price": 15.71,
      "shipping": 0,
-     "total": 14.48,
+     "total": 15.71,
      "seller": "Amazon"
     },
     {
-     "price": 29.86,
+     "price": 32.4,
      "shipping": 0,
-     "total": 29.86,
-     "seller": "Getränkeland Online (77 % positiv)"
+     "total": 32.4,
+     "seller": "Getränkeland Online (78 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T06:44:51.834Z",
+   "lastOk": "2026-12-14T05:28:58.617Z",
    "since": "2026-12-13T06:44:51.834Z"
   },
   "amazon:B0CRSPJQ42": {
@@ -73,57 +81,61 @@
     {
      "d": "2026-12-13",
      "p": 23.76
+    },
+    {
+     "d": "2026-12-14",
+     "p": 25.78
     }
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0CRSPJQ42",
-   "checked": "2026-12-13T06:45:13.421Z",
+   "checked": "2026-12-14T05:29:16.585Z",
    "status": "ok",
    "title": "Fanta Zero Orange, Softdrink ohne Zucker, Einweg Dosen, 24 x 330 ml",
    "image": "https://m.media-amazon.com/images/I/819bGf1FQ6L._SL1500_.jpg",
-   "price": 23.76,
+   "price": 25.78,
    "shipping": 0,
-   "total": 23.76,
+   "total": 25.78,
    "seller": "Amazon",
    "sellers": [
     {
-     "price": 23.76,
+     "price": 25.78,
      "shipping": 0,
-     "total": 23.76,
+     "total": 25.78,
      "seller": "Amazon"
     },
     {
-     "price": 26.74,
+     "price": 29.02,
      "shipping": 0,
-     "total": 26.74,
+     "total": 29.02,
      "seller": "PB-ViGoods (86 % positiv)"
     },
     {
-     "price": 12.5,
-     "shipping": 18.5,
-     "total": 31,
+     "price": 13.56,
+     "shipping": 20.07,
+     "total": 33.63,
      "seller": "Global Dream ⭐⭐⭐⭐⭐ KOSTENLOSE RÜCKGABE (89 % positiv)"
     },
     {
-     "price": 21.6,
-     "shipping": 15.99,
-     "total": 37.59,
-     "seller": "Looksogood-eu (60 % positiv)"
+     "price": 23.44,
+     "shipping": 17.35,
+     "total": 40.79,
+     "seller": "Looksogood-eu (59 % positiv)"
     },
     {
-     "price": 21.9,
-     "shipping": 15.99,
-     "total": 37.89,
-     "seller": "Looksogood-eu (60 % positiv)"
+     "price": 23.76,
+     "shipping": 17.35,
+     "total": 41.11,
+     "seller": "Looksogood-eu (59 % positiv)"
     },
     {
-     "price": 47.29,
+     "price": 51.31,
      "shipping": 0,
-     "total": 47.29,
+     "total": 51.31,
      "seller": "TR-Vip (52 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T06:45:13.421Z",
+   "lastOk": "2026-12-14T05:29:16.585Z",
    "since": "2026-12-13T06:45:13.421Z"
   },
   "amazon:B08YHT8V3F": {
@@ -131,57 +143,61 @@
     {
      "d": "2026-12-13",
      "p": 21.32
+    },
+    {
+     "d": "2026-12-14",
+     "p": 23.13
     }
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B08YHT8V3F",
-   "checked": "2026-12-13T06:45:37.756Z",
+   "checked": "2026-12-14T05:30:02.668Z",
    "status": "ok",
    "title": "LIPTON ICE TEA Sparkling Lemon Zero, Kohlensäurehaltiger Eistee mit Zitronen Geschmack ohne Zucker, EINWEG Dosen (24 x 0.33 l) (Verpackungsdesign kann abweichen)",
    "image": "https://m.media-amazon.com/images/I/81SsfvWTLvL._SL1500_.jpg",
-   "price": 21.32,
+   "price": 23.13,
    "shipping": 0,
-   "total": 21.32,
+   "total": 23.13,
    "seller": "Amazon",
    "sellers": [
     {
-     "price": 21.32,
+     "price": 23.13,
      "shipping": 0,
-     "total": 21.32,
+     "total": 23.13,
      "seller": "Amazon"
     },
     {
-     "price": 23.76,
+     "price": 25.78,
      "shipping": 0,
-     "total": 23.76,
+     "total": 25.78,
      "seller": "Pennguin-DE (89 % positiv)"
     },
     {
-     "price": 25.99,
+     "price": 28.2,
      "shipping": 0,
-     "total": 25.99,
+     "total": 28.2,
      "seller": "Intertrade GmbH (75 % positiv)"
     },
     {
-     "price": 28.27,
+     "price": 30.68,
      "shipping": 0,
-     "total": 28.27,
-     "seller": "Getränkeland Online (77 % positiv)"
+     "total": 30.68,
+     "seller": "Getränkeland Online (78 % positiv)"
     },
     {
-     "price": 33.99,
+     "price": 36.88,
      "shipping": 0,
-     "total": 33.99,
+     "total": 36.88,
      "seller": "F.V. Welt der Spirituosen (45 % positiv)"
     },
     {
-     "price": 41.1,
+     "price": 44.6,
      "shipping": 0,
-     "total": 41.1,
+     "total": 44.6,
      "seller": "TR-Vip (52 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T06:45:37.756Z",
+   "lastOk": "2026-12-14T05:30:02.668Z",
    "since": "2026-12-13T06:45:37.756Z"
   },
   "amazon:B09QQ8YGRL": {
@@ -189,51 +205,55 @@
     {
      "d": "2026-12-13",
      "p": 22.8
+    },
+    {
+     "d": "2026-12-14",
+     "p": 24.74
     }
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B09QQ8YGRL",
-   "checked": "2026-12-13T06:45:58.536Z",
+   "checked": "2026-12-14T05:30:39.105Z",
    "status": "ok",
    "title": "Paulaner Spezi Zero, Erfrischungsgetränk, Cola & Orange, Dose, Ohne Zucker, EINWEG (24x0,33l), 24 Stück",
    "image": "https://m.media-amazon.com/images/I/71KDi46OGeL._AC_SL1500_.jpg",
-   "price": 22.8,
+   "price": 24.74,
    "shipping": 0,
-   "total": 22.8,
+   "total": 24.74,
    "seller": "Amazon",
    "sellers": [
     {
-     "price": 22.8,
+     "price": 24.74,
      "shipping": 0,
-     "total": 22.8,
+     "total": 24.74,
      "seller": "Amazon"
     },
     {
-     "price": 28.9,
+     "price": 31.36,
      "shipping": 0,
-     "total": 28.9,
+     "total": 31.36,
      "seller": "PB-ViGoods (86 % positiv)"
     },
     {
-     "price": 30.45,
+     "price": 33.04,
      "shipping": 0,
-     "total": 30.45,
+     "total": 33.04,
      "seller": "Suesswarenhaus24"
     },
     {
-     "price": 34.95,
+     "price": 37.92,
      "shipping": 0,
-     "total": 34.95,
-     "seller": "Getränkeland Online (77 % positiv)"
+     "total": 37.92,
+     "seller": "Getränkeland Online (78 % positiv)"
     },
     {
-     "price": 32.99,
-     "shipping": 5.99,
-     "total": 38.98,
+     "price": 35.8,
+     "shipping": 6.5,
+     "total": 42.3,
      "seller": "Fooody4u GmbH"
     }
    ],
-   "lastOk": "2026-12-13T06:45:58.536Z",
+   "lastOk": "2026-12-14T05:30:39.105Z",
    "since": "2026-12-13T06:45:58.536Z"
   },
   "amazon:B0DJMFK1VY": {
@@ -241,39 +261,43 @@
     {
      "d": "2026-12-13",
      "p": 9.52
+    },
+    {
+     "d": "2026-12-14",
+     "p": 10.33
     }
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0DJMFK1VY",
-   "checked": "2026-12-13T06:46:18.327Z",
+   "checked": "2026-12-14T05:31:18.688Z",
    "status": "ok",
    "title": "Pfanner Eistee Pfirsich Zero - 8 x 750 ml Vorratspack - direkt aufgebrühter Schwarztee mit Pfirsichsaft – Ice Tea Karton ohne Zucker",
    "image": "https://m.media-amazon.com/images/I/81CF7zXYLqL._SL1500_.jpg",
-   "price": 9.52,
+   "price": 10.33,
    "shipping": 0,
-   "total": 9.52,
+   "total": 10.33,
    "seller": "Amazon",
    "sellers": [
     {
-     "price": 9.52,
+     "price": 10.33,
      "shipping": 0,
-     "total": 9.52,
+     "total": 10.33,
      "seller": "Amazon"
     },
     {
-     "price": 12.09,
+     "price": 13.12,
      "shipping": 0,
-     "total": 12.09,
+     "total": 13.12,
      "seller": "FLUENCE Brands (48 % positiv)"
     },
     {
-     "price": 17.99,
+     "price": 19.52,
      "shipping": 0,
-     "total": 17.99,
+     "total": 19.52,
      "seller": "F.V. Welt der Spirituosen (45 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T06:46:18.327Z",
+   "lastOk": "2026-12-14T05:31:18.688Z",
    "since": "2026-12-13T06:46:18.327Z"
   },
   "amazon:B0C6MYTLMD": {
@@ -281,51 +305,55 @@
     {
      "d": "2026-12-13",
      "p": 23.76
+    },
+    {
+     "d": "2026-12-14",
+     "p": 25.78
     }
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0C6MYTLMD",
-   "checked": "2026-12-13T06:46:57.808Z",
+   "checked": "2026-12-14T05:31:57.913Z",
    "status": "ok",
    "title": "Sprite Zero Sugar, Limonade ohne Zucker, Einweg Dosen, 24 x 330 ml",
    "image": "https://m.media-amazon.com/images/I/71qpem7pOpL._SL1500_.jpg",
-   "price": 23.76,
+   "price": 25.78,
    "shipping": 0,
-   "total": 23.76,
+   "total": 25.78,
    "seller": "Amazon",
    "sellers": [
     {
-     "price": 23.76,
+     "price": 25.78,
      "shipping": 0,
-     "total": 23.76,
+     "total": 25.78,
      "seller": "Amazon"
     },
     {
-     "price": 31.55,
+     "price": 34.23,
      "shipping": 0,
-     "total": 31.55,
-     "seller": "Getränkeland Online (77 % positiv)"
+     "total": 34.23,
+     "seller": "Getränkeland Online (78 % positiv)"
     },
     {
-     "price": 32.99,
+     "price": 35.8,
      "shipping": 0,
-     "total": 32.99,
+     "total": 35.8,
      "seller": "Five-Star-Trading-Holland (78 % positiv)"
     },
     {
-     "price": 21.8,
-     "shipping": 15.99,
-     "total": 37.79,
-     "seller": "Looksogood-eu (60 % positiv)"
+     "price": 23.66,
+     "shipping": 17.35,
+     "total": 41.01,
+     "seller": "Looksogood-eu (59 % positiv)"
     },
     {
-     "price": 47.29,
+     "price": 51.31,
      "shipping": 0,
-     "total": 47.29,
+     "total": 51.31,
      "seller": "TR-Vip (52 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T06:46:57.808Z",
+   "lastOk": "2026-12-14T05:31:57.913Z",
    "since": "2026-12-13T06:46:57.808Z"
   },
   "amazon:B0G5PPHWCZ": {
@@ -333,27 +361,31 @@
     {
      "d": "2026-12-13",
      "p": 18.9
+    },
+    {
+     "d": "2026-12-14",
+     "p": 20.51
     }
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0G5PPHWCZ",
-   "checked": "2026-12-13T06:43:33.364Z",
+   "checked": "2026-12-14T05:26:34.078Z",
    "status": "ok",
    "title": "7UP Zero, Zuckerfreie Limonade mit Zitronen- und Limettengeschmack in der Dose, Zuckerfrei, EINWEG (24 x 0,33 l)",
    "image": "https://m.media-amazon.com/images/I/71l1oGLJTKL._SL1500_.jpg",
-   "price": 18.9,
+   "price": 20.51,
    "shipping": 0,
-   "total": 18.9,
-   "seller": "Looksogood-eu (60 % positiv)",
+   "total": 20.51,
+   "seller": "Looksogood-eu (59 % positiv)",
    "sellers": [
     {
-     "price": 18.9,
+     "price": 20.51,
      "shipping": 0,
-     "total": 18.9,
-     "seller": "Looksogood-eu (60 % positiv)"
+     "total": 20.51,
+     "seller": "Looksogood-eu (59 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T06:43:33.364Z",
+   "lastOk": "2026-12-14T05:26:34.078Z",
    "since": "2026-12-13T06:43:33.364Z",
    "untrusted": true
   },
@@ -362,86 +394,99 @@
     {
      "d": "2026-12-13",
      "p": 24.9
+    },
+    {
+     "d": "2026-12-14",
+     "p": 14.75
     }
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B01CFWDOZS",
-   "checked": "2026-12-13T06:44:16.136Z",
+   "checked": "2026-12-14T05:27:17.108Z",
    "status": "ok",
    "title": "Coca-Cola Zero Sugar, Softdrink ohne Zucker, Einweg Dosen, 24 x 330 ml",
    "image": "https://m.media-amazon.com/images/I/81ukezvmrTL._SL1500_.jpg",
-   "price": 24.9,
+   "price": 14.75,
    "shipping": 0,
-   "total": 24.9,
-   "seller": "Shishamour (62 % positiv)",
+   "total": 14.75,
+   "seller": "Amazon",
    "sellers": [
     {
-     "price": 24.9,
+     "price": 14.75,
      "shipping": 0,
-     "total": 24.9,
+     "total": 14.75,
+     "seller": "Amazon"
+    },
+    {
+     "price": 27.02,
+     "shipping": 0,
+     "total": 27.02,
      "seller": "Shishamour (62 % positiv)"
     },
     {
-     "price": 25.2,
+     "price": 27.34,
      "shipping": 0,
-     "total": 25.2,
+     "total": 27.34,
      "seller": "Good4 you (62 % positiv)"
     },
     {
-     "price": 29.86,
+     "price": 32.4,
      "shipping": 0,
-     "total": 29.86,
-     "seller": "Getränkeland Online (77 % positiv)"
+     "total": 32.4,
+     "seller": "Getränkeland Online (78 % positiv)"
     },
     {
-     "price": 31.6,
+     "price": 34.29,
      "shipping": 0,
-     "total": 31.6,
+     "total": 34.29,
      "seller": "Italian Delivery SRL (37 % positiv)"
     },
     {
-     "price": 18.6,
-     "shipping": 15.99,
-     "total": 34.59,
-     "seller": "Looksogood-eu (60 % positiv)"
+     "price": 20.18,
+     "shipping": 17.35,
+     "total": 37.53,
+     "seller": "Looksogood-eu (59 % positiv)"
     },
     {
-     "price": 36.13,
+     "price": 39.2,
      "shipping": 0,
-     "total": 36.13,
+     "total": 39.2,
      "seller": "B.L.K (69 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T06:44:16.136Z",
-   "since": "2026-12-13T06:44:16.136Z",
-   "untrusted": true
+   "lastOk": "2026-12-14T05:27:17.108Z",
+   "since": "2026-12-13T06:44:16.136Z"
   },
   "amazon:B0CZTTFJ2V": {
    "history": [
     {
      "d": "2026-12-13",
      "p": 20.4
+    },
+    {
+     "d": "2026-12-14",
+     "p": 22.14
     }
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0CZTTFJ2V",
-   "checked": "2026-12-13T06:46:39.375Z",
+   "checked": "2026-12-14T05:31:36.800Z",
    "status": "ok",
    "title": "Spezi Zero Dosen – Cola Orangenlimonade ohne Zucker, 24 x 0,33 l",
    "image": "https://m.media-amazon.com/images/I/81YxL9IA4PL._SL1500_.jpg",
-   "price": 20.4,
+   "price": 22.14,
    "shipping": 0,
-   "total": 20.4,
+   "total": 22.14,
    "seller": "Amazon",
    "sellers": [
     {
-     "price": 20.4,
+     "price": 22.14,
      "shipping": 0,
-     "total": 20.4,
+     "total": 22.14,
      "seller": "Amazon"
     }
    ],
-   "lastOk": "2026-12-13T06:46:39.375Z",
+   "lastOk": "2026-12-14T05:31:36.800Z",
    "since": "2026-12-13T06:46:39.375Z"
   },
   "amazon:B0FKMSGBJT": {
@@ -449,27 +494,31 @@
     {
      "d": "2026-12-13",
      "p": 22.34
+    },
+    {
+     "d": "2026-12-14",
+     "p": 24.24
     }
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0FKMSGBJT",
-   "checked": "2026-12-13T10:53:54.265Z",
+   "checked": "2026-12-14T05:28:42.555Z",
    "status": "ok",
    "title": "Fanta Waldbeere ohne Zucker Halloween-Edition, Limonade, Dose, 24 x 330 ml",
    "image": "https://m.media-amazon.com/images/I/81BRebH9YnL._SL1500_.jpg",
-   "price": 22.34,
+   "price": 24.24,
    "shipping": 0,
-   "total": 22.34,
+   "total": 24.24,
    "seller": "Amazon",
    "sellers": [
     {
-     "price": 22.34,
+     "price": 24.24,
      "shipping": 0,
-     "total": 22.34,
+     "total": 24.24,
      "seller": "Amazon"
     }
    ],
-   "lastOk": "2026-12-13T10:53:54.265Z",
+   "lastOk": "2026-12-14T05:28:42.555Z",
    "since": "2026-12-13T10:53:54.265Z"
   },
   "amazon:B086X52GJ1": {
@@ -477,72 +526,88 @@
     {
      "d": "2026-12-13",
      "p": 34.49
+    },
+    {
+     "d": "2026-12-14",
+     "p": 37.43
     }
    ],
    "since": "2026-12-13T11:28:26.240Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B086X52GJ1",
-   "checked": "2026-12-13T11:28:26.240Z",
+   "checked": "2026-12-14T05:27:40.506Z",
    "status": "ok",
    "title": "Coca-Cola Zero Sugar Coca Cola Zero Sugar 24 x 330 ml Dosen",
    "image": "https://m.media-amazon.com/images/I/61tUIDfcsGL._SL1200_.jpg",
-   "price": 34.49,
+   "price": 37.43,
    "shipping": 0,
-   "total": 34.49,
+   "total": 37.43,
    "seller": "Fooody4u GmbH",
    "sellers": [
     {
-     "price": 19.99,
+     "price": 21.69,
      "shipping": 0,
-     "total": 19.99,
+     "total": 21.69,
      "seller": "Lieferfrucht (61 % positiv)"
     },
     {
-     "price": 27.75,
+     "price": 30.11,
      "shipping": 0,
-     "total": 27.75,
+     "total": 30.11,
      "seller": "Italian Delivery SRL (37 % positiv)"
     },
     {
-     "price": 27.99,
+     "price": 30.37,
      "shipping": 0,
-     "total": 27.99,
+     "total": 30.37,
      "seller": "Five-Star-Trading-Holland (78 % positiv)"
     },
     {
-     "price": 34.49,
+     "price": 37.43,
      "shipping": 0,
-     "total": 34.49,
+     "total": 37.43,
      "seller": "Fooody4u GmbH"
     },
     {
-     "price": 24.86,
-     "shipping": 13.1,
-     "total": 37.96,
+     "price": 26.98,
+     "shipping": 14.21,
+     "total": 41.19,
      "seller": "MaccaninoDrink (81 % positiv)"
     },
     {
-     "price": 25.99,
-     "shipping": 12.13,
-     "total": 38.12,
+     "price": 28.2,
+     "shipping": 13.16,
+     "total": 41.36,
      "seller": "Conseil & Négoce Européen (53 % positiv)"
     },
     {
-     "price": 39.9,
+     "price": 43.3,
      "shipping": 0,
-     "total": 39.9,
+     "total": 43.3,
      "seller": "GB Glas (75 % positiv)"
     },
     {
-     "price": 39.99,
+     "price": 43.39,
      "shipping": 0,
-     "total": 39.99,
+     "total": 43.39,
      "seller": "LOGAN MALL (47 % positiv)"
+    },
+    {
+     "price": 46.3,
+     "shipping": 0,
+     "total": 46.3,
+     "seller": "Italiaen Gourmet (77 % positiv)"
+    },
+    {
+     "price": 29.76,
+     "shipping": 18.05,
+     "total": 47.81,
+     "seller": "B.L.K (69 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T11:28:26.240Z",
+   "lastOk": "2026-12-14T05:27:40.506Z",
    "cheapest": {
-    "total": 19.99,
+    "total": 21.69,
     "seller": "Lieferfrucht (61 % positiv)"
    }
   },
@@ -551,28 +616,32 @@
     {
      "d": "2026-12-13",
      "p": 24.6
+    },
+    {
+     "d": "2026-12-14",
+     "p": 26.69
     }
    ],
    "since": "2026-12-13T11:28:40.193Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0GG5JLZ86",
-   "checked": "2026-12-13T11:28:40.193Z",
+   "checked": "2026-12-14T05:27:56.564Z",
    "status": "ok",
    "title": "Coca-Cola Zero 24 x 330 ml (24 Dosen – Import CZ-Version)",
    "image": "https://m.media-amazon.com/images/I/71sZcgHH6RL._SL1500_.jpg",
-   "price": 24.6,
+   "price": 26.69,
    "shipping": 0,
-   "total": 24.6,
-   "seller": "Looksogood-eu (60 % positiv)",
+   "total": 26.69,
+   "seller": "Looksogood-eu (59 % positiv)",
    "sellers": [
     {
-     "price": 24.6,
+     "price": 26.69,
      "shipping": 0,
-     "total": 24.6,
-     "seller": "Looksogood-eu (60 % positiv)"
+     "total": 26.69,
+     "seller": "Looksogood-eu (59 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T11:28:40.193Z",
+   "lastOk": "2026-12-14T05:27:56.564Z",
    "untrusted": true
   },
   "amazon:B0767W56M9": {
@@ -580,48 +649,52 @@
     {
      "d": "2026-12-13",
      "p": 24.9
+    },
+    {
+     "d": "2026-12-14",
+     "p": 27.02
     }
    ],
    "since": "2026-12-13T11:29:00.834Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0767W56M9",
-   "checked": "2026-12-13T11:29:00.834Z",
+   "checked": "2026-12-14T05:29:37.297Z",
    "status": "ok",
    "title": "Fanta Orange Zero sugar (24x0,33l Dosen) DK",
    "image": "https://m.media-amazon.com/images/I/71nVqi54kPL._SL1500_.jpg",
-   "price": 24.9,
+   "price": 27.02,
    "shipping": 0,
-   "total": 24.9,
+   "total": 27.02,
    "seller": "PB-ViGoods (86 % positiv)",
    "sellers": [
     {
-     "price": 17,
+     "price": 18.45,
      "shipping": 0,
-     "total": 17,
+     "total": 18.45,
      "seller": "Lieferfrucht (61 % positiv)"
     },
     {
-     "price": 24.9,
+     "price": 27.02,
      "shipping": 0,
-     "total": 24.9,
+     "total": 27.02,
      "seller": "PB-ViGoods (86 % positiv)"
     },
     {
-     "price": 25.9,
+     "price": 28.1,
      "shipping": 0,
-     "total": 25.9,
+     "total": 28.1,
      "seller": "Johann Lizenberger´s Fair Trade (63 % positiv)"
     },
     {
-     "price": 37.07,
+     "price": 40.22,
      "shipping": 0,
-     "total": 37.07,
+     "total": 40.22,
      "seller": "Italiaen Gourmet (77 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T11:29:00.834Z",
+   "lastOk": "2026-12-14T05:29:37.297Z",
    "cheapest": {
-    "total": 17,
+    "total": 18.45,
     "seller": "Lieferfrucht (61 % positiv)"
    }
   },
@@ -630,76 +703,80 @@
     {
      "d": "2026-12-13",
      "p": 30
+    },
+    {
+     "d": "2026-12-14",
+     "p": 32.55
     }
    ],
    "since": "2026-12-13T18:15:50.157Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0DQV8QPX9",
-   "checked": "2026-12-13T18:15:50.157Z",
+   "checked": "2026-12-14T05:30:55.209Z",
    "status": "ok",
    "title": "Paulaner Spezi Zero • EINWEG (24x0,5l)",
    "image": "https://m.media-amazon.com/images/I/71N6YMMH1DL._AC_SL1500_.jpg",
-   "price": 30,
+   "price": 32.55,
    "shipping": 0,
-   "total": 30,
+   "total": 32.55,
    "seller": "Amazon",
    "sellers": [
     {
-     "price": 30,
+     "price": 32.55,
      "shipping": 0,
-     "total": 30,
+     "total": 32.55,
      "seller": "Amazon"
     },
     {
-     "price": 40.63,
+     "price": 44.09,
      "shipping": 0,
-     "total": 40.63,
-     "seller": "Getränkeland Online (77 % positiv)"
+     "total": 44.09,
+     "seller": "Getränkeland Online (78 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T18:15:50.157Z"
+   "lastOk": "2026-12-14T05:30:55.209Z"
   },
   "amazon:B007C7KGKI": {
    "history": [
     {
      "d": "2026-12-14",
-     "p": 37.5
+     "p": 40.69
     }
    ],
    "since": "2026-12-13T23:22:46.276Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B007C7KGKI",
-   "checked": "2026-12-13T23:22:46.290Z",
+   "checked": "2026-12-14T05:28:12.512Z",
    "status": "ok",
    "title": "Coca-Cola Zero Sugar – Cola Soda ohne Zucker, keine Kalorien – Packung mit 24 Dosen 330 ml",
    "image": "https://m.media-amazon.com/images/I/71gofAdO7LL._SL1500_.jpg",
-   "price": 19,
-   "shipping": 18.5,
-   "total": 37.5,
+   "price": 20.62,
+   "shipping": 20.07,
+   "total": 40.69,
    "seller": "Global Dream ⭐⭐⭐⭐⭐ KOSTENLOSE RÜCKGABE (89 % positiv)",
    "sellers": [
     {
-     "price": 26.24,
+     "price": 28.47,
      "shipping": 0,
-     "total": 26.24,
+     "total": 28.47,
      "seller": "Good4 you (62 % positiv)"
     },
     {
-     "price": 34.5,
+     "price": 37.44,
      "shipping": 0,
-     "total": 34.5,
+     "total": 37.44,
      "seller": "✅ SALES GLOBAL ✅ (27 % positiv)"
     },
     {
-     "price": 19,
-     "shipping": 18.5,
-     "total": 37.5,
+     "price": 20.62,
+     "shipping": 20.07,
+     "total": 40.69,
      "seller": "Global Dream ⭐⭐⭐⭐⭐ KOSTENLOSE RÜCKGABE (89 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T23:22:46.290Z",
+   "lastOk": "2026-12-14T05:28:12.512Z",
    "cheapest": {
-    "total": 26.24,
+    "total": 28.47,
     "seller": "Good4 you (62 % positiv)"
    }
   },
@@ -707,75 +784,75 @@
    "history": [
     {
      "d": "2026-12-14",
-     "p": 28.9
+     "p": 31.36
     }
    ],
    "since": "2026-12-13T23:23:03.519Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0CZXYD2XS",
-   "checked": "2026-12-13T23:23:03.519Z",
+   "checked": "2026-12-14T05:28:27.177Z",
    "status": "ok",
    "title": "Coca-Cola Zero Zuccheri Zero Cafeína, 24 Dosen à 330 ml",
    "image": "https://m.media-amazon.com/images/I/71SLfty54jL._SL1500_.jpg",
-   "price": 28.9,
+   "price": 31.36,
    "shipping": 0,
-   "total": 28.9,
+   "total": 31.36,
    "seller": "Infinity Commerce s.r.o (83 % positiv)",
    "sellers": [
     {
-     "price": 28.9,
+     "price": 31.36,
      "shipping": 0,
-     "total": 28.9,
+     "total": 31.36,
      "seller": "Infinity Commerce s.r.o (83 % positiv)"
     },
     {
-     "price": 32,
+     "price": 34.72,
      "shipping": 0,
-     "total": 32,
-     "seller": "ROKI SHOP (75 % positiv)"
+     "total": 34.72,
+     "seller": "ROKI SHOP (76 % positiv)"
     },
     {
-     "price": 37.07,
+     "price": 40.22,
      "shipping": 0,
-     "total": 37.07,
+     "total": 40.22,
      "seller": "Italiaen Gourmet (77 % positiv)"
     },
     {
-     "price": 22.4,
-     "shipping": 18.5,
-     "total": 40.9,
+     "price": 24.31,
+     "shipping": 20.07,
+     "total": 44.38,
      "seller": "Global Dream ⭐⭐⭐⭐⭐ KOSTENLOSE RÜCKGABE (89 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T23:23:03.519Z"
+   "lastOk": "2026-12-14T05:28:27.177Z"
   },
   "amazon:B0G25XRGCC": {
    "history": [
     {
      "d": "2026-12-14",
-     "p": 16.39
+     "p": 17.78
     }
    ],
    "since": "2026-12-13T23:23:21.150Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0G25XRGCC",
-   "checked": "2026-12-13T23:23:21.150Z",
+   "checked": "2026-12-14T05:30:22.242Z",
    "status": "ok",
    "title": "Lipton Ice Tea Mix 24 Dosen (24 x 330 ml) – 12x Sparkling Lemon Zero, 6x Sparkling Lemon, 6x Sparkling Peach – Erfrischender Getränkemix mit Kohlensäure",
    "image": "https://m.media-amazon.com/images/I/61BF3vIgD2L._SY300_SX300_QL70_ML2_.jpg",
-   "price": 16.39,
+   "price": 17.78,
    "shipping": 0,
-   "total": 16.39,
+   "total": 17.78,
    "seller": "Pennguin-DE (89 % positiv)",
    "sellers": [
     {
-     "price": 16.39,
+     "price": 17.78,
      "shipping": 0,
-     "total": 16.39,
+     "total": 17.78,
      "seller": "Pennguin-DE (89 % positiv)"
     }
    ],
-   "lastOk": "2026-12-13T23:23:21.150Z"
+   "lastOk": "2026-12-14T05:30:22.242Z"
   }
  },
  "drinks": {
@@ -788,17 +865,17 @@
     },
     {
      "d": "2026-12-14",
-     "p": 18.9,
+     "p": 20.51,
      "u": 1
     }
    ],
    "best": {
     "key": "amazon:B0G5PPHWCZ",
-    "total": 18.9,
+    "total": 20.51,
     "shop": "amazon",
-    "seller": "Looksogood-eu (60 % positiv)",
+    "seller": "Looksogood-eu (59 % positiv)",
     "fresh": true,
-    "lastOk": "2026-12-13T06:43:33.364Z",
+    "lastOk": "2026-12-14T05:26:34.078Z",
     "untrusted": true
    },
    "liters": 7.92,
@@ -812,16 +889,16 @@
     },
     {
      "d": "2026-12-14",
-     "p": 17.99
+     "p": 19.52
     }
    ],
    "best": {
     "key": "amazon:B0DPKTTXQX",
-    "total": 17.99,
+    "total": 19.52,
     "shop": "amazon",
     "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-13T06:43:56.769Z"
+    "lastOk": "2026-12-14T05:26:54.934Z"
    },
    "liters": 7.92,
    "image": "images/coca-cola-vanilla.jpg"
@@ -834,16 +911,16 @@
     },
     {
      "d": "2026-12-14",
-     "p": 22.34
+     "p": 24.24
     }
    ],
    "best": {
     "key": "amazon:B0FKMSGBJT",
-    "total": 22.34,
+    "total": 24.24,
     "shop": "amazon",
     "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-13T10:53:54.265Z"
+    "lastOk": "2026-12-14T05:28:42.555Z"
    },
    "liters": 7.92,
    "image": "images/fanta-forest-berries-zero.jpg"
@@ -856,16 +933,16 @@
     },
     {
      "d": "2026-12-14",
-     "p": 14.48
+     "p": 15.71
     }
    ],
    "best": {
     "key": "amazon:B0FV865B62",
-    "total": 14.48,
+    "total": 15.71,
     "shop": "amazon",
     "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-13T06:44:51.834Z"
+    "lastOk": "2026-12-14T05:28:58.617Z"
    },
    "liters": 7.92,
    "image": "images/fanta-tutti-frutti-zero.jpg"
@@ -878,22 +955,22 @@
     },
     {
      "d": "2026-12-14",
-     "p": 23.76
+     "p": 25.78
     }
    ],
    "best": {
     "key": "amazon:B0CRSPJQ42",
-    "total": 23.76,
+    "total": 25.78,
     "shop": "amazon",
     "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-13T06:45:13.421Z"
+    "lastOk": "2026-12-14T05:29:16.585Z"
    },
    "liters": 7.92,
    "image": "images/fanta-zero-orange.jpg",
    "cheaper": {
     "key": "amazon:B0767W56M9",
-    "total": 17,
+    "total": 18.45,
     "seller": "Lieferfrucht (61 % positiv)"
    }
   },
@@ -905,16 +982,16 @@
     },
     {
      "d": "2026-12-14",
-     "p": 16.39
+     "p": 17.78
     }
    ],
    "best": {
     "key": "amazon:B0G25XRGCC",
-    "total": 16.39,
+    "total": 17.78,
     "shop": "amazon",
     "seller": "Pennguin-DE (89 % positiv)",
     "fresh": true,
-    "lastOk": "2026-12-13T23:23:21.150Z"
+    "lastOk": "2026-12-14T05:30:22.242Z"
    },
    "liters": 7.92,
    "image": "images/lipton-ice-tea-sparkling-zitrone-zero.jpg"
@@ -927,16 +1004,16 @@
     },
     {
      "d": "2026-12-14",
-     "p": 22.8
+     "p": 24.74
     }
    ],
    "best": {
     "key": "amazon:B09QQ8YGRL",
-    "total": 22.8,
+    "total": 24.74,
     "shop": "amazon",
     "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-13T06:45:58.536Z"
+    "lastOk": "2026-12-14T05:30:39.105Z"
    },
    "liters": 7.92,
    "image": "images/paulaner-spezi-zero.jpg"
@@ -949,16 +1026,16 @@
     },
     {
      "d": "2026-12-14",
-     "p": 9.52
+     "p": 10.33
     }
    ],
    "best": {
     "key": "amazon:B0DJMFK1VY",
-    "total": 9.52,
+    "total": 10.33,
     "shop": "amazon",
     "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-13T06:46:18.327Z"
+    "lastOk": "2026-12-14T05:31:18.688Z"
    },
    "liters": 6,
    "image": "images/pfanner-eistee-pfirsich-zero.jpg"
@@ -971,16 +1048,16 @@
     },
     {
      "d": "2026-12-14",
-     "p": 23.76
+     "p": 25.78
     }
    ],
    "best": {
     "key": "amazon:B0C6MYTLMD",
-    "total": 23.76,
+    "total": 25.78,
     "shop": "amazon",
     "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-13T06:46:57.808Z"
+    "lastOk": "2026-12-14T05:31:57.913Z"
    },
    "liters": 7.92,
    "image": "images/sprite-zero.jpg"
@@ -993,24 +1070,19 @@
     },
     {
      "d": "2026-12-14",
-     "p": 28.9
+     "p": 14.75
     }
    ],
    "best": {
-    "key": "amazon:B0CZXYD2XS",
-    "total": 28.9,
+    "key": "amazon:B01CFWDOZS",
+    "total": 14.75,
     "shop": "amazon",
-    "seller": "Infinity Commerce s.r.o (83 % positiv)",
+    "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-13T23:23:03.519Z"
+    "lastOk": "2026-12-14T05:27:17.108Z"
    },
    "liters": 7.92,
-   "image": "images/coca-cola-zero.jpg",
-   "cheaper": {
-    "key": "amazon:B086X52GJ1",
-    "total": 19.99,
-    "seller": "Lieferfrucht (61 % positiv)"
-   }
+   "image": "images/coca-cola-zero.jpg"
   },
   "schwip-schwap-zero-orange": {
    "history": [],
@@ -1026,16 +1098,16 @@
     },
     {
      "d": "2026-12-14",
-     "p": 20.4
+     "p": 22.14
     }
    ],
    "best": {
     "key": "amazon:B0CZTTFJ2V",
-    "total": 20.4,
+    "total": 22.14,
     "shop": "amazon",
     "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-13T06:46:39.375Z"
+    "lastOk": "2026-12-14T05:31:36.800Z"
    },
    "liters": 7.92,
    "image": "images/spezi-zero.jpg"
@@ -1054,16 +1126,16 @@
     },
     {
      "d": "2026-12-14",
-     "p": 30
+     "p": 32.55
     }
    ],
    "best": {
     "key": "amazon:B0DQV8QPX9",
-    "total": 30,
+    "total": 32.55,
     "shop": "amazon",
     "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-13T18:15:50.157Z"
+    "lastOk": "2026-12-14T05:30:55.209Z"
    },
    "liters": 12,
    "image": "https://m.media-amazon.com/images/I/71N6YMMH1DL._AC_SL1500_.jpg"
@@ -1075,9 +1147,9 @@
    "image": null
   }
  },
- "updated": "2026-12-13T23:23:26.083Z",
+ "updated": "2026-12-14T05:32:02.588Z",
  "lastRun": {
-  "at": "2026-12-13T23:23:26.083Z",
+  "at": "2026-12-14T05:32:02.588Z",
   "blocked": 0
  },
  "searchTried": {
