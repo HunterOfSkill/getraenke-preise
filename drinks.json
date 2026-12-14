@@ -342,23 +342,21 @@
   },
   {
     "id": "sonstiges-1",
-    "name": "Amazon-Artikel 1",
+    "name": "Kaustangen für Hunde",
     "extra": true,
-    "autoName": true,
     "offers": [
       {
-        "url": "https://amzn.eu/d/03YBwS7x"
+        "url": "https://www.amazon.de/dp/B0H8VLLHZL"
       }
     ]
   },
   {
     "id": "sonstiges-2",
-    "name": "Amazon-Artikel 2",
+    "name": "Kaustangen für Hunde",
     "extra": true,
-    "autoName": true,
     "offers": [
       {
-        "url": "https://amzn.eu/d/0gQWLdJr"
+        "url": "https://www.amazon.de/dp/B0H8V4KCP7"
       }
     ]
   }
