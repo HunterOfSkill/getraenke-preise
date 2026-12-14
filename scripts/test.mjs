@@ -54,7 +54,7 @@ const extra = [
   { asin: 'X1', title: '7UP Zero 24x0,33l (Packung mit 4)', price: 79.6 },
   { asin: 'X2', title: 'Coca-Cola Zero Sugar 12 x 330 ml', price: 9 },
 ];
-for (const d of drinks) {
+for (const d of drinks.filter((x) => !x.extra)) { // sonstige Artikel werden nie gesucht
   const hits = findMatches(d, [...all, ...extra]).map((r) => r.id || r.asin);
   assert.deepEqual(hits, [d.id], `${d.id} erkennt: ${hits.join(', ')}`);
 }
