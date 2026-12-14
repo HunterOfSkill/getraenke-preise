@@ -43,7 +43,7 @@ a { color: var(--link); }
 [hidden] { display: none !important; }
 
 /* ---------- Glas-Bausteine ---------- */
-.card, .btn, .pill, .controls input, .controls select, .plot .tip, .buy-item, .buy-hint, .wish-form input, .sync, .ptr {
+.card, .btn, .pill, .controls input, .controls select, .plot .tip, .buy-item, .buy-hint, .wish-form input, .sync, .ptr, .admin-box {
   background: var(--glass-sheen), var(--glass-tint);
   -webkit-backdrop-filter: var(--glass-filter);
   backdrop-filter: var(--glass-filter);
@@ -272,6 +272,15 @@ body.pull-back header, body.pull-back main, body.pull-back footer { transition: 
 @keyframes ptr-spin { to { transform: rotate(360deg); } }
 
 .buy-box { margin: 0 0 16px; }
+/* Admin-Ansicht (nur auf dem eigenen Handy) */
+header h1 { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.admin-box { margin: 0 0 16px; padding: 12px 14px; border-radius: var(--radius); font-size: .9rem; }
+.admin-box h2 { margin: 0 0 6px; font-size: 1rem; font-weight: 800; }
+.admin-row { display: grid; grid-template-columns: 38px auto 1fr; align-items: baseline; column-gap: 10px; padding: 3px 0; }
+.admin-row span, .admin-row small { color: var(--muted); }
+.admin-row small { text-align: right; font-size: .8rem; }
+.admin-hint { margin: 6px 0 0; font-size: .82rem; color: var(--muted); }
+.admin-off { margin-top: 10px; font-size: .82rem; padding: 6px 12px; }
 .buy-box h2 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 800; text-shadow: 0 1px 10px rgba(29, 15, 56, .8); }
 .buy-list { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 8px; scrollbar-width: none; }
 .buy-list::-webkit-scrollbar { display: none; }

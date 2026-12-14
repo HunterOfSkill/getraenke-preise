@@ -14,6 +14,7 @@ import {
   refreshDue, shortTitle, resolveShort,
 } from './lib.mjs';
 import { parseAod } from './aod.mjs';
+import { VERSION } from './version.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -487,7 +488,7 @@ if (blockedCount) {
   data.pauseUntil = new Date(Date.now() + PAUSE_HOURS * 3600e3).toISOString();
   log(`⏸ Abfrage blockiert – stündliche Aktualisierung pausiert bis ${new Date(data.pauseUntil).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' })} Uhr`);
 } else if (okCount) delete data.pauseUntil;
-data.lastRun = { at: new Date().toISOString(), blocked: blockedCount };
+data.lastRun = { at: new Date().toISOString(), blocked: blockedCount, version: VERSION }; // Version zeigt die Admin-Ansicht
 await fs.mkdir(path.dirname(dataFile), { recursive: true });
 await fs.writeFile(dataFile, JSON.stringify(data, null, 1) + '\n');
 if (changedDrinks) await fs.writeFile(drinksFile, JSON.stringify(drinks, null, 2) + '\n');

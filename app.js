@@ -1,4 +1,5 @@
 import { offerInfo, SHOP_NAMES, sellerRating, sellerName, buyAdvice, buyWhy, parsePrice } from './scripts/lib.mjs';
+import { VERSION, BUILT } from './scripts/version.mjs';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -378,8 +379,9 @@ models = drinks.map(model);
 function showSummary() {
   const ups = models.filter((m) => m.c?.delta > 0).length;
   const downs = models.filter((m) => m.c?.delta < 0).length;
+  const n = models.filter((m) => !m.d.extra).length, extra = models.length - n; // Sonstiges zählt nicht als Getränk
   $('#summary').innerHTML = models.length
-    ? `<span class="pill">${models.length} Getränke</span>` +
+    ? `<span class="pill">${n} Getränke${extra ? ` · ${extra} Sonstiges` : ''}</span>` +
       (ups ? `<span class="pill up">▲ ${ups} teurer</span>` : '') +
       (downs ? `<span class="pill down">▼ ${downs} günstiger</span>` : '')
     : '';
@@ -430,7 +432,52 @@ function setOpen(el, open, reveal = false) {
   }
 }
 
+// ---------- Admin-Ansicht: nur auf dem eigenen Handy ----------
+// Ein- und ausschalten: 5× schnell auf die Überschrift tippen (im Browser geht auch #admin am Ende der Adresse).
+// Gemerkt wird das nur auf diesem Gerät – andere sehen die Ansicht nicht.
+const isAdmin = () => localStorage.getItem('admin') === '1';
+const adminFromHash = () => {
+  if (location.hash !== '#admin') return false;
+  localStorage.setItem('admin', '1');
+  history.replaceState(null, '', location.pathname + location.search);
+  return true;
+};
+adminFromHash();
+addEventListener('hashchange', () => { if (adminFromHash()) renderAdmin(); });
+const when = (ts) => (isToday(ts) ? 'heute ' : dmy(ts) + ' ') + hm(ts);
+function renderAdmin() {
+  const box = $('#admin');
+  box.hidden = !isAdmin();
+  if (box.hidden) return;
+  const run = data.lastRun || {};
+  let hint = '';
+  if (run.version == null || run.version < VERSION) hint = '⏳ Der Pi meldet die neue Version mit seinem nächsten Upload (tagsüber etwa jede Stunde).';
+  else if (run.version > VERSION) hint = `↻ Es gibt schon Version ${run.version} – oben herunterziehen, dann lädt die App sie.`;
+  box.innerHTML = `<h2>🔧 Admin</h2>
+    <div class="admin-row"><span>App</span><b>Version ${VERSION}</b><small>${esc(when(BUILT))}</small></div>
+    <div class="admin-row"><span>Pi</span><b>${run.version != null ? `Version ${run.version}` : 'ältere Version'}</b><small>${run.at ? `Upload ${esc(when(run.at))}` : ''}</small></div>
+    ${hint ? `<p class="admin-hint">${esc(hint)}</p>` : ''}
+    <button type="button" class="btn admin-off">Admin-Ansicht ausblenden</button>`;
+}
+let titleTaps = [];
+$('header h1').addEventListener('click', () => {
+  const now = Date.now();
+  titleTaps = titleTaps.filter((t) => now - t < 3000).concat(now);
+  if (titleTaps.length < 5) return;
+  titleTaps = [];
+  localStorage.setItem('admin', isAdmin() ? '0' : '1');
+  renderAdmin();
+  syncMsg(isAdmin() ? '🔧 Admin-Ansicht an' : 'Admin-Ansicht aus', 1600);
+});
+$('#admin').addEventListener('click', (e) => {
+  if (!e.target.closest('.admin-off')) return;
+  localStorage.setItem('admin', '0');
+  renderAdmin();
+  syncMsg('Admin-Ansicht aus – 5× auf die Überschrift tippen holt sie zurück', 2600);
+});
+
 function render() {
+  renderAdmin();
   for (const m of models) m.advice = buyAdvice(m.info, { wish: wishOf(m.d) });
   renderBuy();
   const q = $('#q').value.trim().toLowerCase();
@@ -524,7 +571,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 // Vom Home-Bildschirm aus setzt das iPhone die App oft nur fort, statt sie neu zu laden. Deshalb prüft
 // sie bei jedem Öffnen: Gibt es eine neue App-Version, lädt sie sich einmal neu. Neue Preise und
 // Wunschpreise übernimmt sie ohne Neuladen – so bleibt auch das Kippen eingeschaltet.
-const CODE_FILES = ['./', 'app.js', 'style.css', 'cola.js', 'scripts/lib.mjs'];
+const CODE_FILES = ['./', 'app.js', 'style.css', 'cola.js', 'scripts/lib.mjs', 'scripts/version.mjs'];
 const codeOf = (cache) => Promise.all(CODE_FILES.map((f) => fetch(f, { cache }).then((r) => {
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.text();

@@ -336,3 +336,9 @@ import { shortTitle, resolveShort } from './lib.mjs';
   assert.equal(await resolveShort('https://amzn.eu/d/x', { fetchImpl: async () => { throw new Error('offline'); } }), null);
   console.log('Sonstige Artikel ok ✔');
 }
+
+// App-Version für die Admin-Ansicht
+import { VERSION, BUILT } from './version.mjs';
+assert.ok(Number.isInteger(VERSION) && VERSION > 0, 'VERSION');
+assert.ok(!Number.isNaN(Date.parse(BUILT)), 'BUILT');
+console.log(`App-Version ${VERSION} ok ✔`);

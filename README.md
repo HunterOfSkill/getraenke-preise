@@ -80,6 +80,7 @@ Nach dem Absenden trägt ein Bot die Änderung ein und schließt das Issue. Der 
 | Datei | Inhalt |
 |---|---|
 | `drinks.json` | Deine Getränkeliste mit Links und Wunschpreisen |
+| `scripts/version.mjs` | App-Version für die Admin-Ansicht. Bei jeder Code-Änderung `node scripts/bump-version.mjs` ausführen |
 | `data/prices.json` | Preise und Verlauf (schreibt der Bot) |
 | `config.json` | GitHub-Name, Repo-Name, PLZ |
 | `scripts/update.mjs` | Holt die Preise |
