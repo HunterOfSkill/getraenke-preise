@@ -6,6 +6,10 @@ const eur = (n) => n == null ? '–' : n.toLocaleString('de-DE', { style: 'curre
 const signed = (n) => (n > 0 ? '+' : '−') + Math.abs(n).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 const dmy = (d) => d ? new Date(d.length === 10 ? d + 'T12:00:00' : d).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) : '';
 const shopName = (s) => SHOP_NAMES[s] || (s ? s[0].toUpperCase() + s.slice(1) : 'Shop');
+// Wann ein Preis zuletzt abgerufen wurde: heute nur die Uhrzeit (die Preise kommen tagsüber stündlich), sonst das Datum
+const isToday = (ts) => !!ts && new Date(ts).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }) === todayBerlin;
+const hm = (ts) => new Date(ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' });
+const stand = (ts) => isToday(ts) ? hm(ts) : dmy(ts);
 
 // Daten laden. strict: bei einem Fehler nichts ersetzen (beim Aktualisieren im Hintergrund)
 let cfg, allDrinks, data, drinks, models = [];
@@ -39,7 +43,7 @@ function showStand() {
     const d = new Date(data.updated);
     $('#stand').textContent = `Stand: ${d.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Berlin' })}, ${d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' })} Uhr`;
   } else {
-    $('#stand').textContent = 'Noch keine Preise abgerufen – das passiert automatisch jeden Morgen.';
+    $('#stand').textContent = 'Noch keine Preise abgerufen – das passiert automatisch, tagsüber etwa jede Stunde.';
   }
 }
 showStand();
@@ -256,7 +260,9 @@ function card(m) {
     if (m.perLiter) where += ` · ${eur(m.perLiter)}/l`;
   }
   let warn = '';
-  if (best && !best.fresh) warn = `⚠ Heute nicht abrufbar – Preis vom ${dmy(best.lastOk)}`;
+  if (best && !best.fresh) warn = isToday(best.lastOk)
+    ? `⚠ Gerade nicht abrufbar – Preis von ${hm(best.lastOk)} Uhr`
+    : `⚠ Heute nicht abrufbar – Preis vom ${dmy(best.lastOk)}`;
   else if (best?.untrusted) warn = '⚠ Gibt es gerade nur bei Händlern mit schlechten Bewertungen.';
   else if (!best && offers.length) warn = '⚠ Noch kein Preis – wird beim nächsten Update geholt';
   else if (offers.some((o) => !o.rec)) warn = '⏳ Neuer Link – der Preis wird in spätestens 30 Minuten abgerufen.';
@@ -276,7 +282,7 @@ function card(m) {
     if (!r) status = 'noch nicht abgerufen';
     else if (r.status === 'unavailable') status = 'derzeit nicht verfügbar';
     else if (r.status === 'notfound') status = 'Seite nicht gefunden';
-    else if (r.status !== 'ok') status = `heute nicht abrufbar${r.lastOk ? ' · Stand ' + dmy(r.lastOk) : ''}`;
+    else if (r.status !== 'ok') status = `${isToday(r.lastOk) ? 'gerade' : 'heute'} nicht abrufbar${r.lastOk ? ' · Stand ' + stand(r.lastOk) + (isToday(r.lastOk) ? ' Uhr' : '') : ''}`;
     else if (r.untrusted) status = '⚠ nur Händler mit schlechten Bewertungen';
     const ship = r?.shipping > 0 ? `inkl. ${eur(r.shipping)} Versand` : r?.shipping === 0 ? 'Versand gratis' : '';
     const rest = (r?.sellers || []).filter((s) => !(s.seller === r.seller && s.total === r.total));
@@ -319,7 +325,7 @@ function card(m) {
   if (best) {
     seller = best.seller && !/^amazon/i.test(best.seller) ? sellerName(best.seller) : shopName(best.shop);
     if (best.untrusted) { const r = sellerRating(best.seller); seller = `⚠ ${seller}${r != null ? ` (${r} %)` : ''}`; }
-    else if (!best.fresh) seller = `⚠ Stand ${dmy(best.lastOk)} · ${seller}`;
+    else if (!best.fresh) seller = `⚠ Stand ${stand(best.lastOk)} · ${seller}`;
   }
   let short = '';
   if (!best && offers.length) short = '⚠ Noch kein Preis';

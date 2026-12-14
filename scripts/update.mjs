@@ -2,7 +2,8 @@
 //   node scripts/update.mjs              -> alle Getränke (einmal am Tag auch Suche nach günstigeren Angeboten)
 //   node scripts/update.mjs --search     -> Suche nach günstigeren Angeboten erzwingen
 //   node scripts/update.mjs --only <id>  -> nur ein Getränk
-//   node scripts/update.mjs --new        -> nur neu eingetragene Getränke/Links (schnell, für häufige Läufe)
+//   node scripts/update.mjs --new        -> nur neu eingetragene Getränke/Links (schnell, für häufige Läufe);
+//                                           tagsüber etwa stündlich zusätzlich alle bekannten Preise neu
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +11,7 @@ import * as cheerio from 'cheerio';
 import {
   parsePrice, parseEuro, priceFrom, parseSize, sameSize, nameTokens, normalize,
   offerInfo, upsertHistory, today, sleep, round2, findMatches, rankMatches, cleanTitle, dedupeName, staleAuto, pruneAlts, applyTrust, trustedSeller,
+  refreshDue,
 } from './lib.mjs';
 import { parseAod } from './aod.mjs';
 
@@ -39,14 +41,25 @@ const RULES = 3; // 3: Preise nur von schlecht bewerteten Händlern im Verlauf m
 const rulesChanged = data.rules !== RULES;
 delete data.suggestions; // früher Vorschläge zum Übernehmen – jetzt wird automatisch mitverfolgt
 
+// Tagsüber (7–23 Uhr) ruft ein --new-Lauf etwa jede Stunde auch alle bekannten Preise neu ab –
+// sonst fallen kurze Angebote und ausverkaufte Artikel erst am nächsten Morgen auf.
+// Gesucht wird dabei nicht zusätzlich. Hat Amazon zuletzt blockiert, pausiert das (Captchas werden nie umgangen).
+const startedAt = new Date().toISOString();
+const PAUSE_HOURS = 6;
+const refresh = newOnly && !only && refreshDue({
+  lastRefresh: data.lastRefresh, pauseUntil: data.pauseUntil, every: Number(config.preiseAlleMinuten ?? 60),
+});
+const quick = newOnly && !refresh; // nur neu eingetragene Getränke/Links
+
 // Welche Getränke werden in diesem Lauf bearbeitet?
 const needsWork = (d) => {
   if (!(d.offers || []).length) return data.searchTried[d.id] !== day; // ohne Link: höchstens 1 Suchversuch pro Tag
   return d.offers.some((o) => { const k = offerInfo(o.url)?.key; return !k || !data.offers[k] || data.offers[k].refresh; });
 };
 const altDue = (d) => (d.offers || []).length > 0 && (forceSearch || data.altSearched[d.id] !== day);
-const targets = new Set(drinks.filter((d) => (!only || d.id === only) && (!newOnly || rulesChanged || needsWork(d) || altDue(d))).map((d) => d.id));
-if (newOnly && !targets.size) process.exit(3); // nichts zu tun
+const targets = new Set(drinks.filter((d) => (!only || d.id === only) && (!quick || rulesChanged || needsWork(d) || altDue(d))).map((d) => d.id));
+if (quick && !targets.size) process.exit(3); // nichts zu tun
+if (refresh) log('⏱ Tagsüber-Aktualisierung: alle Preise neu abrufen');
 
 // ---------- Browser ----------
 const { chromium } = await import('playwright');
@@ -336,7 +349,7 @@ for (const d of drinks) {
       if (info?.key) { o.url = info.url; changedDrinks = true; }
     }
     if (!info?.key) { log('  ✗ Link nicht erkannt:', o.url); continue; }
-    if (newOnly && data.offers[info.key] && !data.offers[info.key].refresh) continue; // schon bekannt
+    if (quick && data.offers[info.key] && !data.offers[info.key].refresh) continue; // schon bekannt
 
     let res;
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -442,6 +455,11 @@ for (const k of Object.keys(data.offers)) if (!usedKeys.has(k)) delete data.offe
 for (const [asin, when] of Object.entries(data.dropped)) if (Date.parse(day) - Date.parse(when) >= 14 * 864e5) delete data.dropped[asin];
 if (!only) data.rules = RULES;
 if ((!only && !newOnly) || okCount) data.updated = new Date().toISOString();
+if (!only && !quick) data.lastRefresh = startedAt; // alle Preise abgerufen (morgens oder tagsüber)
+if (blockedCount) {
+  data.pauseUntil = new Date(Date.now() + PAUSE_HOURS * 3600e3).toISOString();
+  log(`⏸ Abfrage blockiert – stündliche Aktualisierung pausiert bis ${new Date(data.pauseUntil).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' })} Uhr`);
+} else if (okCount) delete data.pauseUntil;
 data.lastRun = { at: new Date().toISOString(), blocked: blockedCount };
 await fs.mkdir(path.dirname(dataFile), { recursive: true });
 await fs.writeFile(dataFile, JSON.stringify(data, null, 1) + '\n');

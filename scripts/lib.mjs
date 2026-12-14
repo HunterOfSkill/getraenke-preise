@@ -8,6 +8,23 @@ export function today(date = new Date()) {
   return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(date);
 }
 
+// Stunde (0–23) in Berlin
+export function berlinHour(date = new Date()) {
+  return Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: 'numeric', hourCycle: 'h23' }).format(date)) % 24;
+}
+
+// Tagsüber alle bekannten Preise neu abrufen? Zwischen `from` und `to` Uhr, frühestens `every`
+// Minuten nach dem letzten Abruf (5 Minuten Spielraum, weil der Pi alle 30 Minuten nachschaut),
+// und nicht während einer Pause, nachdem Amazon blockiert hat.
+export function refreshDue({ now = Date.now(), lastRefresh, pauseUntil, every = 60, from = 7, to = 23 } = {}) {
+  if (!(every > 0)) return false;
+  const h = berlinHour(new Date(now));
+  if (h < from || h >= to) return false;
+  if (pauseUntil && now < Date.parse(pauseUntil)) return false;
+  const last = lastRefresh ? Date.parse(lastRefresh) : 0;
+  return now - last >= (every - 5) * 60000;
+}
+
 // "12,99 €", "1.234,56", "12.99" (JSON-LD) -> Zahl
 export function parsePrice(t) {
   if (t == null) return null;

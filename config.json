@@ -2,5 +2,6 @@
   "owner": "HunterOfSkill",
   "repo": "getraenke-preise",
   "plz": "68753",
-  "minBewertung": 80
+  "minBewertung": 80,
+  "preiseAlleMinuten": 60
 }

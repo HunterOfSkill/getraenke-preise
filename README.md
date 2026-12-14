@@ -3,7 +3,8 @@
 Persönliche Preis-App für den Getränkekühlschrank. Zeigt für jedes Getränk den
 günstigsten Preis über alle hinterlegten Links (Amazon inkl. aller Verkäufer,
 Joybuy, andere Shops), mit Preisverlauf. **Rot = teurer, Grün = günstiger** als beim
-letzten Update. Aktualisiert sich jeden Morgen automatisch.
+letzten Update. Aktualisiert sich automatisch: morgens alle Preise samt Suche nach günstigeren
+Angeboten, tagsüber (7–23 Uhr) etwa jede Stunde alle Preise.
 
 ## Einmalig einrichten
 
@@ -35,7 +36,9 @@ Nach dem Absenden trägt ein Bot die Änderung ein und schließt das Issue. Der 
 ## Wie die Preise geholt werden
 
 - Läuft als **Home-Assistant-Add-on** auf dem Raspberry Pi (`getraenke-addon/`): täglich 6:23 Uhr alle
-  Preise, alle 30 Minuten neu eingetragene Getränke. Einrichtung: in Home Assistant unter
+  Preise, alle 30 Minuten neu eingetragene Getränke, tagsüber (7–23 Uhr) etwa stündlich alle Preise
+  (`preiseAlleMinuten` in `config.json`, `0` = aus). Zeigt Amazon ein Captcha, pausiert das stündliche
+  Abrufen 6 Stunden – Captchas werden nie umgangen. Einrichtung: in Home Assistant unter
   *Einstellungen → Add-ons → Add-on Store → ⋮ → Repositories* diese Repo-URL hinzufügen und
   „Getränke-Preise“ installieren. Protokoll im Reiter *Protokoll* des Add-ons.
 - Ohne Home Assistant (normales Raspberry Pi OS): `curl -fsSL https://raw.githubusercontent.com/HunterOfSkill/getraenke-preise/main/pi/setup.sh | bash`

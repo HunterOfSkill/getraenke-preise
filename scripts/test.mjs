@@ -266,3 +266,25 @@ import { buyAdvice } from './lib.mjs';
   assert.equal(buyAdvice({ history: [], best: null }, { wish: 99 }), null);
   console.log('Kaufempfehlung ok ✔');
 }
+
+// Tagsüber etwa stündlich alle Preise neu abrufen
+import { berlinHour, refreshDue } from './lib.mjs';
+{
+  const at = (s) => Date.parse(s);
+  assert.equal(berlinHour(new Date('2026-12-14T10:30:00Z')), 11); // Winterzeit: UTC+1
+  assert.equal(berlinHour(new Date('2026-07-14T10:30:00Z')), 12); // Sommerzeit: UTC+2
+  assert.equal(berlinHour(new Date('2026-12-14T23:10:00Z')), 0);  // Mitternacht ist 0, nicht 24
+  const noon = at('2026-12-14T11:00:00Z'); // 12 Uhr in Berlin
+  assert.equal(refreshDue({ now: noon }), true); // noch nie aktualisiert
+  assert.equal(refreshDue({ now: noon, lastRefresh: '2026-12-14T10:00:00Z' }), true);   // vor 60 Minuten
+  assert.equal(refreshDue({ now: noon, lastRefresh: '2026-12-14T10:04:00Z' }), true);   // vor 56 Minuten (Spielraum)
+  assert.equal(refreshDue({ now: noon, lastRefresh: '2026-12-14T10:30:00Z' }), false);  // vor 30 Minuten
+  assert.equal(refreshDue({ now: noon, every: 0 }), false); // ausgeschaltet
+  assert.equal(refreshDue({ now: noon, pauseUntil: '2026-12-14T15:00:00Z' }), false);   // Pause nach Sperre
+  assert.equal(refreshDue({ now: noon, pauseUntil: '2026-12-14T10:59:00Z' }), true);    // Pause vorbei
+  assert.equal(refreshDue({ now: at('2026-12-14T05:30:00Z') }), false); // 6:30 Uhr: vor 7 Uhr nicht
+  assert.equal(refreshDue({ now: at('2026-12-14T06:00:00Z') }), true);  // 7:00 Uhr
+  assert.equal(refreshDue({ now: at('2026-12-14T21:59:00Z') }), true);  // 22:59 Uhr
+  assert.equal(refreshDue({ now: at('2026-12-14T22:00:00Z') }), false); // 23 Uhr: Nachtruhe
+  console.log('Stündliche Aktualisierung ok ✔');
+}
