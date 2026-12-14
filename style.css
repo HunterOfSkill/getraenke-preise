@@ -43,7 +43,7 @@ a { color: var(--link); }
 [hidden] { display: none !important; }
 
 /* ---------- Glas-Bausteine ---------- */
-.card, .btn, .pill, .controls input, .controls select, .plot .tip, .buy-item, .buy-hint, .wish-form input, .sync {
+.card, .btn, .pill, .controls input, .controls select, .plot .tip, .buy-item, .buy-hint, .wish-form input, .sync, .ptr {
   background: var(--glass-sheen), var(--glass-tint);
   -webkit-backdrop-filter: var(--glass-filter);
   backdrop-filter: var(--glass-filter);
@@ -255,6 +255,21 @@ footer a { color: var(--muted); }
 }
 .sync.out { opacity: 0; transform: translate(-50%, 6px); }
 
+/* Ganz oben nach unten ziehen = aktualisieren */
+.ptr {
+  position: fixed; z-index: 21; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 6px);
+  width: 42px; height: 42px; margin-left: -21px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.35rem; font-weight: 800; line-height: 1;
+  opacity: 0; transform: translateY(-60px); pointer-events: none;
+}
+.ptr span { display: block; }
+body.pulling header, body.pulling main, body.pulling footer { transform: translateY(var(--pull, 0px)); }
+body.pull-back header, body.pull-back main, body.pull-back footer { transition: transform .3s ease; }
+.ptr.ready span { color: var(--yellow); }
+.ptr.back { transition: transform .3s ease, opacity .3s ease; }
+.ptr.spin span { animation: ptr-spin .8s linear infinite; color: var(--yellow); }
+@keyframes ptr-spin { to { transform: rotate(360deg); } }
+
 .buy-box { margin: 0 0 16px; }
 .buy-box h2 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 800; text-shadow: 0 1px 10px rgba(29, 15, 56, .8); }
 .buy-list { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 8px; scrollbar-width: none; }
@@ -283,4 +298,6 @@ footer a { color: var(--muted); }
   .card.flash { animation: none; }
   .chev { transition: none; }
   .sync { transition: none; }
+  .ptr.back, body.pull-back header, body.pull-back main, body.pull-back footer { transition: none; }
+  .ptr.spin span { animation-duration: 2.4s; }
 }

@@ -19,6 +19,13 @@ const S = {
 let bubbles = [];
 let foam = [];
 
+// Kleiner Schubs von außen, z. B. beim Aktualisieren durch Herunterziehen
+addEventListener('cola-kick', (e) => {
+  if (reduceMotion.matches) return;
+  S.vel += Number(e.detail) || 0;
+  S.energy = Math.min(1.4, S.energy + 0.35);
+});
+
 function resize() {
   if (!canvas) return;
   const r = canvas.getBoundingClientRect();

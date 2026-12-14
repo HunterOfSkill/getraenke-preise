@@ -533,9 +533,13 @@ function syncMsg(text, ms = 0) {
   if (ms) syncTimer = setTimeout(() => { syncEl.classList.add('out'); syncTimer = setTimeout(() => { syncEl.hidden = true; }, 350); }, ms);
 }
 
+// Wann der Pi die Preise zuletzt geholt hat, z. B. " · Preise von 12:04 Uhr"
+const pricesAt = () => !data.updated ? '' : isToday(data.updated) ? ` · Preise von ${hm(data.updated)} Uhr` : ` · Preise vom ${dmy(data.updated)}`;
+
 let syncing = false, lastSync = Date.now();
-async function syncOnOpen() {
-  if (document.hidden || syncing || Date.now() - lastSync < 3000) return;
+async function syncOnOpen(force) {
+  const forced = force === true; // als Event-Handler kommt hier ein Event an
+  if (syncing || (!forced && (document.hidden || Date.now() - lastSync < 3000))) return;
   syncing = true;
   syncMsg('↻ Aktualisiere …');
   try {
@@ -553,7 +557,7 @@ async function syncOnOpen() {
       models = drinks.map(model);
       showStand(); showSummary(); render();
     }
-    syncMsg(fresh ? '✓ Neue Preise geladen' : '✓ Alles aktuell', fresh ? 1800 : 1100);
+    syncMsg((fresh ? '✓ Neue Preise geladen' : '✓ Alles aktuell') + pricesAt(), fresh ? 2400 : 1800);
   } catch {
     syncMsg('⚠ Offline – du siehst den letzten Stand', 2200); // alles bleibt, wie es ist
   } finally {
@@ -564,3 +568,61 @@ async function syncOnOpen() {
 document.addEventListener('visibilitychange', syncOnOpen);
 addEventListener('pageshow', (e) => { if (e.persisted) syncOnOpen(); });
 addEventListener('focus', syncOnOpen);
+
+// Ganz oben nach unten ziehen: wie beim Öffnen neue Preise (und eine neue App-Version) laden
+const ptr = $('#ptr'), ptrIcon = ptr.firstElementChild;
+const PULL_GO = 64, PULL_MAX = 96, PULL_HIDE = -54, PULL_BUSY = 58;
+let pull = null, pullTimer; // pull: { x, y, d, decided }
+const atTop = () => (document.scrollingElement || document.documentElement).scrollTop <= 0;
+// d = wie weit gezogen: Die Seite rutscht so weit nach unten, darüber erscheint der Kreis
+function setPull(d, animate = false) {
+  const b = document.body;
+  clearTimeout(pullTimer);
+  b.classList.add('pulling');
+  b.classList.toggle('pull-back', animate);
+  b.style.setProperty('--pull', `${Math.round(d)}px`);
+  if (d === 0) pullTimer = setTimeout(() => b.classList.remove('pulling', 'pull-back'), animate ? 320 : 0);
+  ptr.classList.toggle('back', animate);
+  ptr.classList.toggle('ready', d >= PULL_GO);
+  ptr.style.opacity = String(Math.min(1, d / (PULL_GO * 0.6)));
+  ptr.style.transform = `translateY(${Math.round(PULL_HIDE + d)}px)`;
+  if (!ptr.classList.contains('spin')) ptrIcon.style.transform = `rotate(${Math.round(d * 4)}deg)`;
+}
+function onPullMove(e) {
+  if (!pull) return;
+  const t = e.touches[0], dx = t.clientX - pull.x, dy = t.clientY - pull.y;
+  if (!pull.decided) {
+    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+    pull.decided = true;
+    if (dy <= 0 || Math.abs(dx) > Math.abs(dy) || !atTop()) { endPull(false); return; } // normales Scrollen oder Wischen
+  }
+  e.preventDefault(); // statt des Gummiband-Effekts erscheint oben der Kreis
+  pull.d = Math.min(PULL_MAX, Math.max(0, dy) * 0.5);
+  setPull(pull.d);
+}
+function endPull(go) {
+  removeEventListener('touchmove', onPullMove);
+  const d = pull?.d || 0;
+  pull = null;
+  if (go && d >= PULL_GO) refreshNow();
+  else if (d > 0) setPull(0, true);
+}
+addEventListener('touchstart', (e) => {
+  if (pull || syncing || e.touches.length !== 1 || !atTop() || e.target.closest?.('input, select, textarea, .plot, .buy-list')) return;
+  pull = { x: e.touches[0].clientX, y: e.touches[0].clientY, d: 0, decided: false };
+  addEventListener('touchmove', onPullMove, { passive: false });
+}, { passive: true });
+addEventListener('touchend', () => { if (pull) endPull(true); });
+addEventListener('touchcancel', () => { if (pull) endPull(false); });
+
+async function refreshNow() {
+  ptr.classList.add('spin');
+  ptrIcon.style.transform = '';
+  setPull(PULL_BUSY, true);
+  dispatchEvent(new CustomEvent('cola-kick', { detail: 0.6 })); // die Cola schwappt kurz mit
+  const t0 = Date.now();
+  await syncOnOpen(true);
+  await new Promise((r) => setTimeout(r, Math.max(0, 700 - (Date.now() - t0)))); // Kreis kurz sichtbar lassen
+  ptr.classList.remove('spin');
+  setPull(0, true);
+}
