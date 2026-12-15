@@ -446,15 +446,16 @@ adminFromHash();
 addEventListener('hashchange', () => { if (adminFromHash()) renderAdmin(); });
 const when = (ts) => (isToday(ts) ? 'heute ' : dmy(ts) + ' ') + hm(ts);
 function renderAdmin() {
-  const box = $('#admin');
-  box.hidden = !isAdmin();
+  const box = $('#admin'), ver = $('#ver');
+  ver.textContent = `v${VERSION}`;
+  ver.title = `App-Version ${VERSION}, hochgeladen ${when(BUILT)}`;
+  ver.hidden = box.hidden = !isAdmin();
   if (box.hidden) return;
   const run = data.lastRun || {};
   let hint = '';
   if (run.version == null || run.version < VERSION) hint = '⏳ Der Pi meldet die neue Version mit seinem nächsten Upload (tagsüber etwa jede Stunde).';
   else if (run.version > VERSION) hint = `↻ Es gibt schon Version ${run.version} – oben herunterziehen, dann lädt die App sie.`;
   box.innerHTML = `<h2>🔧 Admin</h2>
-    <div class="admin-row"><span>App</span><b>Version ${VERSION}</b><small>${esc(when(BUILT))}</small></div>
     <div class="admin-row"><span>Pi</span><b>${run.version != null ? `Version ${run.version}` : 'ältere Version'}</b><small>${run.at ? `Upload ${esc(when(run.at))}` : ''}</small></div>
     ${hint ? `<p class="admin-hint">${esc(hint)}</p>` : ''}
     <button type="button" class="btn admin-off">Admin-Ansicht ausblenden</button>`;

@@ -273,6 +273,8 @@ body.pull-back header, body.pull-back main, body.pull-back footer { transition: 
 
 .buy-box { margin: 0 0 16px; }
 /* Admin-Ansicht (nur auf dem eigenen Handy) */
+.top h1 { white-space: nowrap; flex-shrink: 0; }
+.ver { align-self: center; margin-right: auto; margin-left: -4px; padding: 1px 6px; border-radius: 999px; font-size: .68rem; font-weight: 700; color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); }
 header h1 { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 .admin-box { margin: 0 0 16px; padding: 12px 14px; border-radius: var(--radius); font-size: .9rem; }
 .admin-box h2 { margin: 0 0 6px; font-size: 1rem; font-weight: 800; }
@@ -311,3 +313,4 @@ header h1 { touch-action: manipulation; -webkit-user-select: none; user-select: 
   .ptr.back, body.pull-back header, body.pull-back main, body.pull-back footer { transition: none; }
   .ptr.spin span { animation-duration: 2.4s; }
 }
+@media (max-width: 384px) { .top h1 { font-size: 1.7rem; } }
