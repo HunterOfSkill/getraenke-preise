@@ -449,7 +449,8 @@ function renderAdmin() {
   const box = $('#admin'), ver = $('#ver');
   ver.textContent = `v${VERSION}`;
   ver.title = `App-Version ${VERSION}, hochgeladen ${when(BUILT)}`;
-  ver.hidden = box.hidden = !isAdmin();
+  ver.hidden = false; // die Versionsnummer steht immer da
+  box.hidden = !isAdmin();
   if (box.hidden) return;
   const run = data.lastRun || {};
   let hint = '';
