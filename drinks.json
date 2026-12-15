@@ -378,7 +378,12 @@
       "normal",
       "mini"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B0GVP53Q11",
+        "auto": true
+      }
+    ]
   },
   {
     "id": "lenor-amethyst-bluetentraum",
@@ -394,6 +399,11 @@
       "12 x 38|12x38"
     ],
     "exclude": [],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B0GKV1VLQD",
+        "auto": true
+      }
+    ]
   }
 ]
