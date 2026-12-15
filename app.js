@@ -379,7 +379,7 @@ models = drinks.map(model);
 function showSummary() {
   const ups = models.filter((m) => m.c?.delta > 0).length;
   const downs = models.filter((m) => m.c?.delta < 0).length;
-  const n = models.filter((m) => !m.d.extra).length, extra = models.length - n; // Sonstiges zählt nicht als Getränk
+  const n = models.filter((m) => !m.d.extra && !m.d.group).length, extra = models.filter((m) => m.d.extra).length; // Sonstiges zählt nicht als Getränk
   $('#summary').innerHTML = models.length
     ? `<span class="pill">${n} Getränke${extra ? ` · ${extra} Sonstiges` : ''}</span>` +
       (ups ? `<span class="pill up">▲ ${ups} teurer</span>` : '') +
@@ -478,13 +478,24 @@ $('#admin').addEventListener('click', (e) => {
   syncMsg('Admin-Ansicht aus – 5× auf die Überschrift tippen holt sie zurück', 2600);
 });
 
+let schatziView = localStorage.getItem('ansicht') === 'schatzi';
+$('#schatzi').addEventListener('click', () => {
+  schatziView = !schatziView;
+  localStorage.setItem('ansicht', schatziView ? 'schatzi' : '');
+  render();
+  scrollTo({ top: 0 });
+});
+
 function render() {
   renderAdmin();
+  $('#schatzi').setAttribute('aria-pressed', String(schatziView));
+  $('#schatzi').hidden = !models.some((m) => m.d.group === 'schatzi');
   for (const m of models) m.advice = buyAdvice(m.info, { wish: wishOf(m.d) });
   renderBuy();
   const q = $('#q').value.trim().toLowerCase();
   const sort = $('#sort').value;
-  const list = models.filter((m) => !q || m.d.name.toLowerCase().includes(q));
+  // Reiter "Schatzi ❤️": zeigt nur die Artikel der Gruppe "schatzi", sonst Getränke und Sonstiges
+  const list = models.filter((m) => (m.d.group === 'schatzi') === schatziView && (!q || m.d.name.toLowerCase().includes(q)));
   const num = (v) => v ?? Infinity;
   list.sort((a, b) => {
     const byName = a.d.name.localeCompare(b.d.name, 'de');

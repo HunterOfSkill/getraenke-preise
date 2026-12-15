@@ -430,7 +430,7 @@ for (const d of drinks) {
 
 // Bestpreis pro Getränk
 function computeDrink(d) {
-  const size = d.extra ? null : parseSize(d.size || d.name); // kein Preis pro Liter für sonstige Artikel
+  const size = d.extra || d.group ? null : parseSize(d.size || d.name); // kein Preis pro Liter für sonstige Artikel
   const cands = [];
   for (const o of d.offers || []) {
     const info = offerInfo(o.url);

@@ -361,5 +361,39 @@
       }
     ],
     "size": "840 g"
+  },
+  {
+    "id": "ob-extraprotect-super-plus",
+    "name": "o.b. ExtraProtect Super Plus",
+    "group": "schatzi",
+    "size": "2 x 36 Stück",
+    "ref": "o.b. ExtraProtect 5-in-1 Schutz Tampons, 2 x 36 Stk",
+    "search": "o.b. ExtraProtect 5-in-1 Schutz Tampons Super Plus 2 x 36",
+    "match": [
+      "o b",
+      "extraprotect",
+      "2 x 36|2x36"
+    ],
+    "exclude": [
+      "normal",
+      "mini"
+    ],
+    "offers": []
+  },
+  {
+    "id": "lenor-amethyst-bluetentraum",
+    "name": "Lenor Amethyst Blütentraum",
+    "group": "schatzi",
+    "size": "12 x 38 Wäschen",
+    "ref": "Lenor Weichspüler Amethyst Blütentraum,12x38 Wäschen",
+    "search": "Lenor Weichspüler Amethyst Blütentraum 12x38 Wäschen",
+    "match": [
+      "lenor",
+      "weichspueler",
+      "amethyst",
+      "12 x 38|12x38"
+    ],
+    "exclude": [],
+    "offers": []
   }
 ]

@@ -90,7 +90,7 @@ h1 {
   background-repeat: no-repeat; background-position: right 14px center, 0 0, 0 0; background-size: 12px 8px, auto, auto;
 }
 .controls select option { color: #111; }
-.summary-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin: 14px 0 4px; }
+.summary-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-start; margin: 14px 0 4px; }
 .summary { display: flex; gap: 8px; flex-wrap: wrap; }
 .pill { font-size: .85rem; padding: 5px 12px; border-radius: 999px; }
 .pill.up { color: var(--up); }
@@ -272,6 +272,7 @@ body.pull-back header, body.pull-back main, body.pull-back footer { transition: 
 @keyframes ptr-spin { to { transform: rotate(360deg); } }
 
 .buy-box { margin: 0 0 16px; }
+.tab[aria-pressed="true"] { background: linear-gradient(135deg, var(--pink), var(--red)); color: #fff; border-color: rgba(255,255,255,.5); }
 /* Admin-Ansicht (nur auf dem eigenen Handy) */
 .top h1 { white-space: nowrap; flex-shrink: 0; }
 .ver { align-self: center; margin-right: auto; margin-left: -4px; padding: 1px 6px; border-radius: 999px; font-size: .68rem; font-weight: 700; color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); }
