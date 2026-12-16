@@ -46,6 +46,11 @@
       {
         "url": "https://www.amazon.de/dp/B0DPKTTXQX",
         "auto": true
+      },
+      {
+        "url": "https://www.amazon.de/dp/B08L3P48RC",
+        "auto": true,
+        "alt": true
       }
     ]
   },
@@ -79,17 +84,17 @@
         "url": "https://www.amazon.de/dp/B086X52GJ1"
       },
       {
-        "url": "https://www.amazon.de/dp/B0GG5JLZ86",
-        "auto": true,
-        "alt": true
-      },
-      {
-        "url": "https://www.amazon.de/dp/B007C7KGKI",
-        "auto": true,
-        "alt": true
-      },
-      {
         "url": "https://www.amazon.de/dp/B0CZXYD2XS",
+        "auto": true,
+        "alt": true
+      },
+      {
+        "url": "https://www.amazon.de/dp/B0CPLN8STN",
+        "auto": true,
+        "alt": true
+      },
+      {
+        "url": "https://www.amazon.de/dp/B0BTY3R393",
         "auto": true,
         "alt": true
       }
@@ -178,6 +183,16 @@
         "url": "https://www.amazon.de/dp/B0767W56M9",
         "auto": true,
         "alt": true
+      },
+      {
+        "url": "https://www.amazon.de/dp/B00F52FQWK",
+        "auto": true,
+        "alt": true
+      },
+      {
+        "url": "https://www.amazon.de/dp/B008KGE2IW",
+        "auto": true,
+        "alt": true
       }
     ]
   },
@@ -202,6 +217,16 @@
         "url": "https://www.amazon.de/dp/B0G25XRGCC",
         "auto": true,
         "alt": true
+      },
+      {
+        "url": "https://www.amazon.de/dp/B07VZKZDZ6",
+        "auto": true,
+        "alt": true
+      },
+      {
+        "url": "https://www.amazon.de/dp/B0D72Q9LG5",
+        "auto": true,
+        "alt": true
       }
     ]
   },
@@ -224,6 +249,16 @@
       {
         "url": "https://www.amazon.de/dp/B09QQ8YGRL",
         "auto": true
+      },
+      {
+        "url": "https://www.amazon.de/dp/B0CZTMRMPY",
+        "auto": true,
+        "alt": true
+      },
+      {
+        "url": "https://www.amazon.de/dp/B0BXK3K15C",
+        "auto": true,
+        "alt": true
       }
     ]
   },
