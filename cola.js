@@ -7,7 +7,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const SPEZI = ['#f4b41f', '#ef7d16', '#e5332a', '#d81b80', '#4f2a85']; // gelb, orange, rot, pink, lila
 
-let W = 0, H = 0;
+let W = 0, H = 0, DPR = 0;
 const S = {
   target: 0,      // Neigung, die der Sensor meldet (Bogenmaß, 0 = Handy gerade)
   angle: 0,       // Neigung der Cola-Oberfläche (folgt dem Ziel mit Schwappen)
@@ -30,12 +30,16 @@ function resize() {
   if (!canvas) return;
   const r = canvas.getBoundingClientRect();
   const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
-  if (w === W && h === H) return; // z. B. nur die Safari-Leiste ein-/ausgeblendet
-  W = w; H = h;
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  // Gleiche Größe und Schärfe wie bisher? Dann nichts tun. Beim Zurückkehren in die App meldet das iPhone
+  // manchmal kurz eine falsche Größe oder Pixeldichte – deshalb wird das regelmäßig nachgeprüft (siehe unten).
+  if (w === W && h === H && dpr === DPR && canvas.width === Math.round(W * dpr)) return;
+  const sameSize = w === W && h === H;
+  W = w; H = h; DPR = dpr;
   canvas.width = Math.round(W * dpr);
   canvas.height = Math.round(H * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (sameSize && bubbles.length) { if (reduceMotion.matches) draw(); return; } // nur schärfer gestellt: Bläschen behalten
   const n = Math.round(Math.min(70, (W * H) / 6500));
   bubbles = Array.from({ length: n }, () => spawn(true));
   foam = Array.from({ length: Math.round(W / 7) }, () => ({ x: Math.random(), r: 1 + Math.random() * 2.6, o: Math.random() * 4 }));
@@ -313,4 +317,11 @@ if (canvas && ctx) {
       if (!document.hidden && !raf) { last = 0; raf = requestAnimationFrame(step); }
     });
   }
+  // Beim Zurückkehren (und sicherheitshalber jede Sekunde) Größe und Schärfe prüfen – sonst bleibt der
+  // Hintergrund verpixelt, wenn das iPhone beim Fortsetzen kurz falsche Werte gemeldet hat
+  const recheck = () => { resize(); setTimeout(resize, 300); setTimeout(resize, 1000); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) recheck(); });
+  addEventListener('pageshow', recheck);
+  addEventListener('orientationchange', recheck);
+  setInterval(() => { if (!document.hidden) resize(); }, 1000);
 }
