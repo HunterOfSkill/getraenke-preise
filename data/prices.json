@@ -1529,6 +1529,10 @@
     {
      "d": "2026-12-17",
      "p": 42.19
+    },
+    {
+     "d": "2026-12-18",
+     "p": 42.19
     }
    ],
    "best": {
@@ -1569,6 +1573,10 @@
     },
     {
      "d": "2026-12-17",
+     "p": 32.16
+    },
+    {
+     "d": "2026-12-18",
      "p": 32.16
     }
    ],
@@ -1611,6 +1619,10 @@
     {
      "d": "2026-12-17",
      "p": 22.34
+    },
+    {
+     "d": "2026-12-18",
+     "p": 22.34
     }
    ],
    "best": {
@@ -1644,6 +1656,10 @@
     },
     {
      "d": "2026-12-17",
+     "p": 23.76
+    },
+    {
+     "d": "2026-12-18",
      "p": 23.76
     }
    ],
@@ -1679,6 +1695,10 @@
     {
      "d": "2026-12-17",
      "p": 23.76
+    },
+    {
+     "d": "2026-12-18",
+     "p": 23.76
     }
    ],
    "best": {
@@ -1712,6 +1732,10 @@
     },
     {
      "d": "2026-12-17",
+     "p": 10.31
+    },
+    {
+     "d": "2026-12-18",
      "p": 10.31
     }
    ],
@@ -1747,6 +1771,10 @@
     {
      "d": "2026-12-17",
      "p": 17.99
+    },
+    {
+     "d": "2026-12-18",
+     "p": 17.99
     }
    ],
    "best": {
@@ -1780,6 +1808,10 @@
     },
     {
      "d": "2026-12-17",
+     "p": 9.52
+    },
+    {
+     "d": "2026-12-18",
      "p": 9.52
     }
    ],
@@ -1815,6 +1847,10 @@
     {
      "d": "2026-12-17",
      "p": 23.76
+    },
+    {
+     "d": "2026-12-18",
+     "p": 23.76
     }
    ],
    "best": {
@@ -1848,6 +1884,10 @@
     },
     {
      "d": "2026-12-17",
+     "p": 15.99
+    },
+    {
+     "d": "2026-12-18",
      "p": 15.99
     }
    ],
@@ -1889,6 +1929,10 @@
     {
      "d": "2026-12-17",
      "p": 20.4
+    },
+    {
+     "d": "2026-12-18",
+     "p": 20.4
     }
    ],
    "best": {
@@ -1928,6 +1972,10 @@
     },
     {
      "d": "2026-12-17",
+     "p": 30
+    },
+    {
+     "d": "2026-12-18",
      "p": 30
     }
    ],
@@ -2013,6 +2061,10 @@
     {
      "d": "2026-12-17",
      "p": 6.45
+    },
+    {
+     "d": "2026-12-18",
+     "p": 6.45
     }
    ],
    "best": {
@@ -2039,6 +2091,10 @@
     {
      "d": "2026-12-17",
      "p": 26.99
+    },
+    {
+     "d": "2026-12-18",
+     "p": 26.99
     }
    ],
    "best": {
@@ -2055,7 +2111,7 @@
  },
  "updated": "2026-12-17T22:01:16.759Z",
  "lastRun": {
-  "at": "2026-12-17T22:01:16.759Z",
+  "at": "2026-12-17T23:07:50.495Z",
   "blocked": 0,
   "version": 46
  },
@@ -2070,31 +2126,31 @@
   "veltins-remix-cola-orange": "2026-12-13",
   "7up-zero": "2026-12-13",
   "coca-cola-zero": "2026-12-13",
-  "schwip-schwap-zero-orange": "2026-12-17",
+  "schwip-schwap-zero-orange": "2026-12-18",
   "spezi-zero": "2026-12-13",
-  "coca-cola-zero-vanille": "2026-12-17",
+  "coca-cola-zero-vanille": "2026-12-18",
   "fanta-forest-berries-zero": "2026-12-13",
   "paulaner-spezi-zero-0-5-l": "2026-12-13",
-  "veltins-remix-cola-orange-zero": "2026-12-17",
+  "veltins-remix-cola-orange-zero": "2026-12-18",
   "ob-extraprotect-super-plus": "2026-12-15",
   "lenor-amethyst-bluetentraum": "2026-12-15"
  },
  "altSearched": {
-  "7up-zero": "2026-12-17",
-  "coca-cola-vanilla": "2026-12-17",
-  "coca-cola-zero": "2026-12-17",
-  "fanta-forest-berries-zero": "2026-12-17",
-  "fanta-tutti-frutti-zero": "2026-12-17",
-  "fanta-zero-orange": "2026-12-17",
-  "lipton-ice-tea-sparkling-zitrone-zero": "2026-12-17",
-  "paulaner-spezi-zero": "2026-12-17",
-  "pfanner-eistee-pfirsich-zero": "2026-12-17",
-  "spezi-zero": "2026-12-17",
-  "sprite-zero": "2026-12-17",
+  "7up-zero": "2026-12-18",
+  "coca-cola-vanilla": "2026-12-18",
+  "coca-cola-zero": "2026-12-18",
+  "fanta-forest-berries-zero": "2026-12-18",
+  "fanta-tutti-frutti-zero": "2026-12-18",
+  "fanta-zero-orange": "2026-12-18",
+  "lipton-ice-tea-sparkling-zitrone-zero": "2026-12-18",
+  "paulaner-spezi-zero": "2026-12-18",
+  "pfanner-eistee-pfirsich-zero": "2026-12-18",
+  "spezi-zero": "2026-12-18",
+  "sprite-zero": "2026-12-18",
   "veltins-remix-cola-orange": "2026-12-13",
-  "paulaner-spezi-zero-0-5-l": "2026-12-17",
-  "ob-extraprotect-super-plus": "2026-12-17",
-  "lenor-amethyst-bluetentraum": "2026-12-17"
+  "paulaner-spezi-zero-0-5-l": "2026-12-18",
+  "ob-extraprotect-super-plus": "2026-12-18",
+  "lenor-amethyst-bluetentraum": "2026-12-18"
  },
  "dropped": {
   "B0GG5JLZ86": "2026-12-17",
