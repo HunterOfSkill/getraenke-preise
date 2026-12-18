@@ -76,16 +76,21 @@ function shortWhy(a) {
 const addDays = (d, n) => new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 
 // Änderung zwischen den letzten beiden Tagen im Verlauf
+// Letzte echte Preisänderung (nicht nur seit gestern): z. B. ▼ −0,85 € seit dem 16.12.
 function change(hist) {
   if (!hist || hist.length < 2) return null;
-  const a = hist[hist.length - 2], b = hist[hist.length - 1];
-  return { delta: Math.round((b.p - a.p) * 100) / 100, since: a.d };
+  const b = hist[hist.length - 1];
+  for (let i = hist.length - 2; i >= 0; i--) {
+    if (Math.abs(hist[i].p - b.p) >= 0.005) return { delta: Math.round((b.p - hist[i].p) * 100) / 100, since: hist[i + 1].d };
+  }
+  return { delta: 0, since: hist[0].d };
 }
 function chgHtml(c, small = false) {
   if (!c) return '';
   if (c.delta === 0) return small ? '' : `<span class="chg same">= unverändert</span>`;
   const cls = c.delta > 0 ? 'up' : 'down';
-  return `<span class="chg ${cls}" title="seit ${dmy(c.since)}">${c.delta > 0 ? '▲' : '▼'} ${signed(c.delta)}</span>`;
+  const when = c.since === todayBerlin ? 'heute' : `seit ${dmy(c.since)}`;
+  return `<span class="chg ${cls}" title="${when}">${c.delta > 0 ? '▲' : '▼'} ${signed(c.delta)}${small ? `<small>${when}</small>` : ''}</span>`;
 }
 
 // ---------- Preisverlauf ----------

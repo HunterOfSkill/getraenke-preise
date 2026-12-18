@@ -131,6 +131,7 @@ main { padding-top: 14px; padding-bottom: 24px; }
 .chg.up { color: var(--up); background: var(--up-bg); }
 .chg.down { color: var(--down); background: var(--down-bg); }
 .chg.same { color: var(--muted); }
+.chg small { display: block; font-size: .68rem; font-weight: 600; opacity: .85; text-align: center; line-height: 1.1; }
 .why { font-size: .84rem; font-weight: 650; color: var(--down); margin-top: 5px; }
 .where { font-size: .88rem; color: var(--muted); margin-top: 3px; }
 .where b { color: var(--text); font-weight: 650; }
