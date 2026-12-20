@@ -476,13 +476,13 @@
   },
   {
     "id": "red-bull",
-    "name": "Red Bull",
+    "name": "Red Bull Zero",
     "linkOnly": true,
-    "autoName": true,
     "offers": [
       {
         "url": "https://amzn.eu/d/09YXDfMD"
       }
-    ]
+    ],
+    "size": "24 x 0,25 l"
   }
 ]
