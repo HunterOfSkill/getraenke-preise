@@ -473,5 +473,16 @@
         "url": "https://amzn.eu/d/03S1PU4w"
       }
     ]
+  },
+  {
+    "id": "sonstiges-4",
+    "name": "Amazon-Artikel 4",
+    "extra": true,
+    "autoName": true,
+    "offers": [
+      {
+        "url": "https://amzn.eu/d/09YXDfMD"
+      }
+    ]
   }
 ]
