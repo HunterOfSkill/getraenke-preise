@@ -1933,6 +1933,130 @@
    ],
    "lastOk": "2026-12-20T21:22:44.328Z",
    "untrusted": true
+  },
+  "amazon:B09GF2DF29": {
+   "history": [
+    {
+     "d": "2026-12-20",
+     "p": 16.68
+    }
+   ],
+   "since": "2026-12-20T22:23:47.313Z",
+   "shop": "amazon",
+   "url": "https://www.amazon.de/dp/B09GF2DF29",
+   "checked": "2026-12-20T22:23:47.313Z",
+   "status": "ok",
+   "title": "Premier Protein - Protein Bar Deluxe 40% - Chocolate Peanut Butter - 12x50g",
+   "image": "https://m.media-amazon.com/images/I/8121bSslghL._SL1500_.jpg",
+   "price": 16.68,
+   "shipping": 0,
+   "total": 16.68,
+   "seller": "Amazon",
+   "sellers": [
+    {
+     "price": 16.68,
+     "shipping": 0,
+     "total": 16.68,
+     "seller": "Amazon",
+     "fba": true
+    },
+    {
+     "price": 19.5,
+     "shipping": null,
+     "total": 19.5,
+     "seller": "favorio"
+    },
+    {
+     "price": 23.42,
+     "shipping": null,
+     "total": 23.42,
+     "seller": "maschti (85 % positiv)"
+    }
+   ],
+   "lastOk": "2026-12-20T22:23:47.313Z"
+  },
+  "amazon:B00VQRNNQE": {
+   "history": [
+    {
+     "d": "2026-12-20",
+     "p": 26.99
+    }
+   ],
+   "since": "2026-12-20T22:24:13.069Z",
+   "shop": "amazon",
+   "url": "https://www.amazon.de/dp/B00VQRNNQE",
+   "checked": "2026-12-20T22:24:13.069Z",
+   "status": "ok",
+   "title": "Red Bull Zero Energy Drink 24-Pack EINWEG",
+   "image": "https://m.media-amazon.com/images/I/71XBX1CoM9L._SL1500_.jpg",
+   "price": 26.99,
+   "shipping": 0,
+   "total": 26.99,
+   "seller": "Amazon",
+   "sellers": [
+    {
+     "price": 26.99,
+     "shipping": 0,
+     "total": 26.99,
+     "seller": "Amazon",
+     "fba": true
+    },
+    {
+     "price": 37.9,
+     "shipping": 0,
+     "total": 37.9,
+     "seller": "PB-ViGoods (86 % positiv)"
+    },
+    {
+     "price": 38.99,
+     "shipping": null,
+     "total": 38.99,
+     "seller": "Vertrieb-Again (46 % positiv)"
+    },
+    {
+     "price": 46.99,
+     "shipping": null,
+     "total": 46.99,
+     "seller": "Haus der Biere Berlin - Biere aus aller Welt"
+    },
+    {
+     "price": 37.5,
+     "shipping": 11.49,
+     "total": 48.99,
+     "seller": "Looksogood-eu (60 % positiv)"
+    },
+    {
+     "price": 50.99,
+     "shipping": null,
+     "total": 50.99,
+     "seller": "Good4 you (63 % positiv)"
+    },
+    {
+     "price": 33,
+     "shipping": 18.5,
+     "total": 51.5,
+     "seller": "Global Dream ⭐⭐⭐⭐⭐ KOSTENLOSE RÜCKGABE (89 % positiv)"
+    },
+    {
+     "price": 51.9,
+     "shipping": null,
+     "total": 51.9,
+     "seller": "Café Contrast"
+    },
+    {
+     "price": 53.99,
+     "shipping": null,
+     "total": 53.99,
+     "seller": "LOGAN MALL (47 % positiv)"
+    },
+    {
+     "price": 63.3,
+     "shipping": null,
+     "total": 63.3,
+     "seller": "TR-Vip (52 % positiv)"
+    }
+   ],
+   "lastOk": "2026-12-20T22:24:13.069Z"
   }
  },
  "drinks": {
@@ -2698,13 +2822,49 @@
    },
    "liters": null,
    "image": "https://m.media-amazon.com/images/I/71GPyiImewL._SL1500_.jpg"
+  },
+  "sonstiges-3": {
+   "history": [
+    {
+     "d": "2026-12-20",
+     "p": 16.68
+    }
+   ],
+   "best": {
+    "key": "amazon:B09GF2DF29",
+    "total": 16.68,
+    "shop": "amazon",
+    "seller": "Amazon",
+    "fresh": true,
+    "lastOk": "2026-12-20T22:23:47.313Z"
+   },
+   "liters": null,
+   "image": "https://m.media-amazon.com/images/I/8121bSslghL._SL1500_.jpg"
+  },
+  "red-bull": {
+   "history": [
+    {
+     "d": "2026-12-20",
+     "p": 26.99
+    }
+   ],
+   "best": {
+    "key": "amazon:B00VQRNNQE",
+    "total": 26.99,
+    "shop": "amazon",
+    "seller": "Amazon",
+    "fresh": true,
+    "lastOk": "2026-12-20T22:24:13.069Z"
+   },
+   "liters": 6,
+   "image": "https://m.media-amazon.com/images/I/71XBX1CoM9L._SL1500_.jpg"
   }
  },
- "updated": "2026-12-20T21:22:48.284Z",
+ "updated": "2026-12-20T22:24:16.556Z",
  "lastRun": {
-  "at": "2026-12-20T21:22:48.284Z",
+  "at": "2026-12-20T22:24:16.556Z",
   "blocked": 0,
-  "version": 48
+  "version": 49
  },
  "searchTried": {
   "coca-cola-vanilla": "2026-12-13",
