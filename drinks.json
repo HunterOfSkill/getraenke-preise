@@ -462,5 +462,16 @@
         "auto": true
       }
     ]
+  },
+  {
+    "id": "sonstiges-3",
+    "name": "Amazon-Artikel 3",
+    "extra": true,
+    "autoName": true,
+    "offers": [
+      {
+        "url": "https://amzn.eu/d/03S1PU4w"
+      }
+    ]
   }
 ]
