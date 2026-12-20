@@ -456,6 +456,11 @@
     "exclude": [
       "twinkies"
     ],
-    "offers": []
+    "offers": [
+      {
+        "url": "https://www.amazon.de/dp/B01FZU6XFU",
+        "auto": true
+      }
+    ]
   }
 ]
