@@ -465,13 +465,14 @@
   },
   {
     "id": "sonstiges-3",
-    "name": "Premier Protein",
+    "name": "Premier Protein Riegel Chocolate Peanut Butter",
     "extra": true,
     "offers": [
       {
         "url": "https://www.amazon.de/dp/B09GF2DF29"
       }
-    ]
+    ],
+    "size": "12 x 50 g"
   },
   {
     "id": "red-bull",
