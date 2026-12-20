@@ -62,7 +62,7 @@ const needsWork = (d) => {
   return d.offers.some((o) => { const k = offerInfo(o.url)?.key; return !k || !data.offers[k] || data.offers[k].refresh; });
 };
 // Sonstige Artikel (keine Getränke, "extra") werden nur über ihre Links verfolgt – ohne Suche nach Alternativen
-const altDue = (d) => !d.extra && (d.offers || []).length > 0 && (forceSearch || data.altSearched[d.id] !== day);
+const altDue = (d) => !d.extra && !d.linkOnly && (d.offers || []).length > 0 && (forceSearch || data.altSearched[d.id] !== day);
 const targets = new Set(drinks.filter((d) => (!only || d.id === only) && (!quick || rulesChanged || needsWork(d) || altDue(d))).map((d) => d.id));
 if (quick && !targets.size) process.exit(3); // nichts zu tun
 if (refresh) log(data.parser !== PARSER ? '⏱ Neue Leseregel: alle Preise einmal neu abrufen' : '⏱ Tagsüber-Aktualisierung: alle Preise neu abrufen');
@@ -291,7 +291,7 @@ let okCount = 0;
 // Angebote aus derselben Suche werden gleich mitverfolgt.
 // Liefern automatisch gefundene Links seit Tagen keinen Preis mehr, wird ein Ersatz gesucht.
 for (const d of drinks) {
-  if (!targets.has(d.id) || (d.extra && !d.ref)) continue; // Sonstiges nur suchen, wenn ein Artikelname hinterlegt ist
+  if (!targets.has(d.id) || ((d.extra || d.linkOnly) && !d.ref)) continue; // Sonstiges nur suchen, wenn ein Artikelname hinterlegt ist
   const stale = staleAuto(d, data.offers);
   if ((d.offers || []).length && !stale) continue;
   if (data.searchTried[d.id] === day && (stale || newOnly)) continue;

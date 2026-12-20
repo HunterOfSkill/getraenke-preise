@@ -475,9 +475,9 @@
     ]
   },
   {
-    "id": "sonstiges-4",
-    "name": "Amazon-Artikel 4",
-    "extra": true,
+    "id": "red-bull",
+    "name": "Red Bull",
+    "linkOnly": true,
     "autoName": true,
     "offers": [
       {

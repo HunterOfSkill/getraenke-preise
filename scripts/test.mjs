@@ -56,7 +56,7 @@ const extra = [
   { asin: 'X1', title: '7UP Zero 24x0,33l (Packung mit 4)', price: 79.6 },
   { asin: 'X2', title: 'Coca-Cola Zero Sugar 12 x 330 ml', price: 9 },
 ];
-for (const d of drinks.filter((x) => !x.extra)) { // sonstige Artikel werden nie gesucht
+for (const d of drinks.filter((x) => !x.extra && !x.linkOnly)) { // sonstige Artikel werden nie gesucht
   const hits = findMatches(d, [...all, ...extra]).map((r) => r.id || r.asin);
   assert.deepEqual(hits, [d.id], `${d.id} erkennt: ${hits.join(', ')}`);
 }
@@ -86,7 +86,7 @@ assert.deepEqual(cola.map((r) => r.asin), ['ORIGINAL', 'B086X52GJ1']);
 // Ergebnisse ohne Preis werden nie als "günstiger" vorgeschlagen
 assert.deepEqual(findMatches(byId['sprite-zero'], [{ asin: 'N1', price: null, title: T['sprite-zero'] }], { cheaperThan: 25 }), []);
 // Gespeicherter Artikelname (ref) stimmt mit den Screenshot-Titeln überein
-for (const d of drinks.filter((x) => !x.extra)) assert.equal(d.ref, T[d.id], `ref von ${d.id}`);
+for (const d of drinks.filter((x) => !x.extra && !x.linkOnly)) assert.equal(d.ref, T[d.id], `ref von ${d.id}`);
 // Waldbeere = Forest Berries (laut Nutzer dieselbe Sorte), aber nur ohne Zucker
 assert.equal(findMatches(byId['fanta-forest-berries-zero'], [{ asin: 'W1', price: 22.34, title: 'Fanta Waldbeere ohne Zucker Halloween-Edition, Limonade, Dose, 24 x 330 ml' }]).length, 1);
 assert.equal(findMatches(byId['fanta-forest-berries-zero'], [{ asin: 'W2', price: 19.99, title: 'Fanta Waldbeere, Limonade, Dose, 24 x 330 ml' }]).length, 0);
