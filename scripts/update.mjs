@@ -291,7 +291,7 @@ let okCount = 0;
 // Angebote aus derselben Suche werden gleich mitverfolgt.
 // Liefern automatisch gefundene Links seit Tagen keinen Preis mehr, wird ein Ersatz gesucht.
 for (const d of drinks) {
-  if (!targets.has(d.id) || d.extra) continue;
+  if (!targets.has(d.id) || (d.extra && !d.ref)) continue; // Sonstiges nur suchen, wenn ein Artikelname hinterlegt ist
   const stale = staleAuto(d, data.offers);
   if ((d.offers || []).length && !stale) continue;
   if (data.searchTried[d.id] === day && (stale || newOnly)) continue;

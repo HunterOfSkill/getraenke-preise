@@ -440,5 +440,22 @@
         "auto": true
       }
     ]
+  },
+  {
+    "id": "hostess-snoballs",
+    "name": "Hostess SnoBalls",
+    "extra": true,
+    "size": "6 Stück, 297 g",
+    "ref": "Hostess SnoBalls, 6 Stück (Farbe kann je nach Saison variieren), 297 g",
+    "search": "Hostess SnoBalls 6 Stück 297 g",
+    "match": [
+      "hostess",
+      "snoballs|sno balls",
+      "297"
+    ],
+    "exclude": [
+      "twinkies"
+    ],
+    "offers": []
   }
 ]
