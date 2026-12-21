@@ -2133,6 +2133,41 @@
     }
    ],
    "lastOk": "2026-12-21T21:10:15.713Z"
+  },
+  "amazon:B0CCCQZN3G": {
+   "history": [
+    {
+     "d": "2026-12-22",
+     "p": 29.99
+    }
+   ],
+   "since": "2026-12-21T23:17:12.826Z",
+   "shop": "amazon",
+   "url": "https://www.amazon.de/dp/B0CCCQZN3G",
+   "checked": "2026-12-21T23:17:12.826Z",
+   "status": "ok",
+   "title": "Coca-Cola - Coca-Cola Vanilla - 24 x 33 cl",
+   "image": "https://m.media-amazon.com/images/I/61YPq2r6NAL._SL1500_.jpg",
+   "price": 29.99,
+   "shipping": null,
+   "total": 29.99,
+   "seller": "Candyspot DE (76 % positiv)",
+   "sellers": [
+    {
+     "price": 29.99,
+     "shipping": null,
+     "total": 29.99,
+     "seller": "Candyspot DE (76 % positiv)"
+    },
+    {
+     "price": 36.81,
+     "shipping": null,
+     "total": 36.81,
+     "seller": "4Ustore B.V. (76 % positiv)"
+    }
+   ],
+   "lastOk": "2026-12-21T23:17:12.826Z",
+   "untrusted": true
   }
  },
  "drinks": {
@@ -2174,6 +2209,10 @@
     },
     {
      "d": "2026-12-21",
+     "p": 19.9
+    },
+    {
+     "d": "2026-12-22",
      "p": 19.9
     }
    ],
@@ -2230,6 +2269,10 @@
     },
     {
      "d": "2026-12-21",
+     "p": 32.16
+    },
+    {
+     "d": "2026-12-22",
      "p": 32.16
     }
    ],
@@ -2288,6 +2331,10 @@
     {
      "d": "2026-12-21",
      "p": 22.34
+    },
+    {
+     "d": "2026-12-22",
+     "p": 22.34
     }
    ],
    "best": {
@@ -2337,6 +2384,10 @@
     },
     {
      "d": "2026-12-21",
+     "p": 23.76
+    },
+    {
+     "d": "2026-12-22",
      "p": 23.76
     }
    ],
@@ -2388,6 +2439,10 @@
     {
      "d": "2026-12-21",
      "p": 23.76
+    },
+    {
+     "d": "2026-12-22",
+     "p": 23.76
     }
    ],
    "best": {
@@ -2437,6 +2492,10 @@
     },
     {
      "d": "2026-12-21",
+     "p": 23.76
+    },
+    {
+     "d": "2026-12-22",
      "p": 23.76
     }
    ],
@@ -2488,6 +2547,10 @@
     {
      "d": "2026-12-21",
      "p": 17.99
+    },
+    {
+     "d": "2026-12-22",
+     "p": 17.99
     }
    ],
    "best": {
@@ -2537,6 +2600,10 @@
     },
     {
      "d": "2026-12-21",
+     "p": 9.52
+    },
+    {
+     "d": "2026-12-22",
      "p": 9.52
     }
    ],
@@ -2588,6 +2655,10 @@
     {
      "d": "2026-12-21",
      "p": 23.76
+    },
+    {
+     "d": "2026-12-22",
+     "p": 23.76
     }
    ],
    "best": {
@@ -2637,6 +2708,10 @@
     },
     {
      "d": "2026-12-21",
+     "p": 25.04
+    },
+    {
+     "d": "2026-12-22",
      "p": 25.04
     }
    ],
@@ -2700,6 +2775,10 @@
     {
      "d": "2026-12-21",
      "p": 20.4
+    },
+    {
+     "d": "2026-12-22",
+     "p": 20.4
     }
    ],
    "best": {
@@ -2755,6 +2834,10 @@
     },
     {
      "d": "2026-12-21",
+     "p": 30
+    },
+    {
+     "d": "2026-12-22",
      "p": 30
     }
    ],
@@ -2888,6 +2971,10 @@
     {
      "d": "2026-12-21",
      "p": 6.45
+    },
+    {
+     "d": "2026-12-22",
+     "p": 6.45
     }
    ],
    "best": {
@@ -2929,6 +3016,10 @@
     },
     {
      "d": "2026-12-21",
+     "p": 26.99
+    },
+    {
+     "d": "2026-12-22",
      "p": 26.99
     }
    ],
@@ -3014,9 +3105,9 @@
    "image": "https://m.media-amazon.com/images/I/71XBX1CoM9L._SL1500_.jpg"
   }
  },
- "updated": "2026-12-21T21:10:20.416Z",
+ "updated": "2026-12-21T23:17:17.276Z",
  "lastRun": {
-  "at": "2026-12-21T21:10:20.416Z",
+  "at": "2026-12-21T23:17:17.276Z",
   "blocked": 0,
   "version": 49
  },
@@ -3031,32 +3122,32 @@
   "veltins-remix-cola-orange": "2026-12-13",
   "7up-zero": "2026-12-13",
   "coca-cola-zero": "2026-12-13",
-  "schwip-schwap-zero-orange": "2026-12-21",
+  "schwip-schwap-zero-orange": "2026-12-22",
   "spezi-zero": "2026-12-13",
-  "coca-cola-zero-vanille": "2026-12-21",
+  "coca-cola-zero-vanille": "2026-12-22",
   "fanta-forest-berries-zero": "2026-12-13",
   "paulaner-spezi-zero-0-5-l": "2026-12-13",
-  "veltins-remix-cola-orange-zero": "2026-12-21",
+  "veltins-remix-cola-orange-zero": "2026-12-22",
   "ob-extraprotect-super-plus": "2026-12-15",
   "lenor-amethyst-bluetentraum": "2026-12-15",
   "hostess-snoballs": "2026-12-20"
  },
  "altSearched": {
-  "7up-zero": "2026-12-21",
-  "coca-cola-vanilla": "2026-12-21",
-  "coca-cola-zero": "2026-12-21",
-  "fanta-forest-berries-zero": "2026-12-21",
-  "fanta-tutti-frutti-zero": "2026-12-21",
-  "fanta-zero-orange": "2026-12-21",
-  "lipton-ice-tea-sparkling-zitrone-zero": "2026-12-21",
-  "paulaner-spezi-zero": "2026-12-21",
-  "pfanner-eistee-pfirsich-zero": "2026-12-21",
-  "spezi-zero": "2026-12-21",
-  "sprite-zero": "2026-12-21",
+  "7up-zero": "2026-12-22",
+  "coca-cola-vanilla": "2026-12-22",
+  "coca-cola-zero": "2026-12-22",
+  "fanta-forest-berries-zero": "2026-12-22",
+  "fanta-tutti-frutti-zero": "2026-12-22",
+  "fanta-zero-orange": "2026-12-22",
+  "lipton-ice-tea-sparkling-zitrone-zero": "2026-12-22",
+  "paulaner-spezi-zero": "2026-12-22",
+  "pfanner-eistee-pfirsich-zero": "2026-12-22",
+  "spezi-zero": "2026-12-22",
+  "sprite-zero": "2026-12-22",
   "veltins-remix-cola-orange": "2026-12-13",
-  "paulaner-spezi-zero-0-5-l": "2026-12-21",
-  "ob-extraprotect-super-plus": "2026-12-21",
-  "lenor-amethyst-bluetentraum": "2026-12-21",
+  "paulaner-spezi-zero-0-5-l": "2026-12-22",
+  "ob-extraprotect-super-plus": "2026-12-22",
+  "lenor-amethyst-bluetentraum": "2026-12-22",
   "hostess-snoballs": "2026-12-20"
  },
  "dropped": {
