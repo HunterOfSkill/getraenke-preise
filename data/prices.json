@@ -2426,6 +2426,10 @@
     {
      "d": "2026-12-23",
      "p": 19.9
+    },
+    {
+     "d": "2026-12-24",
+     "p": 19.9
     }
    ],
    "best": {
@@ -2489,6 +2493,10 @@
     },
     {
      "d": "2026-12-23",
+     "p": 32.16
+    },
+    {
+     "d": "2026-12-24",
      "p": 32.16
     }
    ],
@@ -2555,6 +2563,10 @@
     {
      "d": "2026-12-23",
      "p": 22.34
+    },
+    {
+     "d": "2026-12-24",
+     "p": 22.34
     }
    ],
    "best": {
@@ -2612,6 +2624,10 @@
     },
     {
      "d": "2026-12-23",
+     "p": 23.76
+    },
+    {
+     "d": "2026-12-24",
      "p": 23.76
     }
    ],
@@ -2671,6 +2687,10 @@
     {
      "d": "2026-12-23",
      "p": 23.76
+    },
+    {
+     "d": "2026-12-24",
+     "p": 23.76
     }
    ],
    "best": {
@@ -2728,6 +2748,10 @@
     },
     {
      "d": "2026-12-23",
+     "p": 23.76
+    },
+    {
+     "d": "2026-12-24",
      "p": 23.76
     }
    ],
@@ -2787,6 +2811,10 @@
     {
      "d": "2026-12-23",
      "p": 17.99
+    },
+    {
+     "d": "2026-12-24",
+     "p": 17.99
     }
    ],
    "best": {
@@ -2844,6 +2872,10 @@
     },
     {
      "d": "2026-12-23",
+     "p": 9.52
+    },
+    {
+     "d": "2026-12-24",
      "p": 9.52
     }
    ],
@@ -2903,6 +2935,10 @@
     {
      "d": "2026-12-23",
      "p": 23.76
+    },
+    {
+     "d": "2026-12-24",
+     "p": 23.76
     }
    ],
    "best": {
@@ -2960,6 +2996,10 @@
     },
     {
      "d": "2026-12-23",
+     "p": 25.35
+    },
+    {
+     "d": "2026-12-24",
      "p": 25.35
     }
    ],
@@ -3094,6 +3134,10 @@
     },
     {
      "d": "2026-12-23",
+     "p": 30
+    },
+    {
+     "d": "2026-12-24",
      "p": 30
     }
    ],
@@ -3251,6 +3295,10 @@
     {
      "d": "2026-12-23",
      "p": 6.45
+    },
+    {
+     "d": "2026-12-24",
+     "p": 6.45
     }
    ],
    "best": {
@@ -3300,6 +3348,10 @@
     },
     {
      "d": "2026-12-23",
+     "p": 35.88
+    },
+    {
+     "d": "2026-12-24",
      "p": 35.88
     }
    ],
@@ -3413,7 +3465,7 @@
  },
  "updated": "2026-12-23T21:40:59.790Z",
  "lastRun": {
-  "at": "2026-12-23T21:40:59.790Z",
+  "at": "2026-12-23T23:17:44.419Z",
   "blocked": 0,
   "version": 49
  },
@@ -3428,32 +3480,32 @@
   "veltins-remix-cola-orange": "2026-12-13",
   "7up-zero": "2026-12-13",
   "coca-cola-zero": "2026-12-13",
-  "schwip-schwap-zero-orange": "2026-12-23",
+  "schwip-schwap-zero-orange": "2026-12-24",
   "spezi-zero": "2026-12-13",
-  "coca-cola-zero-vanille": "2026-12-23",
+  "coca-cola-zero-vanille": "2026-12-24",
   "fanta-forest-berries-zero": "2026-12-13",
   "paulaner-spezi-zero-0-5-l": "2026-12-13",
-  "veltins-remix-cola-orange-zero": "2026-12-23",
+  "veltins-remix-cola-orange-zero": "2026-12-24",
   "ob-extraprotect-super-plus": "2026-12-15",
   "lenor-amethyst-bluetentraum": "2026-12-15",
   "hostess-snoballs": "2026-12-20"
  },
  "altSearched": {
-  "7up-zero": "2026-12-23",
-  "coca-cola-vanilla": "2026-12-23",
-  "coca-cola-zero": "2026-12-23",
-  "fanta-forest-berries-zero": "2026-12-23",
-  "fanta-tutti-frutti-zero": "2026-12-23",
-  "fanta-zero-orange": "2026-12-23",
-  "lipton-ice-tea-sparkling-zitrone-zero": "2026-12-23",
-  "paulaner-spezi-zero": "2026-12-23",
-  "pfanner-eistee-pfirsich-zero": "2026-12-23",
-  "spezi-zero": "2026-12-23",
-  "sprite-zero": "2026-12-23",
+  "7up-zero": "2026-12-24",
+  "coca-cola-vanilla": "2026-12-24",
+  "coca-cola-zero": "2026-12-24",
+  "fanta-forest-berries-zero": "2026-12-24",
+  "fanta-tutti-frutti-zero": "2026-12-24",
+  "fanta-zero-orange": "2026-12-24",
+  "lipton-ice-tea-sparkling-zitrone-zero": "2026-12-24",
+  "paulaner-spezi-zero": "2026-12-24",
+  "pfanner-eistee-pfirsich-zero": "2026-12-24",
+  "spezi-zero": "2026-12-24",
+  "sprite-zero": "2026-12-24",
   "veltins-remix-cola-orange": "2026-12-13",
-  "paulaner-spezi-zero-0-5-l": "2026-12-23",
-  "ob-extraprotect-super-plus": "2026-12-23",
-  "lenor-amethyst-bluetentraum": "2026-12-23",
+  "paulaner-spezi-zero-0-5-l": "2026-12-24",
+  "ob-extraprotect-super-plus": "2026-12-24",
+  "lenor-amethyst-bluetentraum": "2026-12-24",
   "hostess-snoballs": "2026-12-20"
  },
  "dropped": {
