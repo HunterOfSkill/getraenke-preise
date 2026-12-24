@@ -1,85 +1,3 @@
-  ✗ amazon: error – page.goto: Timeout 45000ms exceeded.
-  ✓ amazon: 29.90 € + Versand (Johann Lizenberger´s Fair Trade (68 % positiv)) ⚠ nur schlecht bewertete Händler – 1 Angebot(e) [alle Angebote]
-  ✗ amazon: unavailable
-
-▶ Lipton Ice Tea Sparkling Zitrone Zero
-  ✓ amazon: 23.76 € (Pennguin-DE (89 % positiv)) – 5 Angebot(e) [alle Angebote]
-  ✓ amazon: 25.99 € (Pennguin-DE (89 % positiv)) – 1 Angebot(e) [alle Angebote]
-  AOD-Fehler: apiRequestContext.get: Timeout 30000ms exceeded.
-  ✓ amazon: 33.99 € + Versand (F.V. Welt der Spirituosen) – 1 Angebot(e) [nur Hauptangebot]
-  ✓ amazon: 33.24 € (Amazon) – 1 Angebot(e) [nur Hauptangebot]
-
-▶ Paulaner Spezi Zero
-  ✓ amazon: 17.99 € (Amazon) – 5 Angebot(e) [alle Angebote]
-  ✓ amazon: 32.00 € + Versand (Onlineshop Bormann) – 1 Angebot(e) [alle Angebote]
-  ✓ amazon: 37.89 € (Amazon) – 1 Angebot(e) [alle Angebote]
-
-▶ Paulaner Spezi Zero 0,5 l
-  ✓ amazon: 30.00 € (Amazon) – 2 Angebot(e) [alle Angebote]
-
-▶ Pfanner Eistee Pfirsich Zero
-  ✓ amazon: 9.52 € (Amazon) – 3 Angebot(e) [alle Angebote]
-
-▶ Schwip Schwap Zero Orange
-
-▶ Spezi Zero
-  ✓ amazon: 20.40 € (Amazon) – 1 Angebot(e) [alle Angebote]
-
-▶ Sprite Zero Sugar
-  ✓ amazon: 23.76 € (Amazon) – 4 Angebot(e) [alle Angebote]
-
-▶ Veltins Remix Cola-Orange Zero
-
-▶ Kaustangen Ente
-  ✓ amazon: 19.99 € (Dautrade) – 1 Angebot(e) [alle Angebote]
-
-▶ Kaustangen Huhn
-  ✓ amazon: 19.99 € (Dautrade) – 1 Angebot(e) [alle Angebote]
-
-▶ o.b. ExtraProtect Super Plus
-  ✓ amazon: 6.45 € (Amazon) – 2 Angebot(e) [alle Angebote]
-
-▶ Lenor Amethyst Blütentraum
-  ✓ amazon: 35.88 € (Amazon) – 6 Angebot(e) [alle Angebote]
-
-▶ Hostess SnoBalls
-  AOD-Fehler: apiRequestContext.get: getaddrinfo EAI_AGAIN www.amazon.de
-  AOD-Fehler: apiRequestContext.get: getaddrinfo EAI_AGAIN www.amazon.de
-  ✓ amazon: 13.74 € + Versand (HeartGlobal) – 1 Angebot(e) [nur Hauptangebot]
-
-▶ Premier Protein Riegel Chocolate Peanut Butter
-  AOD-Fehler: apiRequestContext.get: getaddrinfo EAI_AGAIN www.amazon.de
-  AOD-Fehler: apiRequestContext.get: getaddrinfo EAI_AGAIN www.amazon.de
-  ✓ amazon: 16.68 € (Amazon) – 1 Angebot(e) [nur Hauptangebot]
-
-▶ Red Bull Zero
-  AOD-Fehler: apiRequestContext.get: getaddrinfo EAI_AGAIN www.amazon.de
-  AOD-Fehler: apiRequestContext.get: getaddrinfo EAI_AGAIN www.amazon.de
-  ✓ amazon: 26.99 € (Amazon) – 1 Angebot(e) [nur Hauptangebot]
-
-Fertig. 
-=== 23.12.2026 10:12 --new ===
-⏱ Tagsüber-Aktualisierung: alle Preise neu abrufen
-
-▶ 7UP Zero
-Amazon Lieferort: 68753‌ Waghäusel
-  ✓ amazon: 19.90 € (Amazon) · günstiger: 18.90 € (Looksogood-eu (60 % positiv)) – 2 Angebot(e) [alle Angebote]
-  ✓ amazon: 42.19 € + Versand (MADALO DE) · günstiger: 24.90 € (Looksogood-eu (60 % positiv)) – 5 Angebot(e) [alle Angebote]
-
-▶ Coca-Cola Vanilla
-  ✓ amazon: 33.99 € + Versand (IremVI (83 % positiv)) – 1 Angebot(e) [alle Angebote]
-  ✓ amazon: 32.16 € (Haus der Biere Berlin - Biere aus aller Welt) · günstiger: 18.60 € (Looksogood-eu (60 % positiv)) – 3 Angebot(e) [alle Angebote]
-  ✓ amazon: 42.15 € + Versand (4Ustore B.V. (75 % positiv)) ⚠ nur schlecht bewertete Händler – 1 Angebot(e) [alle Angebote]
-
-▶ Coca-Cola Zero Sugar
-  ✓ amazon: 24.90 € + Versand (Shishamour (62 % positiv)) ⚠ nur schlecht bewertete Händler – 6 Angebot(e) [alle Angebote]
-  ✓ amazon: 34.49 € + Versand (Fooody4u GmbH) · günstiger: 19.99 € (Lieferfrucht (62 % positiv)) – 10 Angebot(e) [alle Angebote]
-  ✓ amazon: 28.90 € + Versand (Infinity Commerce s.r.o (84 % positiv)) – 5 Angebot(e) [alle Angebote]
-  ✗ amazon: unavailable
-  ✗ amazon: unavailable
-
-▶ Coca-Cola Zero Vanille
-
 ▶ Fanta Forest Berries Zero
   ✓ amazon: 22.34 € (Amazon) – 1 Angebot(e) [alle Angebote]
 
@@ -1493,6 +1411,88 @@ Amazon Lieferort: 68753‌ Waghäusel
 
 ▶ Premier Protein Riegel Chocolate Peanut Butter
   ✓ amazon: 16.68 € (Amazon) – 1 Angebot(e) [nur Hauptangebot]
+
+▶ Red Bull Zero
+  ✓ amazon: 26.99 € (Amazon) – 10 Angebot(e) [alle Angebote]
+
+Fertig. 
+=== 24.12.2026 11:35 --new ===
+⏱ Tagsüber-Aktualisierung: alle Preise neu abrufen
+
+▶ 7UP Zero
+Amazon Lieferort: 68753‌ Waghäusel
+  ✓ amazon: 19.90 € (Amazon) · günstiger: 18.90 € (Looksogood-eu (59 % positiv)) – 2 Angebot(e) [alle Angebote]
+  ✓ amazon: 42.19 € + Versand (MADALO DE) · günstiger: 24.90 € (Looksogood-eu (59 % positiv)) – 5 Angebot(e) [alle Angebote]
+
+▶ Coca-Cola Vanilla
+  ✓ amazon: 33.99 € + Versand (IremVI (83 % positiv)) – 1 Angebot(e) [alle Angebote]
+  ✓ amazon: 32.16 € (Haus der Biere Berlin - Biere aus aller Welt) · günstiger: 18.60 € (Looksogood-eu (59 % positiv)) – 3 Angebot(e) [alle Angebote]
+  ✓ amazon: 42.15 € + Versand (4Ustore B.V. (75 % positiv)) ⚠ nur schlecht bewertete Händler – 1 Angebot(e) [alle Angebote]
+
+▶ Coca-Cola Zero Sugar
+  ✓ amazon: 24.90 € (PB-ViGoods (86 % positiv)) – 7 Angebot(e) [alle Angebote]
+  ✓ amazon: 34.49 € + Versand (Fooody4u GmbH) · günstiger: 32.60 € (Italian Delivery SRL (39 % positiv)) – 10 Angebot(e) [alle Angebote]
+  ✓ amazon: 28.90 € + Versand (Infinity Commerce s.r.o (84 % positiv)) – 5 Angebot(e) [alle Angebote]
+  ✓ amazon: 36.26 € (Amazon) – 1 Angebot(e) [nur Hauptangebot]
+  ✓ amazon: 44.75 € (Amazon) – 1 Angebot(e) [nur Hauptangebot]
+
+▶ Coca-Cola Zero Vanille
+
+▶ Fanta Forest Berries Zero
+  ✓ amazon: 22.34 € (Amazon) – 1 Angebot(e) [alle Angebote]
+
+▶ Fanta Tutti Frutti Zero
+  ✓ amazon: 23.76 € (Amazon) – 2 Angebot(e) [alle Angebote]
+
+▶ Fanta Zero Orange
+  ✓ amazon: 23.76 € (Amazon) – 6 Angebot(e) [alle Angebote]
+  ✓ amazon: 25.21 € (PB-ViGoods (86 % positiv)) · günstiger: 24.50 € (Johann Lizenberger´s Fair Trade (68 % positiv)) – 3 Angebot(e) [alle Angebote]
+  ✓ amazon: 29.90 € + Versand (Johann Lizenberger´s Fair Trade (68 % positiv)) ⚠ nur schlecht bewertete Händler – 1 Angebot(e) [alle Angebote]
+
+▶ Lipton Ice Tea Sparkling Zitrone Zero
+  ✓ amazon: 23.76 € (Pennguin-DE (89 % positiv)) – 5 Angebot(e) [alle Angebote]
+  ✓ amazon: 25.99 € (Pennguin-DE (89 % positiv)) – 1 Angebot(e) [alle Angebote]
+  ✓ amazon: 33.99 € + Versand (F.V. Welt der Spirituosen (44 % positiv)) ⚠ nur schlecht bewertete Händler – 1 Angebot(e) [alle Angebote]
+  ✓ amazon: 33.24 € (Amazon) – 1 Angebot(e) [nur Hauptangebot]
+
+▶ Paulaner Spezi Zero
+  ✓ amazon: 17.99 € (Amazon) – 5 Angebot(e) [alle Angebote]
+  ✓ amazon: 32.00 € + Versand (Onlineshop Bormann) – 1 Angebot(e) [alle Angebote]
+  ✓ amazon: 37.89 € (Amazon) – 1 Angebot(e) [alle Angebote]
+
+▶ Paulaner Spezi Zero 0,5 l
+  ✓ amazon: 30.00 € (Amazon) – 2 Angebot(e) [alle Angebote]
+
+▶ Pfanner Eistee Pfirsich Zero
+  ✓ amazon: 9.52 € (Amazon) – 3 Angebot(e) [alle Angebote]
+
+▶ Schwip Schwap Zero Orange
+
+▶ Spezi Zero
+  ✓ amazon: 20.40 € (Amazon) – 1 Angebot(e) [alle Angebote]
+
+▶ Sprite Zero Sugar
+  ✓ amazon: 23.76 € (Amazon) – 4 Angebot(e) [alle Angebote]
+
+▶ Veltins Remix Cola-Orange Zero
+
+▶ Kaustangen Ente
+  ✓ amazon: 19.99 € (Dautrade) – 1 Angebot(e) [alle Angebote]
+
+▶ Kaustangen Huhn
+  ✓ amazon: 19.99 € (Dautrade) – 1 Angebot(e) [alle Angebote]
+
+▶ o.b. ExtraProtect Super Plus
+  ✓ amazon: 6.45 € (Amazon) – 2 Angebot(e) [alle Angebote]
+
+▶ Lenor Amethyst Blütentraum
+  ✓ amazon: 35.88 € (Amazon) – 6 Angebot(e) [alle Angebote]
+
+▶ Hostess SnoBalls
+  ✓ amazon: 13.74 € + Versand (HeartGlobal (39 % positiv)) ⚠ nur schlecht bewertete Händler – 2 Angebot(e) [alle Angebote]
+
+▶ Premier Protein Riegel Chocolate Peanut Butter
+  ✓ amazon: 16.68 € (Amazon) – 3 Angebot(e) [alle Angebote]
 
 ▶ Red Bull Zero
   ✓ amazon: 26.99 € (Amazon) – 10 Angebot(e) [alle Angebote]
