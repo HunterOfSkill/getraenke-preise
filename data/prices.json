@@ -61,7 +61,7 @@
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0DPKTTXQX",
-   "checked": "2026-12-26T17:28:31.247Z",
+   "checked": "2026-12-26T18:40:00.608Z",
    "status": "ok",
    "title": "Coca-Cola Vanilla, koffeinhaltiger Softdrink, Einweg Dose, 24 x 330 ml",
    "image": "https://m.media-amazon.com/images/I/81d8VeTm1lL._SL1500_.jpg",
@@ -77,7 +77,7 @@
      "seller": "IremVI (77 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:28:31.247Z",
+   "lastOk": "2026-12-26T18:40:00.608Z",
    "since": "2026-12-13T06:43:56.769Z",
    "untrusted": true
   },
@@ -142,7 +142,7 @@
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0FV865B62",
-   "checked": "2026-12-26T17:31:21.655Z",
+   "checked": "2026-12-26T18:42:43.090Z",
    "status": "ok",
    "title": "Fanta Tutti Frutti ohne zucker, Limonade, Einweg Dose, 24 x 330 ml",
    "image": "https://m.media-amazon.com/images/I/8141ozLEYyL._SL1500_.jpg",
@@ -165,7 +165,7 @@
      "seller": "Getränkeland Online (79 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:31:21.655Z",
+   "lastOk": "2026-12-26T18:42:43.090Z",
    "since": "2026-12-13T06:44:51.834Z"
   },
   "amazon:B0CRSPJQ42": {
@@ -229,7 +229,7 @@
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0CRSPJQ42",
-   "checked": "2026-12-26T17:31:43.168Z",
+   "checked": "2026-12-26T18:43:04.109Z",
    "status": "ok",
    "title": "Fanta Zero Orange, Softdrink ohne Zucker, Einweg Dosen, 24 x 330 ml",
    "image": "https://m.media-amazon.com/images/I/819bGf1FQ6L._SL1500_.jpg",
@@ -269,7 +269,7 @@
      "seller": "TR-Vip (52 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:31:43.168Z",
+   "lastOk": "2026-12-26T18:43:04.109Z",
    "since": "2026-12-13T06:45:13.421Z"
   },
   "amazon:B08YHT8V3F": {
@@ -333,7 +333,7 @@
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B08YHT8V3F",
-   "checked": "2026-12-26T17:32:41.752Z",
+   "checked": "2026-12-26T18:43:59.432Z",
    "status": "ok",
    "title": "Lipton Ice Tea Sparkling Lemon Zero, 24x0,33l – Eistee Zitrone +Kohlensäure",
    "image": "https://m.media-amazon.com/images/I/81SsfvWTLvL._SL1500_.jpg",
@@ -373,7 +373,7 @@
      "seller": "TR-Vip (52 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:32:41.752Z",
+   "lastOk": "2026-12-26T18:43:59.432Z",
    "since": "2026-12-13T06:45:37.756Z"
   },
   "amazon:B09QQ8YGRL": {
@@ -437,7 +437,7 @@
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B09QQ8YGRL",
-   "checked": "2026-12-26T17:33:58.902Z",
+   "checked": "2026-12-26T18:45:08.169Z",
    "status": "ok",
    "title": "Paulaner Spezi Zero, Erfrischungsgetränk, Cola & Orange, Dose, Ohne Zucker, EINWEG (24x0,33l), 24 Stück",
    "image": "https://m.media-amazon.com/images/I/71KDi46OGeL._AC_SL1500_.jpg",
@@ -478,7 +478,7 @@
      "seller": "Fooody4u GmbH"
     }
    ],
-   "lastOk": "2026-12-26T17:33:58.902Z",
+   "lastOk": "2026-12-26T18:45:08.169Z",
    "since": "2026-12-13T06:45:58.536Z"
   },
   "amazon:B0DJMFK1VY": {
@@ -542,7 +542,7 @@
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0DJMFK1VY",
-   "checked": "2026-12-26T17:35:15.717Z",
+   "checked": "2026-12-26T18:46:22.838Z",
    "status": "ok",
    "title": "Pfanner Eistee Pfirsich Zero - 8 x 750 ml Vorratspack - direkt aufgebrühter Schwarztee mit Pfirsichsaft – Ice Tea Karton ohne Zucker",
    "image": "https://m.media-amazon.com/images/I/81CF7zXYLqL._SL1500_.jpg",
@@ -571,7 +571,7 @@
      "seller": "F.V. Welt der Spirituosen (43 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:35:15.717Z",
+   "lastOk": "2026-12-26T18:46:22.838Z",
    "since": "2026-12-13T06:46:18.327Z"
   },
   "amazon:B0C6MYTLMD": {
@@ -630,27 +630,20 @@
     },
     {
      "d": "2026-12-26",
-     "p": 23.76
+     "p": 31.55
     }
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0C6MYTLMD",
-   "checked": "2026-12-26T17:35:57.215Z",
+   "checked": "2026-12-26T18:46:58.916Z",
    "status": "ok",
    "title": "Sprite Zero Sugar, Limonade ohne Zucker, Einweg Dosen, 24 x 330 ml",
    "image": "https://m.media-amazon.com/images/I/71qpem7pOpL._SL1500_.jpg",
-   "price": 23.76,
-   "shipping": 0,
-   "total": 23.76,
-   "seller": "Amazon",
+   "price": 31.55,
+   "shipping": null,
+   "total": 31.55,
+   "seller": "Getränkeland Online (79 % positiv)",
    "sellers": [
-    {
-     "price": 23.76,
-     "shipping": 0,
-     "total": 23.76,
-     "seller": "Amazon",
-     "fba": true
-    },
     {
      "price": 31.55,
      "shipping": null,
@@ -670,8 +663,9 @@
      "seller": "TR-Vip (52 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:35:57.215Z",
-   "since": "2026-12-13T06:46:57.808Z"
+   "lastOk": "2026-12-26T18:46:58.916Z",
+   "since": "2026-12-13T06:46:57.808Z",
+   "untrusted": true
   },
   "amazon:B0G5PPHWCZ": {
    "history": [
@@ -734,7 +728,7 @@
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0G5PPHWCZ",
-   "checked": "2026-12-26T17:27:46.136Z",
+   "checked": "2026-12-26T18:39:20.167Z",
    "status": "ok",
    "title": "7UP Zero Dose, 24x0,33l – Limonade Zitronen–Limetten Geschmack, Dose",
    "image": "https://m.media-amazon.com/images/I/71l1oGLJTKL._SL1500_.jpg",
@@ -757,7 +751,7 @@
      "fba": true
     }
    ],
-   "lastOk": "2026-12-26T17:27:46.136Z",
+   "lastOk": "2026-12-26T18:39:20.167Z",
    "since": "2026-12-13T06:43:33.364Z",
    "cheapest": {
     "total": 18.9,
@@ -826,7 +820,7 @@
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B01CFWDOZS",
-   "checked": "2026-12-26T17:29:32.174Z",
+   "checked": "2026-12-26T18:40:58.541Z",
    "status": "ok",
    "title": "Coca-Cola Zero Sugar, Softdrink ohne Zucker, Einweg Dosen, 24 x 330 ml",
    "image": "https://m.media-amazon.com/images/I/81ukezvmrTL._SL1500_.jpg",
@@ -844,15 +838,15 @@
     },
     {
      "price": 24.9,
-     "shipping": 0,
-     "total": 24.9,
-     "seller": "PB-ViGoods (86 % positiv)"
-    },
-    {
-     "price": 24.9,
      "shipping": null,
      "total": 24.9,
      "seller": "Shishamour (62 % positiv)"
+    },
+    {
+     "price": 25.05,
+     "shipping": 0,
+     "total": 25.05,
+     "seller": "PB-ViGoods (86 % positiv)"
     },
     {
      "price": 25.2,
@@ -861,9 +855,9 @@
      "seller": "Good4 you (62 % positiv)"
     },
     {
-     "price": 28.22,
+     "price": 28.11,
      "shipping": null,
-     "total": 28.22,
+     "total": 28.11,
      "seller": "B.L.K (77 % positiv)"
     },
     {
@@ -885,7 +879,7 @@
      "seller": "Looksogood-eu (60 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:29:32.174Z",
+   "lastOk": "2026-12-26T18:40:58.541Z",
    "since": "2026-12-13T06:44:16.136Z"
   },
   "amazon:B0CZTTFJ2V": {
@@ -949,7 +943,7 @@
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0CZTTFJ2V",
-   "checked": "2026-12-26T17:35:35.931Z",
+   "checked": "2026-12-26T18:46:38.994Z",
    "status": "ok",
    "title": "Spezi Zero Dosen – Cola Orangenlimonade ohne Zucker, 24 x 0,33 l",
    "image": "https://m.media-amazon.com/images/I/81YxL9IA4PL._SL1500_.jpg",
@@ -966,7 +960,7 @@
      "fba": true
     }
    ],
-   "lastOk": "2026-12-26T17:35:35.931Z",
+   "lastOk": "2026-12-26T18:46:38.994Z",
    "since": "2026-12-13T06:46:39.375Z"
   },
   "amazon:B0FKMSGBJT": {
@@ -1030,7 +1024,7 @@
    ],
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0FKMSGBJT",
-   "checked": "2026-12-26T17:31:02.239Z",
+   "checked": "2026-12-26T18:42:25.334Z",
    "status": "unavailable",
    "title": "Fanta Waldbeere ohne Zucker Halloween-Edition, Limonade, Dose, 24 x 330 ml",
    "image": "https://m.media-amazon.com/images/I/81BRebH9YnL._SL1500_.jpg",
@@ -1112,7 +1106,7 @@
    "since": "2026-12-13T11:28:26.240Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B086X52GJ1",
-   "checked": "2026-12-26T17:29:53.408Z",
+   "checked": "2026-12-26T18:41:20.334Z",
    "status": "ok",
    "title": "Coca-Cola Zero Sugar Coca Cola Zero Sugar 24 x 330 ml Dosen",
    "image": "https://m.media-amazon.com/images/I/61tUIDfcsGL._SL1200_.jpg",
@@ -1182,7 +1176,7 @@
      "seller": "Italiaen Gourmet (77 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:29:53.408Z",
+   "lastOk": "2026-12-26T18:41:20.334Z",
    "cheapest": {
     "total": 23,
     "seller": "Lieferfrucht (64 % positiv)",
@@ -1245,19 +1239,19 @@
     },
     {
      "d": "2026-12-26",
-     "p": 25.37
+     "p": 25.53
     }
    ],
    "since": "2026-12-13T11:29:00.834Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0767W56M9",
-   "checked": "2026-12-26T17:32:05.019Z",
+   "checked": "2026-12-26T18:43:20.836Z",
    "status": "ok",
    "title": "Fanta Orange Zero sugar (24x0,33l Dosen) DK",
    "image": "https://m.media-amazon.com/images/I/71nVqi54kPL._SL1500_.jpg",
-   "price": 25.37,
+   "price": 25.53,
    "shipping": 0,
-   "total": 25.37,
+   "total": 25.53,
    "seller": "PB-ViGoods (86 % positiv)",
    "sellers": [
     {
@@ -1267,9 +1261,9 @@
      "seller": "Johann Lizenberger´s Fair Trade (68 % positiv)"
     },
     {
-     "price": 25.37,
+     "price": 25.53,
      "shipping": 0,
-     "total": 25.37,
+     "total": 25.53,
      "seller": "PB-ViGoods (86 % positiv)"
     },
     {
@@ -1279,7 +1273,7 @@
      "seller": "Italiaen Gourmet (77 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:32:05.019Z",
+   "lastOk": "2026-12-26T18:43:20.836Z",
    "cheapest": {
     "total": 24.5,
     "seller": "Johann Lizenberger´s Fair Trade (68 % positiv)",
@@ -1348,7 +1342,7 @@
    "since": "2026-12-13T18:15:50.157Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0DQV8QPX9",
-   "checked": "2026-12-26T17:34:49.869Z",
+   "checked": "2026-12-26T18:45:59.892Z",
    "status": "ok",
    "title": "Paulaner Spezi Zero • EINWEG (24x0,5l)",
    "image": "https://m.media-amazon.com/images/I/71N6YMMH1DL._AC_SL1500_.jpg",
@@ -1371,7 +1365,7 @@
      "seller": "Getränkeland Online (79 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:34:49.869Z"
+   "lastOk": "2026-12-26T18:45:59.892Z"
   },
   "amazon:B0CZXYD2XS": {
    "history": [
@@ -1431,7 +1425,7 @@
    "since": "2026-12-13T23:23:03.519Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0CZXYD2XS",
-   "checked": "2026-12-26T17:30:13.269Z",
+   "checked": "2026-12-26T18:41:36.035Z",
    "status": "ok",
    "title": "Coca-Cola Zero Sugar Zero Caffeine, 24 Dosen à 330 ml",
    "image": "https://m.media-amazon.com/images/I/71SLfty54jL._SL1500_.jpg",
@@ -1471,7 +1465,7 @@
      "seller": "Global Dream ⭐⭐⭐⭐⭐ KOSTENLOSE RÜCKGABE (88 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:30:13.269Z"
+   "lastOk": "2026-12-26T18:41:36.035Z"
   },
   "amazon:B0G25XRGCC": {
    "history": [
@@ -1531,7 +1525,7 @@
    "since": "2026-12-13T23:23:21.150Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0G25XRGCC",
-   "checked": "2026-12-26T17:33:04.522Z",
+   "checked": "2026-12-26T18:44:18.857Z",
    "status": "ok",
    "title": "Lipton Ice Tea Mix 24 Dosen (24 x 330 ml) – 12x Sparkling Lemon Zero, 6x Sparkling Lemon, 6x Sparkling Peach – Erfrischender Getränkemix mit Kohlensäure",
    "image": "https://m.media-amazon.com/images/I/61BF3vIgD2L._SY300_SX300_QL70_ML2_.jpg",
@@ -1547,7 +1541,7 @@
      "seller": "Pennguin-DE (89 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:33:04.522Z"
+   "lastOk": "2026-12-26T18:44:18.857Z"
   },
   "amazon:B08YLBPWBT": {
    "history": [
@@ -1603,7 +1597,7 @@
    "since": "2026-12-14T23:13:14.274Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B08YLBPWBT",
-   "checked": "2026-12-26T17:28:06.834Z",
+   "checked": "2026-12-26T18:39:39.758Z",
    "status": "ok",
    "title": "7 UP Zitronen- und Limetten-Null-Erfrischung, zuckerfrei und kalorienfrei, 24 x 330 ml Dosen, insgesamt 7,92 l, Limon Zero",
    "image": "https://m.media-amazon.com/images/I/716jp6KE7TL._SL1500_.jpg",
@@ -1643,7 +1637,7 @@
      "seller": "Sedovin S.L. (67 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:28:06.834Z",
+   "lastOk": "2026-12-26T18:39:39.758Z",
    "cheapest": {
     "total": 24.9,
     "seller": "Looksogood-eu (60 % positiv)",
@@ -1704,7 +1698,7 @@
    "since": "2026-12-14T23:50:06.084Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0H8VLLHZL",
-   "checked": "2026-12-26T17:36:14.290Z",
+   "checked": "2026-12-26T18:47:20.838Z",
    "status": "ok",
    "title": "Kaustangen für Hunde, Kau-Spiralen mit Ente – 840 g, Hundeleckerli",
    "image": "https://m.media-amazon.com/images/I/8184hiR+cbL._AC_SL1500_.jpg",
@@ -1721,7 +1715,7 @@
      "fba": true
     }
    ],
-   "lastOk": "2026-12-26T17:36:14.290Z"
+   "lastOk": "2026-12-26T18:47:20.838Z"
   },
   "amazon:B0H8V4KCP7": {
    "history": [
@@ -1777,7 +1771,7 @@
    "since": "2026-12-14T23:50:24.130Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0H8V4KCP7",
-   "checked": "2026-12-26T17:36:33.072Z",
+   "checked": "2026-12-26T18:47:37.123Z",
    "status": "ok",
    "title": "Kaustangen für Hunde, Kau-Spiralen mit Huhn – 840 g, Hundeleckerli",
    "image": "https://m.media-amazon.com/images/I/812MSqBwYBL._AC_SL1500_.jpg",
@@ -1794,7 +1788,7 @@
      "fba": true
     }
    ],
-   "lastOk": "2026-12-26T17:36:33.072Z"
+   "lastOk": "2026-12-26T18:47:37.123Z"
   },
   "amazon:B0GVP53Q11": {
    "history": [
@@ -1850,7 +1844,7 @@
    "since": "2026-12-15T19:17:53.577Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0GVP53Q11",
-   "checked": "2026-12-26T17:36:52.452Z",
+   "checked": "2026-12-26T18:47:56.891Z",
    "status": "ok",
    "title": "o.b. ExtraProtect 5-in-1 Schutz Tampons, 2 x 36 Stk",
    "image": "https://m.media-amazon.com/images/I/71VyMWyvNNL._AC_SL1500_.jpg",
@@ -1873,7 +1867,7 @@
      "seller": "Daily Picks. (89 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:36:52.452Z"
+   "lastOk": "2026-12-26T18:47:56.891Z"
   },
   "amazon:B0GKV1VLQD": {
    "history": [
@@ -1929,7 +1923,7 @@
    "since": "2026-12-15T19:18:17.455Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0GKV1VLQD",
-   "checked": "2026-12-26T17:37:17.766Z",
+   "checked": "2026-12-26T18:48:17.405Z",
    "status": "ok",
    "title": "Lenor Weichspüler Amethyst Blütentraum,12x38 Wäschen",
    "image": "https://m.media-amazon.com/images/I/81oMSNUzyJL._AC_SL1500_.jpg",
@@ -1976,7 +1970,7 @@
      "seller": "ProfitPartner (17 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:37:17.766Z"
+   "lastOk": "2026-12-26T18:48:17.405Z"
   },
   "amazon:B08L3P48RC": {
    "history": [
@@ -2024,7 +2018,7 @@
    "since": "2026-12-16T23:20:03.977Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B08L3P48RC",
-   "checked": "2026-12-26T17:28:51.284Z",
+   "checked": "2026-12-26T18:40:20.396Z",
    "status": "ok",
    "title": "Coca Cola Vanilla (24 x 0,33l Dose) EINWEG",
    "image": "https://m.media-amazon.com/images/I/51hLizvPNbL._SY300_SX300_QL70_ML2_.jpg",
@@ -2052,7 +2046,7 @@
      "seller": "Haus der Biere Berlin - Biere aus aller Welt"
     }
    ],
-   "lastOk": "2026-12-26T17:28:51.284Z",
+   "lastOk": "2026-12-26T18:40:20.396Z",
    "cheapest": {
     "total": 18.6,
     "seller": "Looksogood-eu (60 % positiv)",
@@ -2097,7 +2091,7 @@
    "since": "2026-12-16T23:20:21.754Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0CPLN8STN",
-   "checked": "2026-12-26T17:30:32.334Z",
+   "checked": "2026-12-26T18:41:52.687Z",
    "status": "ok",
    "title": "Coca-Cola Zero Sugar (24x 330ml) + Captain Morgan Spiced Gold 0.0% (700ml)",
    "image": "https://m.media-amazon.com/images/I/51louN49EVL._SL1001_.jpg",
@@ -2114,7 +2108,7 @@
      "fba": true
     }
    ],
-   "lastOk": "2026-12-26T17:30:32.334Z"
+   "lastOk": "2026-12-26T18:41:52.687Z"
   },
   "amazon:B0BTY3R393": {
    "history": [
@@ -2154,7 +2148,7 @@
    "since": "2026-12-16T23:20:37.615Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0BTY3R393",
-   "checked": "2026-12-26T17:30:47.651Z",
+   "checked": "2026-12-26T18:42:09.234Z",
    "status": "ok",
    "title": "Coca-Cola Zero Sugar, 24 x 330 ml & Fanta Orange - fruchtig-spritzige Limonade mit klassischem Orangengeschmack - erfrischendes Softgetränk in Einweg Dosen (24 x 330 ml)",
    "image": "https://m.media-amazon.com/images/I/51fSzih6i2L._SL1001_.jpg",
@@ -2171,7 +2165,7 @@
      "fba": true
     }
    ],
-   "lastOk": "2026-12-26T17:30:47.651Z"
+   "lastOk": "2026-12-26T18:42:09.234Z"
   },
   "amazon:B00F52FQWK": {
    "history": [
@@ -2219,7 +2213,7 @@
    "since": "2026-12-16T23:20:59.111Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B00F52FQWK",
-   "checked": "2026-12-26T17:32:23.492Z",
+   "checked": "2026-12-26T18:43:37.745Z",
    "status": "ok",
    "title": "Fanta Orange Zero 24 x 330ml",
    "image": "https://m.media-amazon.com/images/I/51b5lMEf0yL._SY300_SX300_QL70_ML2_.jpg",
@@ -2235,7 +2229,7 @@
      "seller": "Johann Lizenberger´s Fair Trade (68 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:32:23.492Z",
+   "lastOk": "2026-12-26T18:43:37.745Z",
    "untrusted": true
   },
   "amazon:B07VZKZDZ6": {
@@ -2284,7 +2278,7 @@
    "since": "2026-12-16T23:21:35.446Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B07VZKZDZ6",
-   "checked": "2026-12-26T17:33:21.502Z",
+   "checked": "2026-12-26T18:44:35.089Z",
    "status": "ok",
    "title": "LIPTON ICE TEA Sparkling Zero Classic, Kohlensäurehaltiger Eistee mit Zitronen Geschmack ohne Zucker (24 x 0.33l)",
    "image": "https://m.media-amazon.com/images/I/51By5zp4oFL._SL1200_.jpg",
@@ -2300,7 +2294,7 @@
      "seller": "F.V. Welt der Spirituosen (43 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:33:21.502Z",
+   "lastOk": "2026-12-26T18:44:35.089Z",
    "untrusted": true
   },
   "amazon:B0D72Q9LG5": {
@@ -2349,7 +2343,7 @@
    "since": "2026-12-16T23:21:53.828Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0D72Q9LG5",
-   "checked": "2026-12-26T17:33:41.848Z",
+   "checked": "2026-12-26T18:44:52.353Z",
    "status": "ok",
    "title": "LIPTON ICE TEA Sparkling Lemon Zero, Kohlensäurehaltiger mit Zitronen Geschmack ohne Zucker, EINWEG Dosen (24 x 0.33 l) Knorr Pasta Snack Pot Käse & Sahne Instant Nudeln fertig in nur 5 Minuten 8x 71g",
    "image": "https://m.media-amazon.com/images/I/61H0Fx85f0L._SL1001_.jpg",
@@ -2365,7 +2359,7 @@
      "seller": "Amazon"
     }
    ],
-   "lastOk": "2026-12-26T17:33:41.848Z"
+   "lastOk": "2026-12-26T18:44:52.353Z"
   },
   "amazon:B0CZTMRMPY": {
    "history": [
@@ -2413,7 +2407,7 @@
    "since": "2026-12-16T23:22:13.756Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0CZTMRMPY",
-   "checked": "2026-12-26T17:34:19.800Z",
+   "checked": "2026-12-26T18:45:26.006Z",
    "status": "ok",
    "title": "24 Dosen Paulaner Zero Spezi (Cola/Orange) ohne Zucker a 0,33 L inkl. EINWEGPFAND + Space Keks gratis a 45 g von Onlineshop Bormann",
    "image": "https://m.media-amazon.com/images/I/61oOHE2V50L._SY300_SX300_QL70_ML2_.jpg",
@@ -2429,7 +2423,7 @@
      "seller": "Onlineshop Bormann"
     }
    ],
-   "lastOk": "2026-12-26T17:34:19.800Z"
+   "lastOk": "2026-12-26T18:45:26.006Z"
   },
   "amazon:B0BXK3K15C": {
    "history": [
@@ -2477,7 +2471,7 @@
    "since": "2026-12-16T23:22:27.016Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0BXK3K15C",
-   "checked": "2026-12-26T17:34:34.157Z",
+   "checked": "2026-12-26T18:45:41.634Z",
    "status": "ok",
    "title": "Paulaner Spezi Zero, 24er Dosentray, EINWEG (24 x 0,33l) & Pepsi Cola, Das Original von Pepsi, Koffeinhaltige Cola in der Dose,EINWEG Dose (24 x 0.33 l)",
    "image": "https://m.media-amazon.com/images/I/519szJHX7VL._AC_SL1001_.jpg",
@@ -2490,11 +2484,10 @@
      "price": 33.51,
      "shipping": 0,
      "total": 33.51,
-     "seller": "Amazon",
-     "fba": true
+     "seller": "Amazon"
     }
    ],
-   "lastOk": "2026-12-26T17:34:34.157Z"
+   "lastOk": "2026-12-26T18:45:41.634Z"
   },
   "amazon:B01FZU6XFU": {
    "history": [
@@ -2530,7 +2523,7 @@
    "since": "2026-12-20T17:50:14.150Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B01FZU6XFU",
-   "checked": "2026-12-26T17:37:37.840Z",
+   "checked": "2026-12-26T18:48:37.960Z",
    "status": "ok",
    "title": "Hostess SnoBalls, 6 Stück (Farbe kann je nach Saison variieren), 297 g",
    "image": "https://m.media-amazon.com/images/I/71GPyiImewL._SL1500_.jpg",
@@ -2552,7 +2545,7 @@
      "seller": "F.V. Welt der Spirituosen (43 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:37:37.840Z",
+   "lastOk": "2026-12-26T18:48:37.960Z",
    "untrusted": true
   },
   "amazon:B09GF2DF29": {
@@ -2589,7 +2582,7 @@
    "since": "2026-12-20T22:23:47.313Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B09GF2DF29",
-   "checked": "2026-12-26T17:38:02.624Z",
+   "checked": "2026-12-26T18:49:01.465Z",
    "status": "ok",
    "title": "Premier Protein - Protein Bar Deluxe 40% - Chocolate Peanut Butter - 12x50g",
    "image": "https://m.media-amazon.com/images/I/8121bSslghL._SL1500_.jpg",
@@ -2618,7 +2611,7 @@
      "seller": "maschti (86 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:38:02.624Z"
+   "lastOk": "2026-12-26T18:49:01.465Z"
   },
   "amazon:B00VQRNNQE": {
    "history": [
@@ -2654,7 +2647,7 @@
    "since": "2026-12-20T22:24:13.069Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B00VQRNNQE",
-   "checked": "2026-12-26T17:38:26.218Z",
+   "checked": "2026-12-26T18:49:24.054Z",
    "status": "ok",
    "title": "Red Bull Zero Energy Drink 24-Pack EINWEG",
    "image": "https://m.media-amazon.com/images/I/71XBX1CoM9L._SL1500_.jpg",
@@ -2718,7 +2711,7 @@
      "seller": "TR-Vip (52 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:38:26.218Z"
+   "lastOk": "2026-12-26T18:49:24.054Z"
   },
   "amazon:B0CCCQZN3G": {
    "history": [
@@ -2746,7 +2739,7 @@
    "since": "2026-12-21T23:17:12.826Z",
    "shop": "amazon",
    "url": "https://www.amazon.de/dp/B0CCCQZN3G",
-   "checked": "2026-12-26T17:29:10.360Z",
+   "checked": "2026-12-26T18:40:39.948Z",
    "status": "ok",
    "title": "Coca-Cola - Coca-Cola Vanilla - 24 x 33 cl",
    "image": "https://m.media-amazon.com/images/I/61YPq2r6NAL._SL1500_.jpg",
@@ -2768,7 +2761,7 @@
      "seller": "4Ustore B.V. (75 % positiv)"
     }
    ],
-   "lastOk": "2026-12-26T17:29:10.360Z",
+   "lastOk": "2026-12-26T18:40:39.948Z",
    "untrusted": true
   }
  },
@@ -2840,7 +2833,7 @@
     "shop": "amazon",
     "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-26T17:27:46.136Z"
+    "lastOk": "2026-12-26T18:39:20.167Z"
    },
    "liters": 7.92,
    "image": "images/7up-zero.jpg",
@@ -2916,7 +2909,7 @@
     "shop": "amazon",
     "seller": "Haus der Biere Berlin - Biere aus aller Welt",
     "fresh": true,
-    "lastOk": "2026-12-26T17:28:51.284Z",
+    "lastOk": "2026-12-26T18:40:20.396Z",
     "shipUnknown": true
    },
    "liters": 7.92,
@@ -3056,7 +3049,7 @@
     "shop": "amazon",
     "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-26T17:31:21.655Z"
+    "lastOk": "2026-12-26T18:42:43.090Z"
    },
    "liters": 7.92,
    "image": "images/fanta-tutti-frutti-zero.jpg"
@@ -3117,16 +3110,16 @@
     },
     {
      "d": "2026-12-26",
-     "p": 25.37
+     "p": 25.53
     }
    ],
    "best": {
     "key": "amazon:B0767W56M9",
-    "total": 25.37,
+    "total": 25.53,
     "shop": "amazon",
     "seller": "PB-ViGoods (86 % positiv)",
     "fresh": true,
-    "lastOk": "2026-12-26T17:32:05.019Z"
+    "lastOk": "2026-12-26T18:43:20.836Z"
    },
    "liters": 7.92,
    "image": "images/fanta-zero-orange.jpg",
@@ -3202,7 +3195,7 @@
     "shop": "amazon",
     "seller": "Pennguin-DE (89 % positiv)",
     "fresh": true,
-    "lastOk": "2026-12-26T17:32:41.752Z"
+    "lastOk": "2026-12-26T18:43:59.432Z"
    },
    "liters": 7.92,
    "image": "images/lipton-ice-tea-sparkling-zitrone-zero.jpg"
@@ -3272,7 +3265,7 @@
     "shop": "amazon",
     "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-26T17:33:58.902Z"
+    "lastOk": "2026-12-26T18:45:08.169Z"
    },
    "liters": 7.92,
    "image": "images/paulaner-spezi-zero.jpg"
@@ -3342,7 +3335,7 @@
     "shop": "amazon",
     "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-26T17:35:15.717Z"
+    "lastOk": "2026-12-26T18:46:22.838Z"
    },
    "liters": 6,
    "image": "images/pfanner-eistee-pfirsich-zero.jpg"
@@ -3403,16 +3396,19 @@
     },
     {
      "d": "2026-12-26",
-     "p": 23.76
+     "p": 31.55,
+     "u": 1
     }
    ],
    "best": {
     "key": "amazon:B0C6MYTLMD",
-    "total": 23.76,
+    "total": 31.55,
     "shop": "amazon",
-    "seller": "Amazon",
+    "seller": "Getränkeland Online (79 % positiv)",
     "fresh": true,
-    "lastOk": "2026-12-26T17:35:57.215Z"
+    "lastOk": "2026-12-26T18:46:58.916Z",
+    "untrusted": true,
+    "shipUnknown": true
    },
    "liters": 7.92,
    "image": "images/sprite-zero.jpg"
@@ -3482,7 +3478,7 @@
     "shop": "amazon",
     "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-26T17:29:32.174Z"
+    "lastOk": "2026-12-26T18:40:58.541Z"
    },
    "liters": 7.92,
    "image": "images/coca-cola-zero.jpg",
@@ -3564,7 +3560,7 @@
     "shop": "amazon",
     "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-26T17:35:35.931Z"
+    "lastOk": "2026-12-26T18:46:38.994Z"
    },
    "liters": 7.92,
    "image": "images/spezi-zero.jpg"
@@ -3640,7 +3636,7 @@
     "shop": "amazon",
     "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-26T17:34:49.869Z"
+    "lastOk": "2026-12-26T18:45:59.892Z"
    },
    "liters": 12,
    "image": "https://m.media-amazon.com/images/I/71N6YMMH1DL._AC_SL1500_.jpg"
@@ -3708,7 +3704,7 @@
     "shop": "amazon",
     "seller": "Dautrade",
     "fresh": true,
-    "lastOk": "2026-12-26T17:36:14.290Z"
+    "lastOk": "2026-12-26T18:47:20.838Z"
    },
    "liters": null,
    "image": "https://m.media-amazon.com/images/I/8184hiR+cbL._AC_SL1500_.jpg"
@@ -3770,7 +3766,7 @@
     "shop": "amazon",
     "seller": "Dautrade",
     "fresh": true,
-    "lastOk": "2026-12-26T17:36:33.072Z"
+    "lastOk": "2026-12-26T18:47:37.123Z"
    },
    "liters": null,
    "image": "https://m.media-amazon.com/images/I/812MSqBwYBL._AC_SL1500_.jpg"
@@ -3832,7 +3828,7 @@
     "shop": "amazon",
     "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-26T17:36:52.452Z"
+    "lastOk": "2026-12-26T18:47:56.891Z"
    },
    "liters": null,
    "image": "https://m.media-amazon.com/images/I/71VyMWyvNNL._AC_SL1500_.jpg"
@@ -3894,7 +3890,7 @@
     "shop": "amazon",
     "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-26T17:37:17.766Z"
+    "lastOk": "2026-12-26T18:48:17.405Z"
    },
    "liters": null,
    "image": "https://m.media-amazon.com/images/I/81oMSNUzyJL._AC_SL1500_.jpg"
@@ -3943,7 +3939,7 @@
     "shop": "amazon",
     "seller": "HeartGlobal (39 % positiv)",
     "fresh": true,
-    "lastOk": "2026-12-26T17:37:37.840Z",
+    "lastOk": "2026-12-26T18:48:37.960Z",
     "untrusted": true,
     "shipUnknown": true
    },
@@ -3987,7 +3983,7 @@
     "shop": "amazon",
     "seller": "Amazon",
     "fresh": true,
-    "lastOk": "2026-12-26T17:38:02.624Z"
+    "lastOk": "2026-12-26T18:49:01.465Z"
    },
    "liters": null,
    "image": "https://m.media-amazon.com/images/I/8121bSslghL._SL1500_.jpg"
@@ -4029,15 +4025,15 @@
     "shop": "amazon",
     "seller": "PB-ViGoods (86 % positiv)",
     "fresh": true,
-    "lastOk": "2026-12-26T17:38:26.218Z"
+    "lastOk": "2026-12-26T18:49:24.054Z"
    },
    "liters": 6,
    "image": "https://m.media-amazon.com/images/I/71XBX1CoM9L._SL1500_.jpg"
   }
  },
- "updated": "2026-12-26T17:38:29.319Z",
+ "updated": "2026-12-26T18:49:30.015Z",
  "lastRun": {
-  "at": "2026-12-26T17:38:29.319Z",
+  "at": "2026-12-26T18:49:30.015Z",
   "blocked": 0,
   "version": 49
  },
@@ -4086,6 +4082,6 @@
   "B008KGE2IW": "2026-12-23"
  },
  "rules": 3,
- "lastRefresh": "2026-12-26T17:27:02.248Z",
+ "lastRefresh": "2026-12-26T18:38:41.147Z",
  "parser": 2
 }
