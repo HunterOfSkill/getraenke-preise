@@ -251,6 +251,24 @@ function model(d) {
   };
 }
 
+// Befristetes Angebot, z. B. "⏰ Angebot bis morgen 18:00 Uhr" (abgelaufene nicht mehr zeigen)
+function dealText(best) {
+  const dl = best?.deal;
+  if (!dl) return '';
+  if (!dl.ends) return `⏰ ${dl.label}`;
+  const end = new Date(dl.ends), left = end - Date.now();
+  if (left <= 0) return '';
+  const day = (d) => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
+  const time = hm(dl.ends), lateNight = time === '23:59';
+  const tomorrow = day(new Date(Date.now() + 864e5));
+  let when;
+  if (left < 3 * 3600e3) when = `noch ${Math.floor(left / 3600e3) ? Math.floor(left / 3600e3) + ' Std. ' : ''}${Math.round((left % 3600e3) / 60e3)} Min.`;
+  else if (day(end) === todayBerlin) when = `bis heute ${time} Uhr`;
+  else if (day(end) === tomorrow) when = lateNight ? 'bis morgen' : `bis morgen ${time} Uhr`;
+  else when = `bis ${dmy(dl.ends)}${lateNight ? '' : ` ${time} Uhr`}`;
+  return `⏰ ${dl.label} ${when}`;
+}
+
 function card(m) {
   const { d, info, best, c, offers } = m;
   const imgSrc = d.image || info.image;
@@ -352,6 +370,7 @@ function card(m) {
         <span class="name">${esc(d.name)}</span>
         ${meta ? `<span class="meta">${esc(meta)}</span>` : ''}
         ${line3 ? `<span class="meta${/^[⚠⏳]/.test(line3) ? ' warn-s' : ''}">${esc(line3)}</span>` : ''}
+        ${dealText(best) ? `<span class="meta deal">${esc(dealText(best))}</span>` : ''}
       </span>
       <span class="side">
         <span class="price">${eur(best?.total)}</span>

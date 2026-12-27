@@ -11,7 +11,7 @@ import * as cheerio from 'cheerio';
 import {
   parsePrice, parseEuro, priceFrom, parseSize, sameSize, nameTokens, normalize,
   offerInfo, upsertHistory, today, sleep, round2, findMatches, rankMatches, cleanTitle, dedupeName, staleAuto, pruneAlts, applyTrust, trustedSeller,
-  refreshDue, shortTitle, resolveShort,
+  refreshDue, shortTitle, resolveShort, parseDeal,
 } from './lib.mjs';
 import { parseAod } from './aod.mjs';
 import { VERSION } from './version.mjs';
@@ -133,6 +133,9 @@ async function scrapeAmazon(asin) {
     priceFrom($, $('#corePriceDisplay_desktop_feature_div .a-price:not(.a-text-price)').first()) ??
     priceFrom($, $('#apex_desktop .a-price:not(.a-text-price)').first()) ??
     parsePrice($('#price_inside_buybox').first().text());
+  // Befristetes Angebot? (gilt für das Hauptangebot auf der Produktseite)
+  const dealText = $('#dealBadge_feature_div, #dealBadgeSupportingText, #corePriceDisplay_desktop_feature_div, #corePrice_feature_div, #apex_desktop, #promoPriceBlockMessage_feature_div, #dealsAccordionRow, #gb-tag-container').text();
+  const deal = buybox != null ? parseDeal(dealText) : null;
   const buyboxSeller = dedupeName(
     $('#sellerProfileTriggerId').first().text() ||
     $('#merchantInfoFeature_feature_div .offer-display-feature-text-message').first().text() ||
@@ -164,7 +167,7 @@ async function scrapeAmazon(asin) {
   if (DEBUG_ASINS.has(asin)) await saveAsinDebug(asin, $, ajaxHtml, offers, buybox, buyboxSeller);
   if (!title && !offers.length) return { status: 'error', error: 'Seite nicht erkannt' };
   if (!offers.length) return { status: 'unavailable', title, image };
-  return { status: 'ok', title, image, offers, via };
+  return { status: 'ok', title, image, offers, via, ...(deal ? { deal: { ...deal, price: buybox } } : {}) };
 }
 
 // Fehlersuche für einzelne Artikel (debugAsins in config.json): einmal speichern, wenn Amazon selbst anbietet
@@ -388,6 +391,8 @@ for (const d of drinks) {
     delete rec.refresh;
     if (res.title) rec.title = res.title;
     if (res.image) rec.image = res.image;
+    if (res.status === 'ok') { if (res.deal) rec.deal = res.deal; else delete rec.deal; }
+    if (res.deal) log(`  ⏰ ${res.deal.label}${res.deal.ends ? ' bis ' + new Date(res.deal.ends).toLocaleString('de-DE', { timeZone: 'Europe/Berlin', dateStyle: 'short', timeStyle: 'short' }) : ''} (${res.deal.price} €)`);
     if (d.autoName && res.title) { // Name noch offen (z. B. nur ein Link eingetragen): kurz aus dem Artikeltitel
       d.name = shortTitle(res.title);
       delete d.autoName;
@@ -451,6 +456,9 @@ function computeDrink(d) {
     key: best.key, total: best.rec.total, shop: best.rec.shop, seller: best.rec.seller,
     fresh: best.rec.status === 'ok', lastOk: best.rec.lastOk, ...(best.rec.untrusted ? { untrusted: true } : {}),
     ...(best.rec.shipping == null ? { shipUnknown: true } : {}), // Händler verschickt selbst, Versand kommt dazu
+    // Gilt der beste Preis nur befristet? (nur wenn er genau der Angebotspreis ist)
+    ...(best.rec.deal && Math.abs(best.rec.deal.price - best.rec.price) < 0.02 && (!best.rec.deal.ends || Date.parse(best.rec.deal.ends) > Date.now())
+      ? { deal: { label: best.rec.deal.label, ...(best.rec.deal.ends ? { ends: best.rec.deal.ends } : {}) } } : {}),
   } : null;
   // Günstiger, aber nur bei schlecht bewerteten Händlern? Dann als Hinweis merken
   let low = null;

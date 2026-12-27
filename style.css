@@ -154,6 +154,7 @@ main { padding-top: 14px; padding-bottom: 24px; }
 }
 .head .meta { font-size: .78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .head .meta.warn-s { color: var(--warn); }
+.head .meta.deal { color: var(--yellow); font-weight: 700; white-space: normal; overflow: visible; text-overflow: clip; }
 .head .side { display: grid; justify-items: end; gap: 3px; }
 .head .price { font-size: 1.3rem; }
 .head .chg { font-size: .72rem; padding: 1px 7px; }

@@ -332,3 +332,35 @@ export async function resolveShort(url, { ua, max = 6, fetchImpl = globalThis.fe
   }
   return null;
 }
+
+// Wie lange gilt ein Angebot? Liest Amazons Hinweise wie "Endet in 12:34:56", "Endet in 2 Tagen",
+// "Angebot gültig bis 31.12." oder "Zeitlich begrenztes Angebot". Ergebnis: { ends?: ISO, label } oder null
+const MONTHS = ['januar', 'februar', 'märz', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'dezember'];
+export function parseDeal(text, now = Date.now()) {
+  const t = String(text || '').replace(/\s+/g, ' ');
+  const label = /blitzangebot/i.test(t) ? 'Blitzangebot' : /prime[- ]?(?:day[- ])?(?:deal|angebot)/i.test(t) ? 'Prime-Angebot' : 'Angebot';
+  let m = /endet in:?\s*(?:(\d+)\s*(?:tagen|tage|tag|t)\b\s*,?\s*)?(\d{1,2}):(\d{2})(?::(\d{2}))?/i.exec(t);
+  if (m) {
+    const s = (+(m[1] || 0)) * 86400 + (+m[2]) * 3600 + (+m[3]) * 60 + (+(m[4] || 0));
+    if (s > 0 && s < 40 * 86400) return { ends: new Date(now + s * 1000).toISOString(), label };
+  }
+  m = /endet in:?\s*(\d+)\s*(tagen|tage|tag|stunden|stunde|std|minuten|min)\b/i.exec(t);
+  if (m) {
+    const unit = /^t/i.test(m[2]) ? 86400 : /^(std|stu)/i.test(m[2]) ? 3600 : 60;
+    return { ends: new Date(now + (+m[1]) * unit * 1000).toISOString(), label };
+  }
+  // Datum: "Angebot gültig bis 31.12." / "Angebot endet am 3. Januar"
+  m = /(?:angebot|deal|aktion)[^.]{0,40}?(?:bis(?: zum)?|endet am)\s+(?:[a-zäöü]+,?\s+)?(\d{1,2})\.\s*(?:(\d{1,2})\.|([a-zäöü]+))\s*(\d{4})?/i.exec(t);
+  if (m) {
+    const month = m[2] ? +m[2] : MONTHS.indexOf((m[3] || '').toLowerCase()) + 1;
+    if (month >= 1 && month <= 12) {
+      const nowD = new Date(now);
+      let year = m[4] ? +m[4] : nowD.getUTCFullYear();
+      const end = (y) => Date.UTC(y, month - 1, +m[1], 22, 59); // 23:59 Uhr deutscher Zeit (Winter)
+      if (!m[4] && end(year) < now - 864e5) year++;
+      return { ends: new Date(end(year)).toISOString(), label };
+    }
+  }
+  if (/zeitlich begrenztes angebot|blitzangebot/i.test(t)) return { label: /blitzangebot/i.test(t) ? 'Blitzangebot' : 'Zeitlich begrenztes Angebot' };
+  return null;
+}

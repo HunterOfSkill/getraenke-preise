@@ -344,3 +344,19 @@ import { VERSION, BUILT } from './version.mjs';
 assert.ok(Number.isInteger(VERSION) && VERSION > 0, 'VERSION');
 assert.ok(!Number.isNaN(Date.parse(BUILT)), 'BUILT');
 console.log(`App-Version ${VERSION} ok ✔`);
+
+// Befristete Angebote
+import { parseDeal } from './lib.mjs';
+{
+  const now = Date.parse('2026-12-27T10:00:00Z');
+  const a = parseDeal('Blitzangebot -23% 12,99 € Endet in 02:30:00', now);
+  assert.equal(a.label, 'Blitzangebot'); assert.equal(a.ends, '2026-12-27T12:30:00.000Z');
+  assert.equal(parseDeal('Angebot Endet in 1 Tag, 03:00:00', now).ends, '2026-12-28T13:00:00.000Z');
+  assert.equal(parseDeal('Endet in 2 Tagen', now).ends, '2026-12-29T10:00:00.000Z');
+  assert.equal(parseDeal('Angebot gültig bis 31.12.', now).ends, '2026-12-31T22:59:00.000Z');
+  assert.equal(parseDeal('Aktion endet am 3. Januar', now).ends, '2027-01-03T22:59:00.000Z');
+  assert.deepEqual(parseDeal('Zeitlich begrenztes Angebot', now), { label: 'Zeitlich begrenztes Angebot' });
+  assert.equal(parseDeal('GRATIS Lieferung bis 30.12. Preisangaben inkl. USt.', now), null);
+  assert.equal(parseDeal('', now), null);
+  console.log('Befristete Angebote ok ✔');
+}
