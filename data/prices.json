@@ -2450,75 +2450,6 @@
    ],
    "lastOk": "2026-12-29T19:49:39.158Z"
   },
-  "amazon:B0BTY3R393": {
-   "history": [
-    {
-     "d": "2026-12-17",
-     "p": 36.98
-    },
-    {
-     "d": "2026-12-18",
-     "p": 44.75
-    },
-    {
-     "d": "2026-12-19",
-     "p": 44.75
-    },
-    {
-     "d": "2026-12-20",
-     "p": 44.75
-    },
-    {
-     "d": "2026-12-23",
-     "p": 44.75
-    },
-    {
-     "d": "2026-12-24",
-     "p": 47.52
-    },
-    {
-     "d": "2026-12-25",
-     "p": 47.52
-    },
-    {
-     "d": "2026-12-26",
-     "p": 47.52
-    },
-    {
-     "d": "2026-12-27",
-     "p": 47.52
-    },
-    {
-     "d": "2026-12-28",
-     "p": 47.52
-    },
-    {
-     "d": "2026-12-29",
-     "p": 47.52
-    }
-   ],
-   "since": "2026-12-16T23:20:37.615Z",
-   "shop": "amazon",
-   "url": "https://www.amazon.de/dp/B0BTY3R393",
-   "checked": "2026-12-30T21:17:58.601Z",
-   "status": "unavailable",
-   "title": "Coca-Cola Zero Sugar, 24 x 330 ml & Fanta Orange - fruchtig-spritzige Limonade mit klassischem Orangengeschmack - erfrischendes Softgetränk in Einweg Dosen (24 x 330 ml)",
-   "image": "https://m.media-amazon.com/images/I/51fSzih6i2L._SL1001_.jpg",
-   "price": 47.52,
-   "shipping": 0,
-   "total": 47.52,
-   "seller": "Amazon",
-   "sellers": [
-    {
-     "price": 47.52,
-     "shipping": 0,
-     "total": 47.52,
-     "seller": "Amazon",
-     "fba": true
-    }
-   ],
-   "lastOk": "2026-12-29T19:49:53.142Z"
-  },
   "amazon:B00F52FQWK": {
    "history": [
     {
@@ -3267,6 +3198,51 @@
    ],
    "lastOk": "2026-12-30T21:16:24.646Z",
    "untrusted": true
+  },
+  "amazon:B007C7KGKI": {
+   "history": [
+    {
+     "d": "2026-12-31",
+     "p": 37.5
+    }
+   ],
+   "since": "2026-12-30T23:33:33.564Z",
+   "shop": "amazon",
+   "url": "https://www.amazon.de/dp/B007C7KGKI",
+   "checked": "2026-12-30T23:33:33.564Z",
+   "status": "ok",
+   "title": "Coca-Cola Zero Sugar – Cola Soda ohne Zucker, keine Kalorien – Packung mit 24 Dosen 330 ml",
+   "image": "https://m.media-amazon.com/images/I/61pmtuHos3L._SL1218_.jpg",
+   "price": 19,
+   "shipping": 18.5,
+   "total": 37.5,
+   "seller": "Global Dream ⭐⭐⭐⭐⭐ KOSTENLOSE RÜCKGABE (88 % positiv)",
+   "sellers": [
+    {
+     "price": 26.24,
+     "shipping": null,
+     "total": 26.24,
+     "seller": "Good4 you (62 % positiv)"
+    },
+    {
+     "price": 31.96,
+     "shipping": null,
+     "total": 31.96,
+     "seller": "✅ SALES GLOBAL ✅ (26 % positiv)"
+    },
+    {
+     "price": 19,
+     "shipping": 18.5,
+     "total": 37.5,
+     "seller": "Global Dream ⭐⭐⭐⭐⭐ KOSTENLOSE RÜCKGABE (88 % positiv)"
+    }
+   ],
+   "lastOk": "2026-12-30T23:33:33.564Z",
+   "cheapest": {
+    "total": 26.24,
+    "seller": "Good4 you (62 % positiv)",
+    "shipUnknown": true
+   }
   }
  },
  "drinks": {
@@ -3344,6 +3320,10 @@
     },
     {
      "d": "2026-12-30",
+     "p": 19.9
+    },
+    {
+     "d": "2026-12-31",
      "p": 19.9
     }
    ],
@@ -3436,6 +3416,10 @@
     },
     {
      "d": "2026-12-30",
+     "p": 32.16
+    },
+    {
+     "d": "2026-12-31",
      "p": 32.16
     }
    ],
@@ -3593,6 +3577,10 @@
     {
      "d": "2026-12-30",
      "p": 23.76
+    },
+    {
+     "d": "2026-12-31",
+     "p": 23.76
     }
    ],
    "best": {
@@ -3678,6 +3666,10 @@
     },
     {
      "d": "2026-12-30",
+     "p": 18.99
+    },
+    {
+     "d": "2026-12-31",
      "p": 18.99
     }
    ],
@@ -3765,6 +3757,10 @@
     {
      "d": "2026-12-30",
      "p": 25.12
+    },
+    {
+     "d": "2026-12-31",
+     "p": 25.12
     }
    ],
    "best": {
@@ -3850,6 +3846,10 @@
     },
     {
      "d": "2026-12-30",
+     "p": 17.99
+    },
+    {
+     "d": "2026-12-31",
      "p": 17.99
     }
    ],
@@ -3937,6 +3937,10 @@
     {
      "d": "2026-12-30",
      "p": 9.52
+    },
+    {
+     "d": "2026-12-31",
+     "p": 9.52
     }
    ],
    "best": {
@@ -4023,6 +4027,10 @@
     {
      "d": "2026-12-30",
      "p": 23.76
+    },
+    {
+     "d": "2026-12-31",
+     "p": 23.76
     }
    ],
    "best": {
@@ -4108,6 +4116,10 @@
     },
     {
      "d": "2026-12-30",
+     "p": 27.53
+    },
+    {
+     "d": "2026-12-31",
      "p": 27.53
     }
    ],
@@ -4208,6 +4220,10 @@
     {
      "d": "2026-12-30",
      "p": 20.4
+    },
+    {
+     "d": "2026-12-31",
+     "p": 20.4
     }
    ],
    "best": {
@@ -4299,6 +4315,10 @@
     },
     {
      "d": "2026-12-30",
+     "p": 30
+    },
+    {
+     "d": "2026-12-31",
      "p": 30
     }
    ],
@@ -4540,6 +4560,10 @@
     {
      "d": "2026-12-30",
      "p": 6.45
+    },
+    {
+     "d": "2026-12-31",
+     "p": 6.45
     }
    ],
    "best": {
@@ -4617,6 +4641,10 @@
     },
     {
      "d": "2026-12-30",
+     "p": 35.88
+    },
+    {
+     "d": "2026-12-31",
      "p": 35.88
     }
    ],
@@ -4819,9 +4847,9 @@
    "image": "https://m.media-amazon.com/images/I/71XBX1CoM9L._SL1500_.jpg"
   }
  },
- "updated": "2026-12-30T21:25:41.199Z",
+ "updated": "2026-12-30T23:33:36.767Z",
  "lastRun": {
-  "at": "2026-12-30T21:25:41.199Z",
+  "at": "2026-12-30T23:33:36.768Z",
   "blocked": 0,
   "version": 50
  },
@@ -4836,38 +4864,38 @@
   "veltins-remix-cola-orange": "2026-12-13",
   "7up-zero": "2026-12-13",
   "coca-cola-zero": "2026-12-13",
-  "schwip-schwap-zero-orange": "2026-12-30",
+  "schwip-schwap-zero-orange": "2026-12-31",
   "spezi-zero": "2026-12-13",
-  "coca-cola-zero-vanille": "2026-12-30",
-  "fanta-forest-berries-zero": "2026-12-30",
+  "coca-cola-zero-vanille": "2026-12-31",
+  "fanta-forest-berries-zero": "2026-12-31",
   "paulaner-spezi-zero-0-5-l": "2026-12-13",
-  "veltins-remix-cola-orange-zero": "2026-12-30",
+  "veltins-remix-cola-orange-zero": "2026-12-31",
   "ob-extraprotect-super-plus": "2026-12-15",
   "lenor-amethyst-bluetentraum": "2026-12-15",
   "hostess-snoballs": "2026-12-20"
  },
  "altSearched": {
-  "7up-zero": "2026-12-30",
-  "coca-cola-vanilla": "2026-12-30",
-  "coca-cola-zero": "2026-12-30",
-  "fanta-forest-berries-zero": "2026-12-30",
-  "fanta-tutti-frutti-zero": "2026-12-30",
-  "fanta-zero-orange": "2026-12-30",
-  "lipton-ice-tea-sparkling-zitrone-zero": "2026-12-30",
-  "paulaner-spezi-zero": "2026-12-30",
-  "pfanner-eistee-pfirsich-zero": "2026-12-30",
-  "spezi-zero": "2026-12-30",
-  "sprite-zero": "2026-12-30",
+  "7up-zero": "2026-12-31",
+  "coca-cola-vanilla": "2026-12-31",
+  "coca-cola-zero": "2026-12-31",
+  "fanta-forest-berries-zero": "2026-12-31",
+  "fanta-tutti-frutti-zero": "2026-12-31",
+  "fanta-zero-orange": "2026-12-31",
+  "lipton-ice-tea-sparkling-zitrone-zero": "2026-12-31",
+  "paulaner-spezi-zero": "2026-12-31",
+  "pfanner-eistee-pfirsich-zero": "2026-12-31",
+  "spezi-zero": "2026-12-31",
+  "sprite-zero": "2026-12-31",
   "veltins-remix-cola-orange": "2026-12-13",
-  "paulaner-spezi-zero-0-5-l": "2026-12-30",
-  "ob-extraprotect-super-plus": "2026-12-30",
-  "lenor-amethyst-bluetentraum": "2026-12-30",
+  "paulaner-spezi-zero-0-5-l": "2026-12-31",
+  "ob-extraprotect-super-plus": "2026-12-31",
+  "lenor-amethyst-bluetentraum": "2026-12-31",
   "hostess-snoballs": "2026-12-20"
  },
  "dropped": {
-  "B0GG5JLZ86": "2026-12-17",
-  "B007C7KGKI": "2026-12-17",
-  "B008KGE2IW": "2026-12-23"
+  "B0GG5JLZ86": "2026-12-31",
+  "B008KGE2IW": "2026-12-23",
+  "B0BTY3R393": "2026-12-31"
  },
  "rules": 3,
  "lastRefresh": "2026-12-30T21:14:20.980Z",
