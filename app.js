@@ -626,7 +626,7 @@ function syncMsg(text, ms = 0) {
 }
 
 // Wann der Pi die Preise zuletzt geholt hat, z. B. " · Preise von 12:04 Uhr"
-const pricesAt = () => !data.updated ? '' : isToday(data.updated) ? ` · Preise von ${hm(data.updated)} Uhr` : ` · Preise vom ${dmy(data.updated)}`;
+const pricesAt = () => !data.updated ? '' : isToday(data.updated) ? ` · Preise von ${hm(data.updated)} Uhr` : ` · Preise vom ${dmy(data.updated)}, ${hm(data.updated)} Uhr`;
 
 let syncing = false, lastSync = Date.now();
 async function syncOnOpen(force) {
